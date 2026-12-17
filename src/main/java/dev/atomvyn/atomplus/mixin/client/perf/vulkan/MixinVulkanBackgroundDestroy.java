@@ -1,0 +1,24 @@
+package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
+
+//? if >= 26.2 {
+import com.mojang.blaze3d.vulkan.Destroyable;
+import com.mojang.blaze3d.vulkan.DestructionQueue;
+import com.mojang.blaze3d.vulkan.VulkanCommandEncoder;
+import dev.atomvyn.atomplus.client.perf.BackgroundDestroyer;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
+
+@Mixin(VulkanCommandEncoder.class)
+public abstract class MixinVulkanBackgroundDestroy {
+    @SuppressWarnings("unchecked")
+    @ModifyArg(
+        method = "<init>",
+        at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vulkan/DestructionQueue;<init>(ILcom/mojang/blaze3d/vulkan/DestructionQueue$Destroyer;)V"),
+        index = 1
+    )
+    private DestructionQueue.Destroyer<?> atomplus$destroyInBackground(DestructionQueue.Destroyer<?> destroyer) {
+        return new BackgroundDestroyer((DestructionQueue.Destroyer<Destroyable>) destroyer);
+    }
+}
+//?}

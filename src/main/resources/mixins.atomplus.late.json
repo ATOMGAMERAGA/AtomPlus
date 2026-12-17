@@ -1,0 +1,11 @@
+{
+  "package": "dev.atomvyn.atomplus.mixin.late",
+  "required": false,
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "plugin": "dev.atomvyn.atomplus.mixin.AtomPlusMixinPlugin",
+  "client": [
+    "MixinVulkanEssential",
+    "MixinVulkanUniversalCraft"
+  ]
+}

@@ -1,0 +1,148 @@
+package dev.atomvyn.atomplus.mixin.client.perf.vulkan.backport;
+
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.sugar.Local;
+import org.lwjgl.vulkan.KHRSwapchain;
+import org.lwjgl.vulkan.VK13;
+import dev.atomvyn.atomplus.vulkan.VulkanQueue;
+import org.lwjgl.vulkan.VkQueue;
+import org.lwjgl.vulkan.VkSurfaceCapabilitiesKHR;
+import dev.atomvyn.atomplus.client.perf.PresentThread;
+import dev.atomvyn.atomplus.vulkan.VulkanDevice;
+import dev.atomvyn.atomplus.vulkan.VulkanGpuSurface;
+import dev.atomvyn.atomplus.vulkan.VulkanUtils;
+import dev.atomvyn.atomplus.vulkan.compat.GpuSurface;
+import dev.atomvyn.atomplus.vulkan.compat.SurfaceException;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(VulkanGpuSurface.class)
+public abstract class MixinVulkanGpuSurfacePresentThreadBackport implements PresentThread.Discard {
+
+    @Shadow
+    @Final
+    private VulkanDevice device;
+
+    @Shadow
+    @Final
+    private VkQueue presentQueue;
+
+    @Shadow
+    private long swapchain;
+
+    @Shadow
+    @Final
+    private long[] acquireSemaphores;
+
+    @Shadow
+    private int currentAcquireSemaphore;
+
+    @Shadow
+    private long[] presentSemaphores;
+
+    @Shadow
+    private int currentImageIndex;
+
+    @Shadow
+    private SurfaceException eatenException;
+
+    @Shadow
+    private boolean swapchainSuboptimal;
+
+    @Shadow
+    private boolean swapchainOutOfDate;
+
+    @Inject(method = "close", at = @At("HEAD"))
+    private void atomplus$stopPresentThread(CallbackInfo ci) {
+        PresentThread.vulkanSurface = false;
+        PresentThread.stop();
+    }
+
+    @Inject(method = "configure", at = @At("HEAD"))
+    private void atomplus$drainBeforeConfigure(CallbackInfo ci) {
+        PresentThread.vulkanSurface = true;
+        PresentThread.drain();
+    }
+
+    @Inject(method = "releaseSwapchain", at = @At("HEAD"))
+    private void atomplus$drainBeforeRelease(CallbackInfo ci) {
+        PresentThread.drain();
+    }
+
+    @Inject(method = "acquireNextTexture", at = @At("HEAD"))
+    private void atomplus$drainPresentThread(CallbackInfo ci) {
+        PresentThread.drain();
+    }
+
+    @Inject(method = "isSuboptimal", at = @At("HEAD"))
+    private void atomplus$drainBeforeSuboptimal(CallbackInfoReturnable<Boolean> cir) {
+        PresentThread.drain();
+    }
+
+    @ModifyArg(method = "configure", at = @At(value = "INVOKE", target = "Lorg/lwjgl/vulkan/VkSwapchainCreateInfoKHR;minImageCount(I)Lorg/lwjgl/vulkan/VkSwapchainCreateInfoKHR;"))
+    private int atomplus$spareUncappedImage(int imageCount, @Local(argsOnly = true) GpuSurface.Configuration config, @Local VkSurfaceCapabilitiesKHR capabilities) {
+        if (!PresentThread.isUncapped(config.presentMode()))
+            return imageCount;
+
+        int maxImageCount = capabilities.maxImageCount();
+
+        if (maxImageCount != 0 && imageCount + 1 > maxImageCount)
+            return imageCount;
+
+        return imageCount + 1;
+    }
+
+    @WrapMethod(method = "present")
+    private void atomplus$handOffPresent(Operation<Void> original) {
+        if (!PresentThread.isCapturing()) {
+            PresentThread.drain();
+            original.call();
+
+            return;
+        }
+
+        if (this.swapchainOutOfDate)
+            throw new IllegalStateException("Attempt to use out of date swapchain");
+
+        long semaphore = this.presentSemaphores[this.currentImageIndex];
+        long frameChain = this.swapchain;
+        int imageIndex = this.currentImageIndex;
+
+        this.currentImageIndex = -1;
+        PresentThread.capture(() -> this.atomplus$queuePresent(semaphore, frameChain, imageIndex));
+    }
+
+    @Override
+    public void atomplus$discardAcquired() {
+        if (this.currentImageIndex == -1)
+            throw new IllegalStateException("No swapchain image is acquired");
+
+        try (VulkanQueue.Submission submission = this.device.graphicsQueue().beginSubmit()) {
+            submission.waitSemaphore(this.acquireSemaphores[this.currentAcquireSemaphore], 0L, VK13.VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT);
+        }
+
+        this.currentImageIndex = -1;
+    }
+
+    @Unique
+    private void atomplus$queuePresent(long semaphore, long frameChain, int imageIndex) {
+        int result = PresentThread.queuePresent(this.presentQueue, semaphore, frameChain, imageIndex);
+        if (result == KHRSwapchain.VK_ERROR_OUT_OF_DATE_KHR) {
+            this.swapchainSuboptimal = true;
+            this.swapchainOutOfDate = true;
+            this.eatenException = new SurfaceException("Failed to present image, swapchain out of date");
+        } else if (result == KHRSwapchain.VK_SUBOPTIMAL_KHR) {
+            this.swapchainSuboptimal = true;
+        } else {
+            VulkanUtils.crashIfFailure(this.device, result, "Failed to present image");
+        }
+    }
+}

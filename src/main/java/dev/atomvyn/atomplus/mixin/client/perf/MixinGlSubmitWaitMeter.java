@@ -1,0 +1,24 @@
+package dev.atomvyn.atomplus.mixin.client.perf;
+
+//? if >= 26.2 {
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import net.minecraft.client.Minecraft;
+import dev.atomvyn.atomplus.client.perf.GpuWaitMeter;
+import org.spongepowered.asm.mixin.Mixin;
+
+@Mixin(targets = /*? if >= 26.3 {*//*"com.mojang.blaze3d.opengl.GlCommandEncoder"*//*?} else {*/"com.mojang.blaze3d.opengl.GlCommandEncoder"/*?}*/)
+public abstract class MixinGlSubmitWaitMeter {
+    @WrapMethod(method = "awaitSubmit")
+    private boolean atomplus$timeSubmitWait(long index, long timeout, Operation<Boolean> original) {
+        if (timeout == 0L || Minecraft.getInstance().options.enableVsync().get())
+            return original.call(index, timeout);
+
+        GpuWaitMeter.beginWait();
+        boolean done = original.call(index, timeout);
+        GpuWaitMeter.endWait();
+
+        return done;
+    }
+}
+//?}

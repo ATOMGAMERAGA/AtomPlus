@@ -1,0 +1,54 @@
+{
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${mod_version}",
+    "name": "${mod_name}",
+    "description": "${mod_description}",
+    "authors": [
+        "Atom (@atomvyn)"
+    ],
+    "contributors": [
+        "Polyfrost (original Polydium code, PolyForm Shield 1.0.0)"
+    ],
+    "license": "LicenseRef-PolyForm-Shield-1.0.0",
+    "contact": {
+        "sources": "https://github.com/ATOMGAMERAGA/AtomPlus",
+        "issues": "https://github.com/ATOMGAMERAGA/AtomPlus/issues"
+    },
+    "icon": "assets/atomplus/icon.png",
+    "environment": "client",
+    "entrypoints": {
+        "preLaunch": [
+            "dev.atomvyn.atomplus.early.EarlyVulkanPreLaunch"
+        ],
+        "client": [
+            "dev.atomvyn.atomplus.client.AtomPlusClient"
+        ],
+        "mixinsquared": [
+            "dev.atomvyn.atomplus.early.LunarMixinCheck",
+            "dev.atomvyn.atomplus.compat.IrisMixinTweaks"
+        ],
+        "mixinsquared-adjuster": [
+            "dev.atomvyn.atomplus.compat.IrisMixinTweaks"
+        ]
+    },
+    "languageAdapters": {
+        "atomplus-early": "dev.atomvyn.atomplus.early.EarlyVulkan"
+    },
+    "mixins": [
+        "mixins.${mod_id}.json"
+    ],
+    "accessWidener": "${mod_id}.accesswidener",
+    "depends": {
+        "minecraft": "${minor_mc_version}",
+        "fabric-api": "*",
+        "fabricloader": ">=0.16.0",
+        "java": ">=25",
+        "fabric-language-kotlin": ">=1.13.13"
+    },
+    "recommends": "${recommends}",
+    "breaks": "${breaks}",
+    "conflicts": {
+        "vulkanmod": "*"
+    }
+}

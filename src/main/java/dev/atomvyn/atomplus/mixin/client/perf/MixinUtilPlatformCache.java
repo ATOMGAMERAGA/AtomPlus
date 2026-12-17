@@ -1,0 +1,25 @@
+package dev.atomvyn.atomplus.mixin.client.perf;
+
+//? if >= 1.21.11 {
+import net.minecraft.util.Util;
+//?} else
+/*import net.minecraft.Util;*/
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+
+import java.util.Locale;
+
+@Mixin(Util.class)
+public abstract class MixinUtilPlatformCache {
+    @Unique
+    private static final String atomplus$osName = System.getProperty("os.name").toLowerCase(Locale.ROOT);
+
+    // Skips original on purpose: the lowercased os.name is what gets cached
+    @WrapOperation(method = "getPlatform", at = @At(value = "INVOKE", target = "Ljava/lang/String;toLowerCase(Ljava/util/Locale;)Ljava/lang/String;"))
+    private static String atomplus$cachedOsName(String osName, Locale locale, Operation<String> original) {
+        return atomplus$osName;
+    }
+}

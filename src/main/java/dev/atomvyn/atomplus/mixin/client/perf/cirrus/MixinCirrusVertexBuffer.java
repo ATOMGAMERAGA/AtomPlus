@@ -1,0 +1,39 @@
+package dev.atomvyn.atomplus.mixin.client.perf.cirrus;
+
+//? if >= 1.21.10 {
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import dev.atomvyn.atomplus.client.perf.SkyFarPlane;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.injection.At;
+//? if >= 26.3 {
+/*import com.mojang.blaze3d.pipeline.CompiledRenderPipeline;
+*///?} else
+import com.mojang.blaze3d.systems.RenderPass;
+
+@Pseudo
+@Mixin(targets = "com.jvn.cirrus.client.render.CirrusVertexBuffer", remap = false)
+public class MixinCirrusVertexBuffer {
+    //? if >= 26.3 {
+    /*@WrapOperation(
+            method = "*",
+            at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderSystem;getCompiledPipeline(Lcom/mojang/blaze3d/pipeline/RenderPipeline;)Lcom/mojang/blaze3d/pipeline/CompiledRenderPipeline;"),
+            require = 0
+    )
+    private CompiledRenderPipeline atomplus$farCirrusPipeline(RenderPipeline pipeline, Operation<CompiledRenderPipeline> original) {
+        return original.call(SkyFarPlane.isDrawing() ? SkyFarPlane.farKeepingDepthWrite(pipeline) : pipeline);
+    }
+    *///?} else {
+    @WrapOperation(
+            method = "*",
+            at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderPass;setPipeline(Lcom/mojang/blaze3d/pipeline/RenderPipeline;)V"),
+            require = 0
+    )
+    private void atomplus$farCirrusPipeline(RenderPass pass, RenderPipeline pipeline, Operation<Void> original) {
+        original.call(pass, SkyFarPlane.isDrawing() ? SkyFarPlane.farKeepingDepthWrite(pipeline) : pipeline);
+    }
+    //?}
+}
+//?}

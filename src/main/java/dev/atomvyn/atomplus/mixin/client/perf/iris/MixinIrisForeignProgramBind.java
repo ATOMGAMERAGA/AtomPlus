@@ -1,0 +1,35 @@
+package dev.atomvyn.atomplus.mixin.client.perf.iris;
+
+//? if >= 1.21.8 && < 26.3 {
+import com.mojang.blaze3d.opengl.GlRenderPipeline;
+import net.irisshaders.iris.pipeline.programs.IrisProgram;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(targets = "com.mojang.blaze3d.opengl.GlRenderPass")
+public abstract class MixinIrisForeignProgramBind {
+    @Unique
+    private static IrisProgram atomplus$current;
+
+    @Shadow
+    protected GlRenderPipeline pipeline;
+
+    @Inject(method = "setPipeline", at = @At("TAIL"))
+    private void atomplus$clearPreviousIrisProgram(CallbackInfo ci) {
+        atomplus$switchTo(pipeline.program());
+    }
+
+    @Unique
+    private static void atomplus$switchTo(Object program) {
+        IrisProgram previous = atomplus$current;
+        if (previous != null && previous != program && previous.iris$isSetUp()) {
+            previous.iris$clearState();
+        }
+        atomplus$current = program instanceof IrisProgram iris ? iris : null;
+    }
+}
+//?}

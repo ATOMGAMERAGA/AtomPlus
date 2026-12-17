@@ -1,0 +1,65 @@
+package dev.atomvyn.atomplus.mixin.client.perf.vulkan.backport;
+
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import org.lwjgl.PointerBuffer;
+import org.lwjgl.util.vma.Vma;
+import org.lwjgl.vulkan.VK10;
+import dev.atomvyn.atomplus.client.perf.VulkanBufferMapping;
+import dev.atomvyn.atomplus.vulkan.VulkanDevice;
+import dev.atomvyn.atomplus.vulkan.VulkanGpuBuffer;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(VulkanGpuBuffer.Direct.class)
+public abstract class MixinVulkanBufferMappingBackport implements VulkanBufferMapping {
+    @Shadow
+    @Final
+    protected VulkanDevice device;
+
+    @Shadow
+    @Final
+    private long vmaAllocation;
+
+    @Shadow
+    private int mappingRefCount;
+
+    @Unique
+    private long atomplus$persistentPointer;
+
+    @Override
+    public boolean atomplus$isPersistentlyMapped() {
+        return this.atomplus$persistentPointer != 0L;
+    }
+
+    @WrapOperation(
+            method = "map(JJZZ)Ldev/atomvyn/atomplus/vulkan/compat/VkMappedView;",
+            at = @At(value = "INVOKE", target = "Lorg/lwjgl/util/vma/Vma;vmaMapMemory(JJLorg/lwjgl/PointerBuffer;)I")
+    )
+    private int atomplus$keepMapped(long allocator, long allocation, PointerBuffer pointer, Operation<Integer> original) {
+        boolean onlyView = this.mappingRefCount == 1;
+        if (this.atomplus$persistentPointer != 0L) {
+            pointer.put(0, this.atomplus$persistentPointer);
+            return VK10.VK_SUCCESS;
+        }
+
+        int result = original.call(allocator, allocation, pointer);
+        if (result == VK10.VK_SUCCESS && onlyView) {
+            this.atomplus$persistentPointer = pointer.get(0);
+        }
+        return result;
+    }
+
+    @Inject(method = "destroy()V", at = @At("HEAD"))
+    private void atomplus$releaseMapping(CallbackInfo ci) {
+        if (this.atomplus$persistentPointer != 0L) {
+            Vma.vmaUnmapMemory(this.device.vma(), this.vmaAllocation);
+            this.atomplus$persistentPointer = 0L;
+        }
+    }
+}

@@ -1,0 +1,58 @@
+package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
+
+//? if >= 1.21.11 {
+//? if >= 26.3 {
+/*import com.mojang.renderpearl.backend.api.GpuSurfaceBackend;
+import com.mojang.renderpearl.frontend.FrontendGpuSurface;
+*///?} else if >= 26.2 {
+import com.mojang.blaze3d.systems.GpuSurface;
+import com.mojang.blaze3d.systems.GpuSurfaceBackend;
+//?} else {
+/*import dev.atomvyn.atomplus.vulkan.compat.GpuSurface;
+import dev.atomvyn.atomplus.vulkan.compat.GpuSurfaceBackend;
+*///?}
+import dev.atomvyn.atomplus.client.perf.PresentThread;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+
+//? if >= 26.3 {
+/*@Mixin(FrontendGpuSurface.class)
+*///?} else {
+@Mixin(GpuSurface.class)
+//?}
+//? if >= 26.2 {
+public abstract class MixinGpuSurfaceDiscard implements PresentThread.Discard, PresentThread.SwapchainRelease {
+//?} else
+/*public abstract class MixinGpuSurfaceDiscard implements PresentThread.Discard {*/
+    @Shadow
+    @Final
+    private GpuSurfaceBackend backend;
+
+    @Shadow
+    private boolean hasImageAcquired;
+
+    @Shadow
+    private boolean hasBlittedTexture;
+
+    @Override
+    public void atomplus$discardAcquired() {
+        if (!this.hasImageAcquired || this.hasBlittedTexture)
+            throw new IllegalStateException("Only an acquired image that nothing was copied to can be discarded");
+
+        ((PresentThread.Discard) this.backend).atomplus$discardAcquired();
+        this.hasImageAcquired = false;
+    }
+    //? if >= 26.2 {
+
+    @Override
+    public void atomplus$releaseSwapchain() {
+        if (this.hasImageAcquired)
+            throw new IllegalStateException("Cannot release a surface while it is acquired");
+
+        if (this.backend instanceof PresentThread.SwapchainRelease release)
+            release.atomplus$releaseSwapchain();
+    }
+    //?}
+}
+//?}

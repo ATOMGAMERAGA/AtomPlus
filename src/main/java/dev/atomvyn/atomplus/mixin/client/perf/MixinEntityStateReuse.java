@@ -1,0 +1,24 @@
+package dev.atomvyn.atomplus.mixin.client.perf;
+
+//? if >= 1.21.10 {
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.world.entity.Entity;
+import dev.atomvyn.atomplus.client.perf.EntityStateReuse;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+@Mixin(EntityRenderer.class)
+public class MixinEntityStateReuse {
+    @WrapOperation(
+        method = "createRenderState(Lnet/minecraft/world/entity/Entity;F)Lnet/minecraft/client/renderer/entity/state/EntityRenderState;",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/EntityRenderer;createRenderState()Lnet/minecraft/client/renderer/entity/state/EntityRenderState;"),
+        require = 0
+    )
+    private EntityRenderState atomplus$reusedState(EntityRenderer<?, ?> renderer, Operation<EntityRenderState> original, Entity entity) {
+        return EntityStateReuse.create(renderer, entity, original);
+    }
+}
+//?}

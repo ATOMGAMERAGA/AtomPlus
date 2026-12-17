@@ -1,0 +1,13 @@
+package dev.atomvyn.atomplus.mixin.client.perf;
+
+//? if >= 1.21.8 {
+import com.mojang.blaze3d.opengl.DirectStateAccess;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.gen.Invoker;
+
+@Mixin(DirectStateAccess.class)
+public interface DirectStateAccessInvoker {
+    @Invoker("flushMappedBufferRange")
+    void atomplus$flushMappedBufferRange(int handle, long offset, long length, int usage);
+}
+//?}

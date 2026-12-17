@@ -1,0 +1,120 @@
+package dev.atomvyn.atomplus.mixin.client.perf.vulkan.backport;
+
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.blaze3d.buffers.GpuBuffer;
+import com.mojang.blaze3d.buffers.GpuFence;
+import com.mojang.blaze3d.systems.CommandEncoder;
+import com.mojang.blaze3d.textures.GpuTexture;
+import com.mojang.blaze3d.textures.TextureFormat;
+import java.nio.ByteBuffer;
+import java.util.List;
+import dev.atomvyn.atomplus.vulkan.VulkanActive;
+import dev.atomvyn.atomplus.vulkan.XaeroVulkan;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Pseudo
+@Mixin(targets = {
+    "xaero.map.graphics.OpenGlHelper",
+    "xaero.map.graphics.TextureUploader",
+    "xaero.map.graphics.TextureUploadBenchmark",
+    "xaero.map.graphics.GpuObjectDeleter",
+    "xaero.map.MapLimiter",
+    "xaero.map.file.export.PNGExporter",
+    "xaero.map.region.MapTileChunk",
+    "xaero.map.highlight.DimensionHighlighterHandler",
+    "xaero.map.region.LeveledRegion",
+    "xaero.map.region.texture.RegionTexture"
+}, remap = false)
+public class MixinVulkanXaeroWorldMap {
+
+    @Inject(method = "copyTextureToBGRAPackBuffer", at = @At("HEAD"), cancellable = true, require = 0)
+    private static void atomplus$download(GpuTexture texture, GpuBuffer packBuffer, long packBufferOffset, CallbackInfo ci) {
+        if (!VulkanActive.active) return;
+        XaeroVulkan.downloadToPackBuffer(texture, packBuffer, packBufferOffset);
+        ci.cancel();
+    }
+
+    @WrapOperation(method = "uploadBufferHelper*", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/CommandEncoder;mapBuffer(Lcom/mojang/blaze3d/buffers/GpuBuffer;ZZ)Lcom/mojang/blaze3d/buffers/GpuBuffer$MappedView;"), require = 0)
+    private GpuBuffer.MappedView atomplus$awaitDownload(CommandEncoder encoder, GpuBuffer buffer, boolean read, boolean write, Operation<GpuBuffer.MappedView> original) {
+        if (VulkanActive.active) XaeroVulkan.awaitDownload(buffer);
+        return original.call(encoder, buffer, read, write);
+    }
+
+    @Inject(method = "downloadMapTextureToBGRABuffer", at = @At("HEAD"), cancellable = true, require = 0)
+    private static void atomplus$downloadSync(GpuTexture texture, ByteBuffer out, CallbackInfo ci) {
+        if (!VulkanActive.active) return;
+        XaeroVulkan.downloadToBgra(texture, out);
+        ci.cancel();
+    }
+
+    @Inject(method = "copyBGRAUnpackBufferToMapTexture", at = @At("HEAD"), cancellable = true, require = 0)
+    private static void atomplus$upload(GpuBuffer unpackBuffer, GpuTexture texture, int level, TextureFormat internalFormat, int width, int height, int border, long offset, CallbackInfo ci) {
+        if (!VulkanActive.active) return;
+        XaeroVulkan.copyBufferToTexture(unpackBuffer, texture, 0, 0, width, height);
+        ci.cancel();
+    }
+
+    @Inject(method = "copyBGRAUnpackBufferToSubMapTexture", at = @At("HEAD"), cancellable = true, require = 0)
+    private static void atomplus$uploadSub(GpuBuffer unpackBuffer, GpuTexture texture, int level, int xOffset, int yOffset, int width, int height, long offset, CallbackInfo ci) {
+        if (!VulkanActive.active) return;
+        XaeroVulkan.copyBufferToTexture(unpackBuffer, texture, xOffset, yOffset, width, height);
+        ci.cancel();
+    }
+
+    @Inject(method = "uploadBGRABufferToMapTexture", at = @At("HEAD"), cancellable = true, require = 0)
+    private static void atomplus$write(ByteBuffer colorBuffer, GpuTexture texture, TextureFormat internalFormat, int width, int height, CallbackInfo ci) {
+        if (!VulkanActive.active) return;
+        XaeroVulkan.writeToTexture(texture, colorBuffer, width, height);
+        ci.cancel();
+    }
+
+    @WrapOperation(method = {"uploadTextures", "post"}, at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/GL11;glFinish()V"), require = 0)
+    private void atomplus$finish(Operation<Void> original) {
+        if (VulkanActive.active) XaeroVulkan.finish();
+        else original.call();
+    }
+
+    @Inject(method = "deleteBuffers(Ljava/util/List;I)V", at = @At("HEAD"), cancellable = true, require = 0)
+    private static void atomplus$deleteBuffers(List<GpuBuffer> buffers, int count, CallbackInfo ci) {
+        if (!VulkanActive.active || buffers == null) return;
+        for (int i = 0; i < count && !buffers.isEmpty(); i++) buffers.remove(buffers.size() - 1).close();
+        ci.cancel();
+    }
+
+    @Inject(method = {"unbindPackBuffer", "unbindUnpackBuffer"}, at = @At("HEAD"), cancellable = true, require = 0)
+    private static void atomplus$skipUnbind(CallbackInfo ci) {
+        if (VulkanActive.active) ci.cancel();
+    }
+
+    @ModifyExpressionValue(method = "deleteTextures", at = @At(value = "INVOKE", target = "Lxaero/map/graphics/OpenGlHelper;isUsingOpenGL()Z"), require = 0)
+    private static boolean atomplus$deleteTexturesAnyBackend(boolean usingOpenGL) {
+        return usingOpenGL || VulkanActive.active;
+    }
+
+    @Inject(method = "updateAvailableVRAM", at = @At("HEAD"), cancellable = true, require = 0)
+    private void atomplus$skipVram(CallbackInfo ci) {
+        if (VulkanActive.active) ci.cancel();
+    }
+
+    @WrapOperation(method = "export", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/buffers/GpuFence;awaitCompletion(J)Z"), require = 0)
+    private boolean atomplus$submitThenAwait(GpuFence fence, long timeout, Operation<Boolean> original) {
+        if (VulkanActive.active) XaeroVulkan.submit();
+        return original.call(fence, timeout);
+    }
+
+    @WrapOperation(method = {"putColour", "applyChunkHighlightColors"}, at = @At(value = "INVOKE", target = "Ljava/nio/ByteBuffer;putInt(II)Ljava/nio/ByteBuffer;"), require = 0)
+    private ByteBuffer atomplus$putColour(ByteBuffer buffer, int pos, int colour, Operation<ByteBuffer> original) {
+        return VulkanActive.active ? XaeroVulkan.putColour(buffer, pos, colour) : original.call(buffer, pos, colour);
+    }
+
+    @WrapOperation(method = "applyChunkHighlightColors", at = @At(value = "INVOKE", target = "Ljava/nio/ByteBuffer;getInt(I)I"), require = 0)
+    private int atomplus$getColour(ByteBuffer buffer, int pos, Operation<Integer> original) {
+        return VulkanActive.active ? XaeroVulkan.getColour(buffer, pos) : original.call(buffer, pos);
+    }
+}

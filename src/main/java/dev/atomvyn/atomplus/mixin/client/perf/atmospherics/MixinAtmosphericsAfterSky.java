@@ -1,0 +1,101 @@
+package dev.atomvyn.atomplus.mixin.client.perf.atmospherics;
+
+//? if >= 26.4 {
+/*import com.bawnorton.mixinsquared.TargetHandler;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.blaze3d.systems.RenderPass;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.SkyRenderer;
+import net.minecraft.client.renderer.state.level.SkyRenderState;
+import org.joml.Vector4f;
+import dev.atomvyn.atomplus.client.perf.SkyFarPlane;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+@Mixin(value = LevelRenderer.class, priority = 1500)
+public class MixinAtmosphericsAfterSky {
+    @TargetHandler(mixin = "com.beash.atmospherics.mixin.WorldRendererMixin", name = "atmospherics$renderSkyLayers")
+    @WrapMethod(method = "@MixinSquared:Handler", require = 0, expect = 0)
+    private void atomplus$deferAtmosphericsSkyLayers(SkyRenderer renderer, SkyRenderState state, RenderPass pass, Vector4f fogColor, Operation<Void> sky, Operation<Void> original) {
+        SkyFarPlane.skyLayers(original, renderer, state, pass, fogColor, sky);
+    }
+
+    @TargetHandler(mixin = "com.beash.atmospherics.mixin.WorldRendererMixin", name = "atmospherics$renderSkyLayers")
+    @WrapOperation(method = "@MixinSquared:Handler", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;atmospherics$renderHorizonHaze(Lcom/mojang/blaze3d/systems/RenderPass;)V"), require = 0, expect = 0)
+    private void atomplus$holdAtmosphericsHaze(LevelRenderer renderer, RenderPass pass, Operation<Void> original) {
+        if (!SkyFarPlane.holdsLayers()) {
+            original.call(renderer, pass);
+        }
+    }
+
+    @TargetHandler(mixin = "com.beash.atmospherics.mixin.WorldRendererMixin", name = "atmospherics$renderSkyLayers")
+    @WrapOperation(method = "@MixinSquared:Handler", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;ambientfog$renderCometLayer(Lcom/mojang/blaze3d/systems/RenderPass;)V"), require = 0, expect = 0)
+    private void atomplus$holdAtmosphericsComets(LevelRenderer renderer, RenderPass pass, Operation<Void> original) {
+        if (!SkyFarPlane.holdsLayers()) {
+            original.call(renderer, pass);
+        }
+    }
+}
+*///?} else if >= 26.3 {
+/*import com.bawnorton.mixinsquared.TargetHandler;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.mojang.blaze3d.systems.CommandEncoder;
+import com.mojang.blaze3d.systems.RenderPass;
+import com.mojang.blaze3d.textures.GpuTextureView;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.state.level.SkyRenderState;
+import org.joml.Vector4fc;
+import dev.atomvyn.atomplus.client.perf.SkyFarPlane;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import java.util.Optional;
+import java.util.OptionalDouble;
+import java.util.function.Supplier;
+
+@Mixin(value = LevelRenderer.class, priority = 1500)
+public class MixinAtmosphericsAfterSky {
+    @TargetHandler(mixin = "com.beash.atmospherics.mixin.WorldRendererMixin", name = "ambientfog$renderHorizonHazeLayer")
+    @WrapMethod(method = "@MixinSquared:Handler", require = 0, expect = 0)
+    private void atomplus$deferAtmosphericsHaze(GpuBufferSlice fog, SkyRenderState state, CallbackInfo ci, Operation<Void> original) {
+        if (SkyFarPlane.hasDeferred() && !SkyFarPlane.isDrawing()) {
+            SkyFarPlane.afterSky(original, fog, state, ci);
+        } else {
+            original.call(fog, state, ci);
+        }
+    }
+
+    @TargetHandler(mixin = "com.beash.atmospherics.mixin.WorldRendererMixin", name = "ambientfog$renderCometLayer")
+    @WrapMethod(method = "@MixinSquared:Handler", require = 0, expect = 0)
+    private void atomplus$deferAtmosphericsComets(GpuBufferSlice fog, SkyRenderState state, CallbackInfo ci, Operation<Void> original) {
+        if (SkyFarPlane.hasDeferred() && !SkyFarPlane.isDrawing()) {
+            SkyFarPlane.afterSky(original, fog, state, ci);
+        } else {
+            original.call(fog, state, ci);
+        }
+    }
+
+    @WrapOperation(
+            method = "ambientfog$drawMesh",
+            at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/CommandEncoder;createRenderPass(Ljava/util/function/Supplier;Lcom/mojang/blaze3d/textures/GpuTextureView;Ljava/util/Optional;Lcom/mojang/blaze3d/textures/GpuTextureView;Ljava/util/OptionalDouble;)Lcom/mojang/blaze3d/systems/RenderPass;"),
+            require = 0, expect = 0
+    )
+    private static RenderPass atomplus$hostAtmosphericsHaze(CommandEncoder encoder, Supplier<String> label, GpuTextureView color, Optional<Vector4fc> clearColor, GpuTextureView depth, OptionalDouble clearDepth, Operation<RenderPass> original) {
+        RenderPass host = SkyFarPlane.hostPass(color, depth);
+        return host != null ? host : original.call(encoder, label, color, clearColor, depth, clearDepth);
+    }
+
+    @WrapOperation(method = "ambientfog$drawMesh", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderPass;close()V"), require = 0, expect = 0)
+    private static void atomplus$keepAtmosphericsHazeHost(RenderPass pass, Operation<Void> original) {
+        if (!SkyFarPlane.isHosting()) {
+            original.call(pass);
+        }
+    }
+}
+*///?}

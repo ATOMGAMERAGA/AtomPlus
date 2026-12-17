@@ -1,0 +1,46 @@
+package dev.atomvyn.atomplus.mixin.client.perf;
+
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import net.minecraft.client.renderer.entity.layers.VillagerProfessionLayer;
+//? if >= 1.21.11 {
+import net.minecraft.resources.Identifier;
+//?} else
+/*import net.minecraft.resources.ResourceLocation;*/
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@Mixin(VillagerProfessionLayer.class)
+public abstract class MixinVillagerTextureCache {
+    //? if >= 1.21.11 {
+    @Unique
+    private final Map<String, Map<Identifier, Identifier>> atomplus$textures = new HashMap<>();
+    //?} else {
+    /*@Unique
+    private final Map<String, Map<ResourceLocation, ResourceLocation>> atomplus$textures = new HashMap<>();
+    *///?}
+
+    // Vanilla rebuilds the texture path for every villager layer each frame
+    //? if >= 1.21.11 {
+    @WrapMethod(method = "getIdentifier(Ljava/lang/String;Lnet/minecraft/resources/Identifier;)Lnet/minecraft/resources/Identifier;")
+    private Identifier atomplus$inline$cachedTexture(String type, Identifier key, Operation<Identifier> original) {
+    //?} else {
+    /*@WrapMethod(method = "getResourceLocation(Ljava/lang/String;Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/resources/ResourceLocation;")
+    private ResourceLocation atomplus$inline$cachedTexture(String type, ResourceLocation key, Operation<ResourceLocation> original) {
+    *///?}
+        var textures = this.atomplus$textures.get(type);
+        if (textures == null) {
+            textures = new HashMap<>();
+            this.atomplus$textures.put(type, textures);
+        }
+        var texture = textures.get(key);
+        if (texture == null) {
+            texture = original.call(type, key);
+            textures.put(key, texture);
+        }
+        return texture;
+    }
+}

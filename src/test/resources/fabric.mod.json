@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "id": "atomplus-test",
+  "version": "1",
+  "provides": ["yosbr", "config_manager", "defaultoptions"]
+}
