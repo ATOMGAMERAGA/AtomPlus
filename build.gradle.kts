@@ -300,9 +300,7 @@ tasks.test {
 }
 
 tasks.withType<ProcessResources>().configureEach {
-    // the original Polydium license and notice travel inside the jar
-    from(rootProject.file("LICENSE.md")) { rename { "LICENSE-Polydium.md" } }
-    from(rootProject.file("NOTICE.md"))
+    from(rootProject.file("LICENSE.md"), rootProject.file("NOTICE.md"))
     val modName = project.property("mod.name") as String
     val sodiumMin = optionalProperty("mod.sodium_min")
     val asyncParticlesMin: String? = providers.gradleProperty("mod.asyncparticles_min").orNull

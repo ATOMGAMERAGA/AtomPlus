@@ -1,20 +1,35 @@
-# AtomPlus — notice
+# AtomPlus · Third-party notices
 
-AtomPlus is an unofficial, modified build of **Polydium** by Polyfrost Inc.
-(<https://github.com/Polyfrost/Polydium>), renamed and maintained by Atom (@atomvyn).
+AtomPlus is developed and maintained by Atom (@atomvyn). See [LICENSE.md](LICENSE.md) for the AtomPlus Personal Use License.
 
-Changes from Polydium:
-- The OneConfig dependency was removed: no config menu, no Right Shift keybind, no OneConfig notifications.
-- The Vulkan prompt and graphics-backend popups were removed. When Vulkan is available, AtomPlus selects it
-  silently; it applies from the next game start.
-- Settings live in `config/atomplus.json`.
-- Only Minecraft 26.2 (Fabric) is built.
+## Source attribution
 
-Polydium is licensed under the PolyForm Shield License 1.0.0
-(<https://polyformproject.org/licenses/shield/1.0.0>), included as `LICENSE-Polydium.md`.
-The upstream license restricts competing products, including free ones.
+AtomPlus contains modified code from [Polydium](https://github.com/Polyfrost/Polydium) by Polyfrost Inc. The upstream terms are available at <https://polyformproject.org/licenses/shield/1.0.0>.
 
-For AtomPlus 1.0.0 on Minecraft 26.2, the maintainer reports receiving separate verbal
-permission from Polyfrost to publish the modified source and JAR on GitHub and to
-include the JAR in the maintainer's modpack. This statement records the maintainer's
-account of that conversation. It grants no additional permissions to third parties.
+## MixinSquared
+
+The bundled [MixinSquared](https://github.com/Bawnorton/MixinSquared) library carries the following license.
+
+MIT License
+
+Copyright (c) 2023-present Bawnorton
+
+Copyright (c) 2022-present LlamaLad7
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

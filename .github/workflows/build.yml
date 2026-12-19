@@ -69,7 +69,7 @@ jobs:
 
       - name: Check packaged license and attribution
         run: |
-          unzip -p "${{ steps.mod-jar.outputs.path }}" LICENSE-Polydium.md | cmp - LICENSE.md
+          unzip -p "${{ steps.mod-jar.outputs.path }}" LICENSE.md | cmp - LICENSE.md
           unzip -p "${{ steps.mod-jar.outputs.path }}" NOTICE.md | cmp - NOTICE.md
 
       - name: Upload built mod jar

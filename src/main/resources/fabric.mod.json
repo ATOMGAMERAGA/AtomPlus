@@ -7,10 +7,7 @@
     "authors": [
         "Atom (@atomvyn)"
     ],
-    "contributors": [
-        "Polyfrost (original Polydium code, PolyForm Shield 1.0.0)"
-    ],
-    "license": "LicenseRef-PolyForm-Shield-1.0.0",
+    "license": "LicenseRef-AtomPlus",
     "contact": {
         "sources": "https://github.com/ATOMGAMERAGA/AtomPlus",
         "issues": "https://github.com/ATOMGAMERAGA/AtomPlus/issues"

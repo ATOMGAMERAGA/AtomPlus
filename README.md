@@ -1,35 +1,26 @@
 <img src="src/main/resources/assets/atomplus/icon.png" alt="AtomPlus" width="96">
 
-# AtomPlus 1.0.0
+# AtomPlus
 
-AtomPlus is an unofficial client-side modification of [Polydium](https://github.com/Polyfrost/Polydium) by Polyfrost Inc. This build targets Minecraft Java Edition 26.2 on Fabric.
+**Minecraft 26.2 · Fabric · Client only**
 
-**[Download AtomPlus 1.0.0 for Fabric 26.2](https://github.com/ATOMGAMERAGA/AtomPlus/releases/download/v1.0.0/atomplus-1.0.0%2B26.2.jar)** · [Release notes](https://github.com/ATOMGAMERAGA/AtomPlus/releases/tag/v1.0.0) · [SHA-256](https://github.com/ATOMGAMERAGA/AtomPlus/releases/download/v1.0.0/SHA256SUMS)
+Developed and maintained by [Atom (@atomvyn)](https://github.com/ATOMGAMERAGA).
 
-## Changes
+AtomPlus optimizes client rendering, including particle processing and frame updates. It keeps settings in a single JSON file and runs without an in-game configuration menu.
 
-- Settings are stored in `config/atomplus.json`. Close Minecraft before editing the file.
-- The OneConfig menu, notifications and Right Shift shortcut are removed.
-- When the availability check succeeds, the mod can select Vulkan automatically for the next launch without a confirmation dialog.
+**[Download AtomPlus 1.0.1](https://github.com/ATOMGAMERAGA/AtomPlus/releases/download/v1.0.1/atomplus-1.0.1%2B26.2.jar)** · [Release notes](https://github.com/ATOMGAMERAGA/AtomPlus/releases/tag/v1.0.1) · [SHA-256](dist/SHA256SUMS)
 
-## Installation
+## Install
 
-Use Java 25, Fabric Loader, [Fabric API](https://modrinth.com/mod/fabric-api) and [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin) 1.13.13 or later. Sodium 0.9.0 or later is optional. Keep Polydium and VulkanMod out of the same instance.
+1. Use Minecraft Java Edition 26.2 with Java 25 and Fabric Loader.
+2. Install [Fabric API](https://modrinth.com/mod/fabric-api) and [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin) 1.13.13 or later. Sodium 0.9.0 or later is optional.
+3. Remove any previous AtomPlus JAR, VulkanMod and other builds of the same codebase. Put the downloaded JAR in the client instance's `mods` folder.
+4. Start Minecraft once to generate `config/atomplus.json`. Close the game before editing it.
 
-Put the JAR in the client instance's `mods` folder with its dependencies. Start Minecraft once to create the settings file.
+On supported systems, AtomPlus can select Vulkan automatically. The change takes effect the next time you start the game.
 
-## Build from source
+## Personal use
 
-Run the Gradle wrapper from the project root with JDK 25.
+You can install the official JAR for personal, noncommercial gameplay and share the release link. Ask Atom for written permission before redistributing AtomPlus, including it in a shared modpack or reusing covered code or artwork.
 
-```powershell
-.\gradlew.bat :26.2-fabric:build
-```
-
-The client JAR is written to `versions/26.2-fabric/build/libs/atomplus-1.0.0+26.2.jar`.
-
-## Attribution and distribution
-
-Atom (@atomvyn) maintains AtomPlus. Polyfrost Inc. created Polydium. The upstream code is covered by the [PolyForm Shield License 1.0.0](LICENSE.md), including its noncompetition terms. The [notice](NOTICE.md) describes the changes and the scope of the verbal permission reported by the maintainer. This repository grants no additional redistribution rights.
-
-For a modpack using the original mod, see [Polydium on Modrinth](https://modrinth.com/mod/polydium).
+[AtomPlus Personal Use License](LICENSE.md) · [Third-party notices](NOTICE.md) · [Report an issue](https://github.com/ATOMGAMERAGA/AtomPlus/issues)
