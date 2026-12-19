@@ -1,20 +1,20 @@
 package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 
 //? if >= 26.3 {
-/*import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 //? if >= 26.4 {
-/^import com.mojang.blaze3d.pipeline.PipelineBuilder;
+/*import com.mojang.blaze3d.pipeline.PipelineBuilder;
 import com.mojang.blaze3d.pipeline.ShaderSource;
-import com.mojang.blaze3d.systems.GpuDevice;
-import com.mojang.blaze3d.pipeline.CompiledRenderPipeline;
+import com.mojang.renderpearl.api.device.GpuDevice;
+import com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline;
 import com.mojang.renderpearl.api.pipeline.RenderPassLayout;
 import dev.atomvyn.atomplus.mixin.client.perf.FrontendGpuDeviceAccessor;
-^///?} else {
-import com.mojang.blaze3d.shaders.ShaderSource;
+*///?} else {
+import com.mojang.renderpearl.api.pipeline.ShaderSource;
 import com.mojang.renderpearl.backend.api.BackendRenderPipeline;
-import com.mojang.blaze3d.systems.GpuDeviceBackend;
+import com.mojang.renderpearl.backend.api.GpuDeviceBackend;
 import com.mojang.renderpearl.frontend.shaders.PipelineBuilder;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ReferenceArrayList;
@@ -30,7 +30,7 @@ import org.spongepowered.asm.mixin.Shadow;
 @Mixin(PipelineBuilder.class)
 public abstract class MixinPipelineBuilderCompileGuard {
     //? if >= 26.4 {
-    /^@Shadow
+    /*@Shadow
     @Final
     private GpuDevice device;
 
@@ -42,7 +42,7 @@ public abstract class MixinPipelineBuilderCompileGuard {
         }
         return original.call(pipeline, subpass, source);
     }
-    ^///?} else {
+    *///?} else {
     @Shadow
     @Final
     private GpuDeviceBackend backendDevice;
@@ -63,4 +63,4 @@ public abstract class MixinPipelineBuilderCompileGuard {
     }
     //?}
 }
-*///?}
+//?}

@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.sodium.vulkan;
 
 //? if >= 26.1 {
-import com.mojang.blaze3d.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import net.caffeinemc.mods.sodium.mixin.core.GlBufferAccessor;
 import dev.atomvyn.atomplus.vulkan.VulkanGpuBuffer;
 import dev.atomvyn.atomplus.vulkan.sodium.SodiumVulkan;

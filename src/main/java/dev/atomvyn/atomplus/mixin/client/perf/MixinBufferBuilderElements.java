@@ -5,8 +5,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.VertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormatElement;
+import com.mojang.renderpearl.api.vertex.VertexFormat;
+import com.mojang.renderpearl.api.vertex.VertexFormatElement;
 import dev.atomvyn.atomplus.client.perf.BufferBuilderElements;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,7 +21,7 @@ public class MixinBufferBuilderElements {
 
     @WrapOperation(
         method = "<init>",
-        at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/VertexFormat;getElement(Ljava/lang/String;)Lcom/mojang/blaze3d/vertex/VertexFormatElement;")
+        at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/vertex/VertexFormat;getElement(Ljava/lang/String;)Lcom/mojang/renderpearl/api/vertex/VertexFormatElement;")
     )
     private VertexFormatElement atomplus$cachedElement(VertexFormat format, String name, Operation<VertexFormatElement> original, @Local(ordinal = 1) int index) {
         String[] names = elementNames;

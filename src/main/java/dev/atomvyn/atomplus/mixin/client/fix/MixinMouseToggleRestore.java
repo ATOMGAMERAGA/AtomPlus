@@ -12,9 +12,9 @@ public abstract class MixinMouseToggleRestore {
     @ModifyExpressionValue(method = "shouldRestoreStateOnScreenClosed", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/InputConstants$Key;getType()Lcom/mojang/blaze3d/platform/InputConstants$Type;"))
     private InputConstants.Type atomplus$restoreAnyKeyType(InputConstants.Type type) {
         //? if >= 26.3 {
-        /*return InputConstants.Type.KEYBOARD;
-        *///?} else
-        return InputConstants.Type.KEYSYM;
+        return InputConstants.Type.KEYBOARD;
+        //?} else
+        //return InputConstants.Type.KEYSYM;
     }
 }
 //?}

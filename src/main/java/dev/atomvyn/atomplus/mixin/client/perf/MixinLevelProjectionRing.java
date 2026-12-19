@@ -3,8 +3,8 @@ package dev.atomvyn.atomplus.mixin.client.perf;
 //? if >= 1.21.8 {
 import com.mojang.blaze3d.buffers.Std140Builder;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.buffers.GpuBuffer;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import net.minecraft.client.renderer.MappableRingBuffer;
 //? if >= 26.1 {
 import net.minecraft.client.renderer.Projection;
@@ -53,7 +53,7 @@ public abstract class MixinLevelProjectionRing implements LevelProjectionRing {
     //? if >= 26.1 {
     @Inject(method = "writeBuffer", at = @At("HEAD"), cancellable = true)
     //?} else {
-    /*@Inject(method = "getBuffer(Lorg/joml/Matrix4f;)Lcom/mojang/blaze3d/buffers/GpuBufferSlice;", at = @At("HEAD"), cancellable = true)
+    /*@Inject(method = "getBuffer(Lorg/joml/Matrix4f;)Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;", at = @At("HEAD"), cancellable = true)
     *///?}
     private void atomplus$writeRing(Matrix4f projectionMatrix, CallbackInfoReturnable<GpuBufferSlice> cir) {
         if (!this.atomplus$level) {

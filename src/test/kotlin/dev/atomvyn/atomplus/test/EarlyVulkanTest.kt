@@ -534,14 +534,14 @@ class EarlyVulkanTest {
         "\t... 10 more",
         "",
         "A detailed walkthrough of the error, its code path and all known details is as follows:",
-        "\tat knot//com.mojang.blaze3d.vulkan.VulkanDevice.submit(VulkanDevice.java:1)",
+        "\tat knot//com.mojang.renderpearl.backend.vulkan.VulkanDevice.submit(VulkanDevice.java:1)",
     )
 
     private val vulkanCrash = listOf(
         "Description: Initializing game",
         "",
         "java.lang.IllegalStateException: vkCreateDevice failed",
-        "\tat knot//com.mojang.blaze3d.vulkan.VulkanBackend.createDevice(VulkanBackend.java:80)",
+        "\tat knot//com.mojang.renderpearl.backend.vulkan.VulkanBackend.createDevice(VulkanBackend.java:80)",
         "\tat knot//net.minecraft.client.Minecraft.<init>(Minecraft.java:500)",
         "",
         "A detailed walkthrough of the error, its code path and all known details is as follows:",
@@ -566,7 +566,7 @@ class EarlyVulkanTest {
 
         val pump = StackTraceElement("org.lwjgl.sdl.SDLEvents", "SDL_PumpEvents", null, 0)
         val handler = StackTraceElement("com.mojang.blaze3d.platform.SDLEventHandler", "flushInputEvents", null, 0)
-        val backend = StackTraceElement("com.mojang.blaze3d.vulkan.VulkanBackend", "createDevice", null, 0)
+        val backend = StackTraceElement("com.mojang.renderpearl.backend.vulkan.VulkanBackend", "createDevice", null, 0)
         assertFalse(EarlyVulkan.renderCrash(RuntimeException().apply { stackTrace = arrayOf(pump, handler) }))
         assertTrue(EarlyVulkan.renderCrash(RuntimeException().apply { stackTrace = arrayOf(backend, pump) }))
     }
@@ -803,7 +803,7 @@ class EarlyVulkanTest {
     }
 
     //? if >= 26.3 {
-    /*@Test
+    @Test
     fun glDriverLoadCrashIsDetected() {
         Files.write(options, listOf("version:${EarlyVulkan.BACKEND_FIX_VERSION}", "startedCleanly:false"))
         Files.setLastModifiedTime(options, FileTime.from(Instant.now().minus(Duration.ofMinutes(1))))
@@ -829,10 +829,10 @@ class EarlyVulkanTest {
         EarlyVulkan()
         assertFalse(EarlyVulkan.glLoadCrashed)
     }
-    *///?}
+    //?}
 
     //? if >= 26.3 {
-    /*@Test
+    @Test
     fun glDriverLoadCrashLeavesAutomaticOpenGl() {
         Files.write(options, listOf("version:${EarlyVulkan.BACKEND_FIX_VERSION}", "preferredGraphicsBackend:\"opengl\"", "startedCleanly:false"))
         Files.setLastModifiedTime(options, FileTime.from(Instant.now().minus(Duration.ofMinutes(1))))
@@ -847,7 +847,7 @@ class EarlyVulkanTest {
 
         assertTrue(Files.readAllLines(options).contains("preferredGraphicsBackend:\"vulkan\""))
     }
-    *///?}
+    //?}
 
     //? if >= 26.2 {
     @Test

@@ -7,29 +7,29 @@ import dev.atomvyn.atomplus.client.perf.OcclusionDepth;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 //? if >= 26.3 {
-/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.systems.RenderPass;
+import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.frontend.FrontendRenderPass;
 import net.minecraft.client.renderer.chunk.ChunkSectionsToRender;
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 import dev.atomvyn.atomplus.client.perf.GpuWaitMeter;
 import dev.atomvyn.atomplus.client.perf.MainPassSwap;
-*///?}
+//?}
 //? if >= 26.4 {
-/*import com.mojang.blaze3d.textures.FilterMode;
+/*import com.mojang.renderpearl.api.textures.FilterMode;
 import net.minecraft.client.renderer.LevelTargetBundle;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Shadow;
 *///?}
 //? if < 26.3 {
-import org.spongepowered.asm.mixin.injection.Inject;
+/*import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-//?}
+*///?}
 
 @Mixin(value = LevelRenderer.class, priority = 900)
 public abstract class MixinOcclusionDepthCapture {
@@ -40,7 +40,7 @@ public abstract class MixinOcclusionDepthCapture {
 
     *///?}
     //? if >= 26.3 {
-    /*@WrapOperation(method = "executeSolid", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;executeSolid(Lcom/mojang/blaze3d/systems/RenderPass;)V"))
+    @WrapOperation(method = "executeSolid", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;executeSolid(Lcom/mojang/renderpearl/api/commands/RenderPass;)V"))
     private void atomplus$captureOpaqueDepth(FeatureRenderDispatcher.PreparedFrame frame, RenderPass pass, Operation<Void> original) {
         boolean foreign = !(pass instanceof FrontendRenderPass) && !MainPassSwap.owns(pass);
 
@@ -63,8 +63,8 @@ public abstract class MixinOcclusionDepthCapture {
         long reopen = System.nanoTime();
 
         //? if >= 26.4 {
-        /^RenderPass features = MainPassSwap.reopen(pass, mainTarget, reopened -> reopened.setUniform("WaterMaskSampler", this.targets.waterMask.get().getColorTextureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST)));
-        ^///?} else
+        /*RenderPass features = MainPassSwap.reopen(pass, mainTarget, reopened -> reopened.setUniform("WaterMaskSampler", this.targets.waterMask.get().getColorTextureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST)));
+        *///?} else
         RenderPass features = MainPassSwap.reopen(pass, mainTarget, null);
 
         GpuWaitMeter.addCullCost(closed - start + System.nanoTime() - reopen);
@@ -72,11 +72,11 @@ public abstract class MixinOcclusionDepthCapture {
     }
 
     //? if >= 26.4 {
-    /^@WrapOperation(method = "lambda$addMainPass$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;executeSolid(Lnet/minecraft/client/renderer/chunk/ChunkSectionsToRender;Lnet/minecraft/client/renderer/chunk/ChunkSectionsToRender$ImprovedFogTextures;Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;Lcom/mojang/blaze3d/systems/RenderPass;Z)V"))
+    /*@WrapOperation(method = "lambda$addMainPass$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;executeSolid(Lnet/minecraft/client/renderer/chunk/ChunkSectionsToRender;Lnet/minecraft/client/renderer/chunk/ChunkSectionsToRender$ImprovedFogTextures;Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;Lcom/mojang/renderpearl/api/commands/RenderPass;Z)V"))
     private void atomplus$continueAfterCapture(LevelRenderer renderer, ChunkSectionsToRender sections, ChunkSectionsToRender.ImprovedFogTextures fogTextures, FeatureRenderDispatcher.PreparedFrame frame, RenderPass pass, boolean waterMask, Operation<Void> original, @Local LocalRef<RenderPass> mainPass) {
         original.call(renderer, sections, fogTextures, frame, pass, waterMask);
-    ^///?} else {
-    @WrapOperation(method = "lambda$addMainPass$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;executeSolid(Lnet/minecraft/client/renderer/chunk/ChunkSectionsToRender;Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;Lcom/mojang/blaze3d/systems/RenderPass;)V"))
+    *///?} else {
+    @WrapOperation(method = "lambda$addMainPass$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;executeSolid(Lnet/minecraft/client/renderer/chunk/ChunkSectionsToRender;Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;Lcom/mojang/renderpearl/api/commands/RenderPass;)V"))
     private void atomplus$continueAfterCapture(LevelRenderer renderer, ChunkSectionsToRender sections, FeatureRenderDispatcher.PreparedFrame frame, RenderPass pass, Operation<Void> original, @Local LocalRef<RenderPass> mainPass) {
         original.call(renderer, sections, frame, pass);
     //?}
@@ -86,14 +86,14 @@ public abstract class MixinOcclusionDepthCapture {
         if (reopened != null)
             mainPass.set(reopened);
     }
-    *///?} else if >= 26.2 {
-    @Inject(method = "lambda$addMainPass$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;executeSolid()V"))
+    //?} else if >= 26.2 {
+    /*@Inject(method = "lambda$addMainPass$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;executeSolid()V"))
     private void atomplus$captureOpaqueDepth(CallbackInfo ci) {
         if (OcclusionDepth.canCapture()) {
             OcclusionDepth.capture(Minecraft.getInstance().gameRenderer.mainRenderTarget());
         }
     }
-    //?} else if >= 26.1 {
+    *///?} else if >= 26.1 {
     /*@Inject(method = "lambda$addMainPass$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher;renderSolidFeatures()V"))
     private void atomplus$captureOpaqueDepth(CallbackInfo ci) {
         if (OcclusionDepth.canCapture()) {

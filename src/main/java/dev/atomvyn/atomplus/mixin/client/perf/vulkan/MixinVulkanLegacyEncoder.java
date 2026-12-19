@@ -5,10 +5,10 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.logging.LogUtils;
 //? if < 26.4
-import com.mojang.blaze3d.systems.RenderPassDescriptor;
-import com.mojang.blaze3d.vulkan.VulkanCommandEncoder;
-import com.mojang.blaze3d.vulkan.VulkanDevice;
-import com.mojang.blaze3d.vulkan.VulkanRenderPass;
+import com.mojang.renderpearl.api.commands.RenderPassDescriptor;
+import com.mojang.renderpearl.backend.vulkan.VulkanCommandEncoder;
+import com.mojang.renderpearl.backend.vulkan.VulkanDevice;
+import com.mojang.renderpearl.backend.vulkan.VulkanRenderPass;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.vulkan.VkCommandBuffer;
 import org.lwjgl.vulkan.VkDependencyInfo;
@@ -51,9 +51,9 @@ public abstract class MixinVulkanLegacyEncoder implements VulkanLegacyRendering.
     private @Nullable VulkanRenderPass currentRenderPass;
 
     //? if >= 26.3 {
-    /*@Shadow
+    @Shadow
     private @Nullable VkCommandBuffer currentInitCommandBuffer;
-    *///?}
+    //?}
 
     @Shadow
     private void endCommandBuffer() {
@@ -126,9 +126,9 @@ public abstract class MixinVulkanLegacyEncoder implements VulkanLegacyRendering.
     @Inject(method = "destroy", at = @At("HEAD"))
     private void atomplus$endOpenCommandBuffer(CallbackInfo ci) {
         //? if >= 26.3 {
-        /*boolean open = this.currentCommandBuffer != null || this.currentInitCommandBuffer != null;
-        *///?} else
-        boolean open = this.currentCommandBuffer != null;
+        boolean open = this.currentCommandBuffer != null || this.currentInitCommandBuffer != null;
+        //?} else
+        //boolean open = this.currentCommandBuffer != null;
         if (open && this.currentRenderPass == null) {
             atomplus$LOGGER.warn("Ending open Vulkan command buffer before device shutdown");
             this.endCommandBuffer();

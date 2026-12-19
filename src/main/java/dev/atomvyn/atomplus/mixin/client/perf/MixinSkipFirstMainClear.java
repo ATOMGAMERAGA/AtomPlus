@@ -3,16 +3,16 @@ package dev.atomvyn.atomplus.mixin.client.perf;
 //? if >= 1.21.5 && < 26.4 {
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.systems.CommandEncoder;
-import com.mojang.blaze3d.textures.GpuTexture;
+import com.mojang.renderpearl.api.commands.CommandEncoder;
+import com.mojang.renderpearl.api.textures.GpuTexture;
 //? if < 26.3
-import net.minecraft.client.DeltaTracker;
+//import net.minecraft.client.DeltaTracker;
 //? if < 26.3
-import net.minecraft.client.Minecraft;
+//import net.minecraft.client.Minecraft;
 //? if >= 26.1
 import net.minecraft.client.renderer.GameRenderer;
 //? if >= 26.3
-//import net.minecraft.client.renderer.state.GameRenderState;
+import net.minecraft.client.renderer.state.GameRenderState;
 //? if >= 26.2
 import org.joml.Vector4fc;
 import dev.atomvyn.atomplus.client.perf.MainClearCompat;
@@ -31,23 +31,23 @@ public abstract class MixinSkipFirstMainClear {
     @Shadow
     @Final
     //? if >= 26.3 {
-    /*private GameRenderState gameRenderState;
-    *///?} else {
-    private Minecraft minecraft;
-    //?}
+    private GameRenderState gameRenderState;
+    //?} else {
+    /*private Minecraft minecraft;
+    *///?}
 
     //? if >= 26.2 {
-    @WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/CommandEncoder;clearColorAndDepthTextures(Lcom/mojang/blaze3d/textures/GpuTexture;Lorg/joml/Vector4fc;Lcom/mojang/blaze3d/textures/GpuTexture;D)V"))
+    @WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/commands/CommandEncoder;clearColorAndDepthTextures(Lcom/mojang/renderpearl/api/textures/GpuTexture;Lorg/joml/Vector4fc;Lcom/mojang/renderpearl/api/textures/GpuTexture;D)V"))
     //?} else {
-    /*@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/CommandEncoder;clearColorAndDepthTextures(Lcom/mojang/blaze3d/textures/GpuTexture;ILcom/mojang/blaze3d/textures/GpuTexture;D)V"))
+    /*@WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/commands/CommandEncoder;clearColorAndDepthTextures(Lcom/mojang/renderpearl/api/textures/GpuTexture;ILcom/mojang/renderpearl/api/textures/GpuTexture;D)V"))
     *///?}
     //? if >= 26.3 {
-    /*private void atomplus$skipClearBeforeLevel(CommandEncoder encoder, GpuTexture colorTexture, Vector4fc clearColor, GpuTexture depthTexture, double clearDepth, Operation<Void> original) {
+    private void atomplus$skipClearBeforeLevel(CommandEncoder encoder, GpuTexture colorTexture, Vector4fc clearColor, GpuTexture depthTexture, double clearDepth, Operation<Void> original) {
         if (this.gameRenderState.shouldRenderLevel && !MainClearCompat.worldClearReplaced()) {
-    *///?} else if >= 26.2 {
-    private void atomplus$skipClearBeforeLevel(CommandEncoder encoder, GpuTexture colorTexture, Vector4fc clearColor, GpuTexture depthTexture, double clearDepth, Operation<Void> original, DeltaTracker deltaTracker, boolean advanceGameTime) {
+    //?} else if >= 26.2 {
+    /*private void atomplus$skipClearBeforeLevel(CommandEncoder encoder, GpuTexture colorTexture, Vector4fc clearColor, GpuTexture depthTexture, double clearDepth, Operation<Void> original, DeltaTracker deltaTracker, boolean advanceGameTime) {
         if (this.minecraft.isGameLoadFinished() && advanceGameTime && this.minecraft.level != null && !MainClearCompat.worldClearReplaced()) {
-    //?} else {
+    *///?} else {
     /*private void atomplus$skipClearBeforeLevel(CommandEncoder encoder, GpuTexture colorTexture, int clearColor, GpuTexture depthTexture, double clearDepth, Operation<Void> original, DeltaTracker deltaTracker, boolean advanceGameTime) {
         if (this.minecraft.isGameLoadFinished() && advanceGameTime && this.minecraft.level != null && !MainClearCompat.worldClearReplaced()) {
     *///?}
@@ -60,7 +60,7 @@ public abstract class MixinSkipFirstMainClear {
 //?} else {
 /*@Mixin(Minecraft.class)
 public abstract class MixinSkipFirstMainClear {
-    @WrapOperation(method = "runTick", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/CommandEncoder;clearColorAndDepthTextures(Lcom/mojang/blaze3d/textures/GpuTexture;ILcom/mojang/blaze3d/textures/GpuTexture;D)V"))
+    @WrapOperation(method = "runTick", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/commands/CommandEncoder;clearColorAndDepthTextures(Lcom/mojang/renderpearl/api/textures/GpuTexture;ILcom/mojang/renderpearl/api/textures/GpuTexture;D)V"))
     private void atomplus$skipClearBeforeLevel(CommandEncoder encoder, GpuTexture colorTexture, int clearColor, GpuTexture depthTexture, double clearDepth, Operation<Void> original, boolean advanceGameTime) {
         Minecraft minecraft = (Minecraft) (Object) this;
         if (!minecraft.noRender && minecraft.isGameLoadFinished() && advanceGameTime && minecraft.level != null && !MainClearCompat.worldClearReplaced()) {

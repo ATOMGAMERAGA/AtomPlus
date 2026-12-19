@@ -2,7 +2,7 @@ package dev.atomvyn.atomplus.mixin.client.perf;
 
 
 //? if >= 26.2 && < 26.3 {
-import com.llamalad7.mixinextras.sugar.Local;
+/*import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.renderer.extract.LevelExtractor;
 import net.minecraft.world.TickRateManager;
@@ -27,7 +27,7 @@ public abstract class MixinEntityCullPartialTick {
         EntityCullLerp.end();
     }
 }
-//?} else if < 26.2 {
+*///?} else if < 26.2 {
 /*import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.renderer.LevelRenderer;

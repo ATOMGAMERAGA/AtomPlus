@@ -66,8 +66,7 @@ repositories {
 
     mavenCentral()
     google()
-    maven("https://repo.polyfrost.org/releases")
-    maven("https://repo.polyfrost.org/snapshots")
+    strictMaven("https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1", "DevAuth", "me.djtheredstoner")
     maven("https://redirector.kotlinlang.org/maven/compose-dev")
     maven("https://jitpack.io") {
         content { includeGroupAndSubgroups("com.github") }
@@ -393,7 +392,7 @@ tasks.matching { it.name == "publishModrinth" }.configureEach {
 
 val modJar = extensions.getByType<LoomCompatProjectExtension>().modJar
 
-// lets dependents such as PolyReflex test against unreleased builds via mavenLocal
+// Allow local testing of unreleased builds via mavenLocal.
 publishing {
     publications.create<MavenPublication>("mod") {
         artifactId = modId

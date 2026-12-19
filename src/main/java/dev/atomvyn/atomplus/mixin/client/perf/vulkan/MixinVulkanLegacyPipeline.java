@@ -4,13 +4,13 @@ package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.mojang.blaze3d.vulkan.VulkanDevice;
-import com.mojang.blaze3d.vulkan.VulkanRenderPipeline;
+import com.mojang.renderpearl.backend.vulkan.VulkanDevice;
+import com.mojang.renderpearl.backend.vulkan.VulkanRenderPipeline;
 //? if < 26.3
-import com.mojang.blaze3d.vulkan.VulkanBindGroupLayout;
+//import com.mojang.blaze3d.vulkan.VulkanBindGroupLayout;
 import org.lwjgl.vulkan.VkAllocationCallbacks;
 //? if >= 26.3
-//import org.lwjgl.vulkan.VkDescriptorSetLayoutCreateInfo;
+import org.lwjgl.vulkan.VkDescriptorSetLayoutCreateInfo;
 import org.lwjgl.vulkan.VkDevice;
 import org.lwjgl.vulkan.VkGraphicsPipelineCreateInfo;
 import org.lwjgl.vulkan.VkPipelineRenderingCreateInfoKHR;
@@ -25,7 +25,7 @@ import java.nio.LongBuffer;
 @Mixin(VulkanRenderPipeline.class)
 public abstract class MixinVulkanLegacyPipeline implements VulkanLegacyRendering.Pipeline {
     //? if >= 26.3 {
-    /*@Shadow
+    @Shadow
     @Final
     private long descriptorSetLayout;
 
@@ -38,15 +38,15 @@ public abstract class MixinVulkanLegacyPipeline implements VulkanLegacyRendering
     private static VkDescriptorSetLayoutCreateInfo atomplus$plainSetLayout(VkDescriptorSetLayoutCreateInfo createInfo, int flags, Operation<VkDescriptorSetLayoutCreateInfo> original, @Local(argsOnly = true) VulkanDevice device) {
         return original.call(createInfo, ((VulkanLegacyRendering.Device) device).atomplus$pushDescriptors() ? flags : 0);
     }
-    *///?} else {
-    @Shadow
+    //?} else {
+    /*@Shadow
     public abstract VulkanBindGroupLayout layout();
 
     @Override
     public long atomplus$descriptorSetLayout() {
         return this.layout().handle();
     }
-    //?}
+    *///?}
 
     // Without dynamic rendering, compile against a render pass built from the VkPipelineRenderingCreateInfo vanilla chains
     @WrapOperation(

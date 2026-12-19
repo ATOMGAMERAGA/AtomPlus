@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.sodium;
 
 //? if >= 26.2 {
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import net.caffeinemc.mods.sodium.client.gpu.device.batch.MultiDrawBatch;
 import net.caffeinemc.mods.sodium.client.gpu.device.context.DrawContext;
 import org.lwjgl.system.MemoryUtil;

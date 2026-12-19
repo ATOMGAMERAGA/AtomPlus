@@ -2,17 +2,17 @@ package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 
 //? if >= 1.21.8 {
 //? if >= 26.3 {
-/*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.mojang.blaze3d.pipeline.CompiledRenderPipeline;
-import com.mojang.blaze3d.textures.GpuSampler;
-import com.mojang.blaze3d.textures.GpuTextureView;
-import com.mojang.blaze3d.systems.RenderPassBackend;
-import com.mojang.blaze3d.vulkan.VulkanRenderPass;
+import com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline;
+import com.mojang.renderpearl.api.textures.GpuSampler;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
+import com.mojang.renderpearl.backend.api.RenderPassBackend;
+import com.mojang.renderpearl.backend.vulkan.VulkanRenderPass;
 import com.mojang.renderpearl.frontend.FrontendRenderPass;
 import com.mojang.renderpearl.frontend.FrontendRenderPipeline;
 import com.mojang.renderpearl.util.TextureViewAndSampler;
@@ -28,12 +28,12 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import java.util.HashMap;
 import java.util.function.BiConsumer;
-*///?} else if >= 26.2 {
-import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+//?} else if >= 26.2 {
+/*import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.vulkan.VulkanRenderPass;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.backend.vulkan.VulkanRenderPass;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -43,7 +43,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.HashMap;
 import java.util.Set;
-//?} else {
+*///?} else {
 /*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.spongepowered.asm.mixin.Mixin;
@@ -55,7 +55,7 @@ import java.util.Set;
 *///?}
 
 //? if >= 26.3 {
-/*@Mixin(FrontendRenderPass.class)
+@Mixin(FrontendRenderPass.class)
 public abstract class MixinFrontendRenderPassUniforms implements TextureList.Binder {
     @Unique
     private static long atomplus$passes;
@@ -101,7 +101,7 @@ public abstract class MixinFrontendRenderPassUniforms implements TextureList.Bin
         byte kind = this.atomplus$backendKind;
         if (kind == 0) {
             boolean tracked = this.backend instanceof VulkanRenderPass
-                || "com.mojang.blaze3d.opengl.GlRenderPass".equals(this.backend.getClass().getName()) && !IrisShaders.packInUse();
+                || "com.mojang.renderpearl.backend.opengl.GlRenderPass".equals(this.backend.getClass().getName()) && !IrisShaders.packInUse();
             kind = this.atomplus$backendKind = (byte) (tracked ? 1 : 2);
         }
         return kind == 1;
@@ -130,9 +130,9 @@ public abstract class MixinFrontendRenderPassUniforms implements TextureList.Bin
     private void atomplus$inline$skipRebind(CompiledRenderPipeline pipeline, Operation<Void> original) {
         boolean tracked = this.atomplus$tracksBackend();
         //? if >= 26.4 {
-        /^// nextSubpass unbinds the pipeline, so the next subpass binds it again
+        /*// nextSubpass unbinds the pipeline, so the next subpass binds it again
         if (tracked && pipeline != null && pipeline == this.atomplus$requestedPipeline && pipeline == this.boundPipeline) {
-        ^///?} else
+        *///?} else
         if (tracked && pipeline != null && pipeline == this.atomplus$requestedPipeline) {
             this.constantsPushed = false;
             return;
@@ -180,8 +180,8 @@ public abstract class MixinFrontendRenderPassUniforms implements TextureList.Bin
     }
 
     @WrapOperation(
-        method = "setUniform(Ljava/lang/String;Lcom/mojang/blaze3d/textures/GpuTextureView;Lcom/mojang/blaze3d/textures/GpuSampler;)V",
-        at = @At(value = "NEW", target = "(Lcom/mojang/blaze3d/textures/GpuTextureView;Lcom/mojang/blaze3d/textures/GpuSampler;)Lcom/mojang/renderpearl/util/TextureViewAndSampler;")
+        method = "setUniform(Ljava/lang/String;Lcom/mojang/renderpearl/api/textures/GpuTextureView;Lcom/mojang/renderpearl/api/textures/GpuSampler;)V",
+        at = @At(value = "NEW", target = "(Lcom/mojang/renderpearl/api/textures/GpuTextureView;Lcom/mojang/renderpearl/api/textures/GpuSampler;)Lcom/mojang/renderpearl/util/TextureViewAndSampler;")
     )
     private TextureViewAndSampler atomplus$reuseBoundTexture(GpuTextureView textureView, GpuSampler sampler, Operation<TextureViewAndSampler> original,
                                                              String name) {
@@ -211,7 +211,7 @@ public abstract class MixinFrontendRenderPassUniforms implements TextureList.Bin
 
     @WrapWithCondition(
         method = "setUniform(Ljava/lang/String;Ljava/lang/Object;)V",
-        at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderPassBackend;setUniform(ILjava/lang/Object;)V")
+        at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/api/RenderPassBackend;setUniform(ILjava/lang/Object;)V")
     )
     private boolean atomplus$storeChangedUniform(RenderPassBackend backend, int index, Object value) {
         boolean same = this.atomplus$sameValue;
@@ -219,8 +219,8 @@ public abstract class MixinFrontendRenderPassUniforms implements TextureList.Bin
         return value == null || !same;
     }
 }
-*///?} else if >= 26.2 {
-@Mixin(targets = {"com.mojang.blaze3d.vulkan.VulkanRenderPass", "com.mojang.blaze3d.opengl.GlRenderPass"})
+//?} else if >= 26.2 {
+/*@Mixin(targets = {"com.mojang.renderpearl.backend.vulkan.VulkanRenderPass", "com.mojang.renderpearl.backend.opengl.GlRenderPass"})
 public abstract class MixinFrontendRenderPassUniforms {
     @Unique
     private boolean atomplus$sameValue;
@@ -233,8 +233,8 @@ public abstract class MixinFrontendRenderPassUniforms {
 
     @WrapOperation(
         method = {
-            "setUniform(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBuffer;)V",
-            "setUniform(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V",
+            "setUniform(Ljava/lang/String;Lcom/mojang/renderpearl/api/buffers/GpuBuffer;)V",
+            "setUniform(Ljava/lang/String;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;)V",
             "bindTexture"
         },
         at = @At(value = "INVOKE", target = "Ljava/util/HashMap;put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;")
@@ -253,7 +253,7 @@ public abstract class MixinFrontendRenderPassUniforms {
 
     @WrapWithCondition(
         method = "setPipeline",
-        at = @At(value = "FIELD", target = "Lcom/mojang/blaze3d/vulkan/VulkanRenderPass;anyDescriptorDirty:Z", opcode = Opcodes.PUTFIELD),
+        at = @At(value = "FIELD", target = "Lcom/mojang/renderpearl/backend/vulkan/VulkanRenderPass;anyDescriptorDirty:Z", opcode = Opcodes.PUTFIELD),
         require = 0
     )
     private boolean atomplus$markChangedPipeline(VulkanRenderPass pass, boolean dirty) {
@@ -262,11 +262,11 @@ public abstract class MixinFrontendRenderPassUniforms {
 
     @WrapWithCondition(
         method = {
-            "setUniform(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBuffer;)V",
-            "setUniform(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V",
+            "setUniform(Ljava/lang/String;Lcom/mojang/renderpearl/api/buffers/GpuBuffer;)V",
+            "setUniform(Ljava/lang/String;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;)V",
             "bindTexture"
         },
-        at = @At(value = "FIELD", target = "Lcom/mojang/blaze3d/vulkan/VulkanRenderPass;anyDescriptorDirty:Z", opcode = Opcodes.PUTFIELD),
+        at = @At(value = "FIELD", target = "Lcom/mojang/renderpearl/backend/vulkan/VulkanRenderPass;anyDescriptorDirty:Z", opcode = Opcodes.PUTFIELD),
         require = 0
     )
     private boolean atomplus$markChangedDescriptor(VulkanRenderPass pass, boolean dirty) {
@@ -277,8 +277,8 @@ public abstract class MixinFrontendRenderPassUniforms {
 
     @WrapOperation(
         method = {
-            "setUniform(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBuffer;)V",
-            "setUniform(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V",
+            "setUniform(Ljava/lang/String;Lcom/mojang/renderpearl/api/buffers/GpuBuffer;)V",
+            "setUniform(Ljava/lang/String;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;)V",
             "bindTexture"
         },
         at = @At(value = "INVOKE", target = "Ljava/util/Set;add(Ljava/lang/Object;)Z"),
@@ -290,16 +290,16 @@ public abstract class MixinFrontendRenderPassUniforms {
         return !same && original.call(dirty, name);
     }
 }
-//?} else {
-/*@Mixin(targets = "com.mojang.blaze3d.opengl.GlRenderPass")
+*///?} else {
+/*@Mixin(targets = "com.mojang.renderpearl.backend.opengl.GlRenderPass")
 public abstract class MixinFrontendRenderPassUniforms {
     @Unique
     private boolean atomplus$sameValue;
 
     @WrapOperation(
         method = {
-            "setUniform(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBuffer;)V",
-            "setUniform(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V",
+            "setUniform(Ljava/lang/String;Lcom/mojang/renderpearl/api/buffers/GpuBuffer;)V",
+            "setUniform(Ljava/lang/String;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;)V",
 "bindTexture"
         },
         at = @At(value = "INVOKE", target = "Ljava/util/HashMap;put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;")
@@ -312,8 +312,8 @@ public abstract class MixinFrontendRenderPassUniforms {
 
     @WrapOperation(
         method = {
-            "setUniform(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBuffer;)V",
-            "setUniform(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V",
+            "setUniform(Ljava/lang/String;Lcom/mojang/renderpearl/api/buffers/GpuBuffer;)V",
+            "setUniform(Ljava/lang/String;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;)V",
 "bindTexture"
         },
         at = @At(value = "INVOKE", target = "Ljava/util/Set;add(Ljava/lang/Object;)Z")

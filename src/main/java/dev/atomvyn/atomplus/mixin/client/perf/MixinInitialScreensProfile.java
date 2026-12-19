@@ -9,9 +9,9 @@ import net.minecraft.client.Minecraft;
 //? if >= 26.2
 import net.minecraft.client.gui.Gui;
 //? if >= 26.3
-//import com.mojang.authlib.services.ProfileResult;
+import com.mojang.authlib.services.ProfileResult;
 //? if >= 26.2 && < 26.3
-import com.mojang.authlib.yggdrasil.ProfileResult;
+//import com.mojang.authlib.yggdrasil.ProfileResult;
 //? if < 26.2
 //import java.util.concurrent.CompletableFuture;
 

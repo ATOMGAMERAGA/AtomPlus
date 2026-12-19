@@ -1,8 +1,8 @@
 package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 
 //? if >= 26.3 {
-/*import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
-import com.mojang.blaze3d.vulkan.VulkanRenderPass;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import com.mojang.renderpearl.backend.vulkan.VulkanRenderPass;
 import org.lwjgl.vulkan.VkCommandBuffer;
 import dev.atomvyn.atomplus.client.perf.PushConstantCall;
 import org.spongepowered.asm.mixin.Mixin;
@@ -20,4 +20,4 @@ public abstract class MixinVulkanPushConstantCall {
         return !(PushConstantCall.push(commandBuffer, layout, stageFlags, offset, values));
     }
 }
-*///?}
+//?}

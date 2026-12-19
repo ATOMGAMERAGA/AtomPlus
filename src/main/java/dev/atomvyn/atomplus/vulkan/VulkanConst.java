@@ -2,20 +2,20 @@ package dev.atomvyn.atomplus.vulkan;
 
 import dev.atomvyn.atomplus.vulkan.compat.GpuFormat;
 import dev.atomvyn.atomplus.vulkan.compat.PrimitiveTopology;
-import com.mojang.blaze3d.buffers.GpuBuffer;
-import com.mojang.blaze3d.opengl.GlConst;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
+import com.mojang.renderpearl.backend.opengl.GlConst;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import dev.atomvyn.atomplus.vulkan.compat.BlendFactor;
 import dev.atomvyn.atomplus.vulkan.compat.BlendOp;
-import com.mojang.blaze3d.platform.CompareOp;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
 import com.mojang.blaze3d.platform.PolygonMode;
 import dev.atomvyn.atomplus.vulkan.compat.GpuSurface;
 import com.mojang.blaze3d.textures.AddressMode;
-import com.mojang.blaze3d.textures.FilterMode;
-import com.mojang.blaze3d.textures.GpuTexture;
+import com.mojang.renderpearl.api.textures.FilterMode;
+import com.mojang.renderpearl.api.textures.GpuTexture;
 import com.mojang.blaze3d.textures.TextureFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormatElement;
+import com.mojang.renderpearl.api.vertex.VertexFormat;
+import com.mojang.renderpearl.api.vertex.VertexFormatElement;
 import org.lwjgl.opengl.GL33;
 import org.lwjgl.util.spvc.Spvc;
 

@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.Mixin;
 @Mixin(AbstractDebugChart.class)
 public class MixinDebugChartMerge {
     //? if >= 26.3 {
-    /*@WrapMethod(method = "extractRenderState")
+    @WrapMethod(method = "extractRenderState")
     private void atomplus$mergeRectangles(GuiGraphicsExtractor graphics, int x, int width, int bottom, Operation<Void> original) {
         DebugChartMerge.begin();
         try {
@@ -24,9 +24,9 @@ public class MixinDebugChartMerge {
             DebugChartMerge.end();
         }
     }
-    *///?} else {
-    @WrapMethod(method = /*? if >= 26.1 {*/"extractRenderState"/*?} else {*//*"drawChart"*//*?}*/)
-    private void atomplus$mergeRectangles(/*? if >= 26.1 {*/GuiGraphicsExtractor/*?} else {*//*GuiGraphics*//*?}*/ graphics, int x, int width, Operation<Void> original) {
+    //?} else {
+    /*@WrapMethod(method = /^? if >= 26.1 {^/"extractRenderState"/^?} else {^//^"drawChart"^//^?}^/)
+    private void atomplus$mergeRectangles(/^? if >= 26.1 {^/GuiGraphicsExtractor/^?} else {^//^GuiGraphics^//^?}^/ graphics, int x, int width, Operation<Void> original) {
         DebugChartMerge.begin();
         try {
             original.call(graphics, x, width);
@@ -34,6 +34,6 @@ public class MixinDebugChartMerge {
             DebugChartMerge.end();
         }
     }
-    //?}
+    *///?}
 }
 //?}

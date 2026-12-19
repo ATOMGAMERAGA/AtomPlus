@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.client.perf;
 
 //? if < 26.3 {
-import net.minecraft.util.Mth;
+/*import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 
@@ -31,4 +31,4 @@ public final class EntityCullLerp {
         );
     }
 }
-//?}
+*///?}

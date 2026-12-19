@@ -13,12 +13,12 @@ import org.jspecify.annotations.Nullable;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.PointerBuffer;
 //? if >= 26.3 {
-/*import org.lwjgl.sdl.SDL_realloc_func;
+import org.lwjgl.sdl.SDL_realloc_func;
 import org.lwjgl.sdl.SDL_realloc_funcI;
-*///?} else {
-import org.lwjgl.glfw.GLFWAllocateCallback;
+//?} else {
+/*import org.lwjgl.glfw.GLFWAllocateCallback;
 import org.lwjgl.glfw.GLFWAllocateCallbackI;
-//?}
+*///?}
 import org.lwjgl.opengl.GL;
 import org.lwjgl.opengl.GL11C;
 import org.lwjgl.opengl.GLCapabilities;
@@ -135,14 +135,14 @@ public final class RawGl {
     // whichever OpenGL function it stands in for, and the caller cleans up any others. The windowing library's allocator
     // callback is used because it's always on the classpath.
     //? if >= 26.3 {
-    /*private static long stub(SDL_realloc_funcI function) {
+    private static long stub(SDL_realloc_funcI function) {
         return SDL_realloc_func.create(function).address();
     }
-    *///?} else {
-    private static long stub(GLFWAllocateCallbackI function) {
+    //?} else {
+    /*private static long stub(GLFWAllocateCallbackI function) {
         return GLFWAllocateCallback.create(function).address();
     }
-    //?}
+    *///?}
 
     private static long string(int name) {
         String value = switch (name) {

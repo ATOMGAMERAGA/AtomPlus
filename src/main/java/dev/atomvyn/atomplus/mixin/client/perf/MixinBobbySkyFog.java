@@ -2,7 +2,7 @@ package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 26.2 {
 import com.bawnorton.mixinsquared.TargetHandler;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import net.minecraft.client.renderer.LevelRenderer;
 import dev.atomvyn.atomplus.compat.BobbySkyFog;
 import org.spongepowered.asm.mixin.Mixin;

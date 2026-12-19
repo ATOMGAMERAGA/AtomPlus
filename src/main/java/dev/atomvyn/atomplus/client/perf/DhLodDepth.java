@@ -4,32 +4,32 @@ package dev.atomvyn.atomplus.client.perf;
 //? if >= 1.21.10 {
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.systems.RenderPass;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.textures.GpuTexture;
-import com.mojang.blaze3d.textures.GpuTextureView;
-import com.mojang.blaze3d.textures.FilterMode;
+import com.mojang.renderpearl.api.commands.RenderPass;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.textures.GpuTexture;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
+import com.mojang.renderpearl.api.textures.FilterMode;
 //? if >= 26.1 {
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.platform.CompareOp;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 //?} else
 /*import com.mojang.blaze3d.platform.DepthTestFunction;*/
 //? if >= 26.2 {
-import com.mojang.blaze3d.GpuFormat;
-import com.mojang.blaze3d.pipeline.BindGroupLayout;
-import com.mojang.blaze3d.PrimitiveTopology;
+import com.mojang.renderpearl.api.GpuFormat;
+import com.mojang.renderpearl.api.pipeline.BindGroupLayout;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 //?} else {
 /*import com.mojang.blaze3d.textures.TextureFormat;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.renderpearl.api.vertex.VertexFormat;
 import java.util.OptionalInt;
 *///?}
 //? if >= 26.3 {
-/*import com.mojang.renderpearl.api.pipeline.UniformType;
+import com.mojang.renderpearl.api.pipeline.UniformType;
 import com.mojang.renderpearl.backend.opengl.GlTexture;
-*///?} else
-import com.mojang.blaze3d.opengl.GlTexture;
+//?} else
+//import com.mojang.blaze3d.opengl.GlTexture;
 //? if >= 26.4
 //import net.minecraft.client.renderer.RenderPassLayouts;
 import net.fabricmc.loader.api.FabricLoader;
@@ -55,7 +55,7 @@ public final class DhLodDepth {
     private static final String GROUND = "(mcFragmentDepth < 1.0)";
 
     //? if >= 26.3 {
-    /*private static final RenderPipeline PIPELINE = RenderPipeline.builder()
+    private static final RenderPipeline PIPELINE = RenderPipeline.builder()
         .withLocation(Identifier.fromNamespaceAndPath("atomplus", "pipeline/dh_lod_depth"))
         .withBindGroupLayout(BindGroupLayout.builder().withUniform(SAMPLER, UniformType.COMBINED_IMAGE_SAMPLER).build())
         .withCull(false)
@@ -63,14 +63,14 @@ public final class DhLodDepth {
         .withFragmentShader(Identifier.fromNamespaceAndPath("atomplus", "core/dh_lod_depth"))
         .withShaderDefine("REVERSED_DEPTH")
         //? if >= 26.4 {
-        /^.withColorTargetState(new ColorTargetState(Optional.empty(), ColorTargetState.WRITE_NONE))
-        ^///?} else
+        /*.withColorTargetState(new ColorTargetState(Optional.empty(), ColorTargetState.WRITE_NONE))
+        *///?} else
         .withColorTargetState(new ColorTargetState(Optional.empty(), ColorTargetState.DEFAULT.format(), ColorTargetState.WRITE_NONE))
         .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN, true))
         .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
         .build();
-    *///?} else if >= 26.2 {
-    private static final RenderPipeline PIPELINE = RenderPipeline.builder()
+    //?} else if >= 26.2 {
+    /*private static final RenderPipeline PIPELINE = RenderPipeline.builder()
         .withLocation(Identifier.fromNamespaceAndPath("atomplus", "pipeline/dh_lod_depth"))
         .withBindGroupLayout(BindGroupLayout.builder().withSampler(SAMPLER).build())
         .withCull(false)
@@ -81,7 +81,7 @@ public final class DhLodDepth {
         .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN, true))
         .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
         .build();
-    //?} else {
+    *///?} else {
     /*private static final RenderPipeline PIPELINE = RenderPipeline.builder()
         .withLocation(Identifier.fromNamespaceAndPath("atomplus", "pipeline/dh_lod_depth"))
         .withSampler(SAMPLER)
@@ -198,9 +198,9 @@ public final class DhLodDepth {
     }
 
     //? if >= 26.3 {
-    /*public static void fill(RenderPass host) {
-    *///?} else
-    public static void fill() {
+    public static void fill(RenderPass host) {
+    //?} else
+    //public static void fill() {
         if (!applied) {
             return;
         }
@@ -211,11 +211,11 @@ public final class DhLodDepth {
             return;
         }
         //? if >= 26.3 {
-        /*if (host != null) {
+        if (host != null) {
             draw(host, depth);
             return;
         }
-        *///?}
+        //?}
         //? if >= 26.4 {
         /*try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "AtomPlus DH LOD depth", RenderPassLayouts.COLOR_DEPTH, main.getColorTextureView(), Optional.empty(), main.getDepthTextureView(), OptionalDouble.empty())) {
         *///?} else {
@@ -229,15 +229,15 @@ public final class DhLodDepth {
         //? if >= 26.4 {
         /*pass.setPipeline(RenderSystem.getCompiledPipeline(PIPELINE, pass.activeSubpass()));
         *///?} else if >= 26.3
-        //pass.setPipeline(RenderSystem.getCompiledPipeline(PIPELINE));
+        pass.setPipeline(RenderSystem.getCompiledPipeline(PIPELINE));
         //? if >= 26.3 {
-        /*pass.setUniform(SAMPLER, depth, RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));
+        pass.setUniform(SAMPLER, depth, RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));
         pass.draw(3, 1, 0, 0);
-        *///?} else if >= 26.2 {
-        pass.setPipeline(PIPELINE);
+        //?} else if >= 26.2 {
+        /*pass.setPipeline(PIPELINE);
         pass.bindTexture(SAMPLER, depth, RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));
         pass.draw(3, 1, 0, 0);
-        //?} else {
+        *///?} else {
         /*pass.setPipeline(PIPELINE);
         pass.bindTexture(SAMPLER, depth, RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));
         pass.draw(0, 3);

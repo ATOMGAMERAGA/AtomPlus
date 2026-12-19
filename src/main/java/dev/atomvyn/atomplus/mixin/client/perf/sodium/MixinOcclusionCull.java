@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.sodium;
 
 //? if >= 26.3 {
-/*import net.caffeinemc.mods.sodium.client.render.chunk.ChunkRenderMatrices;
+import net.caffeinemc.mods.sodium.client.render.chunk.ChunkRenderMatrices;
 import net.caffeinemc.mods.sodium.client.render.chunk.lists.SortedRenderLists;
 import dev.atomvyn.atomplus.client.perf.OcclusionCuller;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,4 +22,4 @@ public abstract class MixinOcclusionCull {
         OcclusionCuller.cull(this.getRenderLists(), matrices, x, y, z);
     }
 }
-*///?}
+//?}

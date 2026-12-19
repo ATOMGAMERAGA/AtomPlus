@@ -5,20 +5,20 @@ import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vulkan.VulkanRenderPass;
-import com.mojang.blaze3d.vulkan.VulkanRenderPipeline;
+import com.mojang.renderpearl.backend.vulkan.VulkanRenderPass;
+import com.mojang.renderpearl.backend.vulkan.VulkanRenderPipeline;
 //? if >= 26.3 {
-/*import it.unimi.dsi.fastutil.objects.ReferenceArrayList;
-*///?} else {
-import com.mojang.blaze3d.vulkan.VulkanBindGroupLayout;
+import it.unimi.dsi.fastutil.objects.ReferenceArrayList;
+//?} else {
+/*import com.mojang.blaze3d.vulkan.VulkanBindGroupLayout;
 import com.mojang.blaze3d.vulkan.VulkanGpuSampler;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
-import com.mojang.blaze3d.vulkan.VulkanGpuTextureView;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.backend.vulkan.VulkanGpuTextureView;
 import org.spongepowered.asm.mixin.injection.Coerce;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.HashMap;
-//?}
+*///?}
 import it.unimi.dsi.fastutil.objects.ReferenceList;
 import org.lwjgl.vulkan.VkCommandBuffer;
 import dev.atomvyn.atomplus.client.perf.VulkanDynamicState;
@@ -45,7 +45,7 @@ public abstract class MixinVulkanDescriptorPushSkip implements VulkanPassPool.Re
     private boolean atomplus$released;
 
     //? if >= 26.3 {
-    /*@Shadow
+    @Shadow
     @Final
     protected ReferenceList<Object> uniforms;
 
@@ -65,8 +65,8 @@ public abstract class MixinVulkanDescriptorPushSkip implements VulkanPassPool.Re
             VulkanPassPool.offer(list);
         }
     }
-    *///?} else {
-    @Shadow
+    //?} else {
+    /*@Shadow
     @Final
     protected HashMap<String, GpuBufferSlice> uniforms;
 
@@ -110,7 +110,7 @@ public abstract class MixinVulkanDescriptorPushSkip implements VulkanPassPool.Re
     @Coerce
     @WrapOperation(
         method = "bindTexture",
-        at = @At(value = "NEW", target = "(Lcom/mojang/blaze3d/vulkan/VulkanGpuTextureView;Lcom/mojang/blaze3d/vulkan/VulkanGpuSampler;)Lcom/mojang/blaze3d/vulkan/VulkanRenderPass$TextureViewAndSampler;")
+        at = @At(value = "NEW", target = "(Lcom/mojang/renderpearl/backend/vulkan/VulkanGpuTextureView;Lcom/mojang/blaze3d/vulkan/VulkanGpuSampler;)Lcom/mojang/renderpearl/backend/vulkan/VulkanRenderPass$TextureViewAndSampler;")
     )
     private Object atomplus$sharedBinding(VulkanGpuTextureView view, VulkanGpuSampler sampler, Operation<Object> original) {
         Object binding = VulkanPassPool.binding(view, sampler);
@@ -123,8 +123,8 @@ public abstract class MixinVulkanDescriptorPushSkip implements VulkanPassPool.Re
 
     @WrapOperation(
         method = {
-            "setUniform(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBuffer;)V",
-            "setUniform(Ljava/lang/String;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V",
+            "setUniform(Ljava/lang/String;Lcom/mojang/renderpearl/api/buffers/GpuBuffer;)V",
+            "setUniform(Ljava/lang/String;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;)V",
             "bindTexture"
         },
         at = @At(value = "INVOKE", target = "Ljava/util/HashMap;put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;")
@@ -150,18 +150,18 @@ public abstract class MixinVulkanDescriptorPushSkip implements VulkanPassPool.Re
         return previous;
     }
 
-    //?}
+    *///?}
 
     @WrapWithCondition(
         method = {
             "drawIndexed(IIIII)V",
             "multiDrawIndexed(Ljava/nio/IntBuffer;III)V",
-            "drawIndexedIndirect(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;I)V",
+            "drawIndexedIndirect(Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;I)V",
             "draw(IIII)V",
             "multiDraw(Ljava/nio/IntBuffer;III)V",
-            "drawIndirect(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;I)V"
+            "drawIndirect(Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;I)V"
         },
-        at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vulkan/VulkanRenderPass;pushDescriptors()V")
+        at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/vulkan/VulkanRenderPass;pushDescriptors()V")
     )
     private boolean atomplus$pushChangedDescriptors(VulkanRenderPass pass) {
         if (!this.anyDescriptorDirty) {
@@ -170,12 +170,12 @@ public abstract class MixinVulkanDescriptorPushSkip implements VulkanPassPool.Re
         VulkanRenderPipeline pipeline = this.pipeline;
         if (pipeline != null) {
             //? if >= 26.3 {
-            /*boolean changed = VulkanDynamicState.changesDescriptors(this.commandBuffer.address(), pipeline.pipelineLayout(), this.uniforms);
-            *///?} else {
-            VulkanBindGroupLayout layout = pipeline.layout();
+            boolean changed = VulkanDynamicState.changesDescriptors(this.commandBuffer.address(), pipeline.pipelineLayout(), this.uniforms);
+            //?} else {
+            /*VulkanBindGroupLayout layout = pipeline.layout();
             boolean changed = VulkanDynamicState.changesDescriptors(this.commandBuffer.address(), pipeline.pipelineLayout(), layout.entries(),
                 ((VulkanDynamicState.LayoutSlots) (Object) layout).atomplus$slots(), this.atomplus$textureSlots, this.atomplus$uniformSlots);
-            //?}
+            *///?}
             if (changed) {
                 return true;
             }

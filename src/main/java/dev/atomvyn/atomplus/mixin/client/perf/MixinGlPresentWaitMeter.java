@@ -7,7 +7,7 @@ import net.minecraft.client.Minecraft;
 import dev.atomvyn.atomplus.client.perf.GpuWaitMeter;
 import org.spongepowered.asm.mixin.Mixin;
 
-@Mixin(targets = /*? if >= 26.3 {*//*"com.mojang.blaze3d.opengl.GlSurface"*//*?} else {*/"com.mojang.blaze3d.opengl.GlSurface"/*?}*/)
+@Mixin(targets = /*? if >= 26.3 {*/"com.mojang.renderpearl.backend.opengl.GlSurface"/*?} else {*//*"com.mojang.renderpearl.backend.opengl.GlSurface"*//*?}*/)
 public abstract class MixinGlPresentWaitMeter {
     @WrapMethod(method = "present")
     private void atomplus$timeSwap(Operation<Void> original) {

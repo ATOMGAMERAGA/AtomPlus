@@ -1,14 +1,14 @@
 package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 
 //? if >= 1.21.8 {
-import com.mojang.blaze3d.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
 //? if >= 26.2 {
-import com.mojang.blaze3d.buffers.GpuBufferSlice.MappedView;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice.MappedView;
 //?} else {
-/*import com.mojang.blaze3d.buffers.GpuBuffer.MappedView;
+/*import com.mojang.renderpearl.api.buffers.GpuBuffer.MappedView;
 import com.mojang.blaze3d.systems.RenderSystem;
 *///?}
-import com.mojang.blaze3d.opengl.GlBuffer;
+import com.mojang.renderpearl.backend.opengl.GlBuffer;
 import net.minecraft.client.renderer.MappableRingBuffer;
 import dev.atomvyn.atomplus.client.perf.PersistentRingBuffer;
 import dev.atomvyn.atomplus.mixin.AtomPlusMixinPlugin;

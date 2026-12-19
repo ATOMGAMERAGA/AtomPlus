@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 26.3 {
-/*import com.mojang.renderpearl.frontend.FrontendCommandEncoder;
+import com.mojang.renderpearl.frontend.FrontendCommandEncoder;
 import dev.atomvyn.atomplus.client.perf.MainPassSwap;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -33,7 +33,7 @@ public abstract class MixinMainPassSuspend {
 
     @Inject(
             method = {
-                    "createRenderPass(Lcom/mojang/blaze3d/systems/RenderPassDescriptor;)Lcom/mojang/blaze3d/systems/RenderPass;",
+                    "createRenderPass(Lcom/mojang/renderpearl/api/commands/RenderPassDescriptor;)Lcom/mojang/renderpearl/api/commands/RenderPass;",
                     "createFence"
             },
             at = @At("HEAD")
@@ -42,4 +42,4 @@ public abstract class MixinMainPassSuspend {
         MainPassSwap.suspend();
     }
 }
-*///?}
+//?}

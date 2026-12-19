@@ -4,9 +4,9 @@ package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.vulkan.VulkanCommandEncoder;
-import com.mojang.blaze3d.vulkan.VulkanDevice;
-import com.mojang.blaze3d.vulkan.VulkanTransientMemory;
+import com.mojang.renderpearl.backend.vulkan.VulkanCommandEncoder;
+import com.mojang.renderpearl.backend.vulkan.VulkanDevice;
+import com.mojang.renderpearl.backend.vulkan.VulkanTransientMemory;
 import org.lwjgl.vulkan.VK10;
 import org.lwjgl.vulkan.VkCommandBuffer;
 import dev.atomvyn.atomplus.client.perf.VulkanFrontSubmission;
@@ -30,7 +30,7 @@ public abstract class MixinVulkanLazyTransient {
     @Shadow
     private VkCommandBuffer commandBuffer;
 
-    @WrapOperation(method = "beginSubmit", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vulkan/VulkanCommandEncoder;allocateAndBeginTransientCommandBuffer()Lorg/lwjgl/vulkan/VkCommandBuffer;"))
+    @WrapOperation(method = "beginSubmit", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/vulkan/VulkanCommandEncoder;allocateAndBeginTransientCommandBuffer()Lorg/lwjgl/vulkan/VkCommandBuffer;"))
     private VkCommandBuffer atomplus$beginLazily(VulkanCommandEncoder encoder, Operation<VkCommandBuffer> original) {
         if (this.commandBuffer != null) {
             throw new IllegalStateException("Transient command buffer is still open");
@@ -39,7 +39,7 @@ public abstract class MixinVulkanLazyTransient {
         return null;
     }
 
-    @WrapWithCondition(method = "beginSubmit", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vulkan/VulkanCommandEncoder;execute(Lorg/lwjgl/vulkan/VkCommandBuffer;)V"))
+    @WrapWithCondition(method = "beginSubmit", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/vulkan/VulkanCommandEncoder;execute(Lorg/lwjgl/vulkan/VkCommandBuffer;)V"))
     private boolean atomplus$executeOnFirstCopy(VulkanCommandEncoder encoder, VkCommandBuffer commandBuffer) {
         return commandBuffer != null;
     }

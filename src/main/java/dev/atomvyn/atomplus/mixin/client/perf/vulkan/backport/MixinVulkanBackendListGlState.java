@@ -2,7 +2,7 @@ package dev.atomvyn.atomplus.mixin.client.perf.vulkan.backport;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.mojang.blaze3d.opengl.GlStateManager;
+import com.mojang.renderpearl.backend.opengl.GlStateManager;
 import dev.atomvyn.atomplus.vulkan.VulkanActive;
 import org.spongepowered.asm.mixin.Mixin;
 

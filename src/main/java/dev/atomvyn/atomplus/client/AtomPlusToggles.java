@@ -44,7 +44,7 @@ public class AtomPlusToggles {
     //@Switch(title = "Single-Pass Text Shadows", description = "Draws text shadows in the same pass as the text, as MC 1.21.4+ does.")
     public static boolean singlePassTextShadow = true;
     //? if >= 26.3
-    //@Switch(title = "Sky In Main Pass", description = "On Vulkan, draws the deferred sky inside the main render pass instead of closing and reopening it.")
+    @Switch(title = "Sky In Main Pass", description = "On Vulkan, draws the deferred sky inside the main render pass instead of closing and reopening it.")
     public static boolean skyMainPass = true;
     //? if >= 1.21.11
     @Switch(title = "Capture-Friendly Borderless", description = "On Windows with Vulkan and Cubes Without Borders, stops the driver from turning Borderless into exclusive fullscreen so Discord and other screen capture keep working. Turn on if your stream freezes in Borderless. Can add latency and can cost a lot of FPS on some GPUs (about 20% on an AMD integrated GPU). On OpenGL, use Compatibility Borderless instead.")
@@ -93,7 +93,7 @@ public class AtomPlusToggles {
     @Switch(title = "Indirect Terrain Draws", description = "With Sodium on OpenGL, has the GPU read terrain draw commands from a buffer instead of passing each one through the driver.")
     public static boolean glIndirectTerrain = true;
     //? if >= 26.3
-    //@Switch(title = "NVIDIA Persistent Buffers", description = "On OpenGL with an NVIDIA GPU, keeps the persistently mapped buffers vanilla turns off there, so per-draw data is written straight into GPU memory. Off by default: vanilla turned it off there for lag spikes (MC-307596). Applies after restarting the game.")
+    @Switch(title = "NVIDIA Persistent Buffers", description = "On OpenGL with an NVIDIA GPU, keeps the persistently mapped buffers vanilla turns off there, so per-draw data is written straight into GPU memory. Off by default: vanilla turned it off there for lag spikes (MC-307596). Applies after restarting the game.")
     public static boolean glNvidiaBufferStorage = false;
     //? if >= 1.21.11
     @Switch(title = "Fewer Framebuffer Switches", description = "On OpenGL, stops clears and screenshots switching back to the screen's framebuffer when they finish; the next pass switches to its own anyway.")

@@ -1,9 +1,9 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 1.21.5 && < 26.3 {
-import java.util.List;
+/*import java.util.List;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
-import net.minecraft.client./*? if >= 26.1 {*/resources.model.geometry/*?} else {*//*renderer.block.model*//*?}*/.BakedQuad;
+import net.minecraft.client./^? if >= 26.1 {^/resources.model.geometry/^?} else {^//^renderer.block.model^//^?}^/.BakedQuad;
 import dev.atomvyn.atomplus.client.perf.SharedItemQuads;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -51,4 +51,4 @@ public abstract class MixinItemLayerSharedQuads implements SharedItemQuads {
         }
     }
 }
-//?}
+*///?}

@@ -3,8 +3,8 @@ package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 //? if >= 26.2 {
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.vulkan.VulkanDevice;
-import com.mojang.blaze3d.vulkan.VulkanGpuBuffer;
+import com.mojang.renderpearl.backend.vulkan.VulkanDevice;
+import com.mojang.renderpearl.backend.vulkan.VulkanGpuBuffer;
 import org.lwjgl.PointerBuffer;
 import org.lwjgl.util.vma.Vma;
 import org.lwjgl.vulkan.VK10;
@@ -39,7 +39,7 @@ public abstract class MixinVulkanBufferMapping implements VulkanBufferMapping {
     }
 
     @WrapOperation(
-            method = "map(JJZZ)Lcom/mojang/blaze3d/buffers/GpuBufferSlice$MappedView;",
+            method = "map(JJZZ)Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice$MappedView;",
             at = @At(value = "INVOKE", target = "Lorg/lwjgl/util/vma/Vma;vmaMapMemory(JJLorg/lwjgl/PointerBuffer;)I")
     )
     private int atomplus$keepMapped(long allocator, long allocation, PointerBuffer pointer, Operation<Integer> original) {

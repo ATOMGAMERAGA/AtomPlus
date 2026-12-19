@@ -4,10 +4,10 @@ package dev.atomvyn.atomplus.client.perf;
 //? if >= 1.21.8 {
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.textures.FilterMode;
-import com.mojang.blaze3d.textures.GpuTextureView;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.textures.FilterMode;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
@@ -18,14 +18,14 @@ import org.joml.Matrix3x2fc;
 import org.joml.Matrix4f;
 //? if >= 26.4 {
 /*import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.RenderPipelines;
 *///?} else
 import dev.atomvyn.atomplus.mixin.client.perf.GuiItemGlintPipelinesAccessor;
 import net.minecraft.client.renderer.rendertype.TextureTransform;
 //? if >= 26.1 {
-import com.mojang.blaze3d.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import net.minecraft.client.renderer.state.gui.BlitRenderState;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 //?} else {
@@ -129,8 +129,8 @@ public final class GuiItemGlint {
         static final RenderPipeline GLINT = RenderPipeline.builder(GuiItemGlintPipelinesAccessor.atomplus$guiTexturedSnippet())
             .withLocation(Identifier.fromNamespaceAndPath("atomplus", "pipeline/gui_item_glint"))
             //~ if < 26.3 '"core/gui_item_glint"' -> '"core/gui_item_glint_legacy"' {
-            .withVertexShader(Identifier.fromNamespaceAndPath("atomplus", "core/gui_item_glint_legacy"))
-            .withFragmentShader(Identifier.fromNamespaceAndPath("atomplus", "core/gui_item_glint_legacy"))
+            .withVertexShader(Identifier.fromNamespaceAndPath("atomplus", "core/gui_item_glint"))
+            .withFragmentShader(Identifier.fromNamespaceAndPath("atomplus", "core/gui_item_glint"))
             //~}
             //? if >= 26.2 {
             .withBindGroupLayout(BindGroupLayouts.SAMPLER1)

@@ -34,11 +34,11 @@ public final class RenderTypeEquality {
             && sameScissor(a.scissorState(), b.scissorState())
             && Objects.equals(a.dynamicTransforms(), b.dynamicTransforms())
             //? if >= 26.3 {
-            /*&& Objects.equals(a.oitPipelineSet(), b.oitPipelineSet())
+            && Objects.equals(a.oitPipelineSet(), b.oitPipelineSet())
             && Objects.equals(a.name(), b.name())
-            *///?} else {
-            && Objects.equals(a.outputTarget(), b.outputTarget())
-            //?}
+            //?} else {
+            /*&& Objects.equals(a.outputTarget(), b.outputTarget())
+            *///?}
             && Objects.equals(a.textures(), b.textures());
         //?}
     }

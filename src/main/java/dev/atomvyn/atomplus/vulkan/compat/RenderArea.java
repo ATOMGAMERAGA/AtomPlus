@@ -1,6 +1,6 @@
 package dev.atomvyn.atomplus.vulkan.compat;
 
-import com.mojang.blaze3d.textures.GpuTextureView;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 
 public record RenderArea(int x, int y, int width, int height) {
   public boolean fillsTexture(final GpuTextureView texture) {

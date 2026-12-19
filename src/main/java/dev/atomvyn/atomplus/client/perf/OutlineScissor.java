@@ -5,9 +5,9 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.MeshData;
 //? if >= 1.21.8
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 //? if >= 1.21.5
-import com.mojang.blaze3d.systems.RenderPass;
+import com.mojang.renderpearl.api.commands.RenderPass;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.PostChain;
 import net.minecraft.client.renderer.PostPass;
@@ -22,7 +22,7 @@ import org.lwjgl.system.MemoryUtil;
 import dev.atomvyn.atomplus.client.AtomPlusToggles;
 import dev.atomvyn.atomplus.compat.Mods;
 //? if >= 26.2 {
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.StagedVertexBuffer;
 import net.minecraft.client.renderer.SubmitNodeCollection;
@@ -33,7 +33,7 @@ import net.minecraft.client.renderer.feature.FeatureRendererMap;
 import net.minecraft.client.renderer.feature.RenderTypeFeatureRenderer;
 import net.minecraft.client.renderer.feature.phase.FeatureRenderPhase;
 //? if >= 26.3
-//import net.minecraft.client.renderer.oit.OitStage;
+import net.minecraft.client.renderer.oit.OitStage;
 import net.minecraft.client.renderer.rendertype.PreparedRenderType;
 import dev.atomvyn.atomplus.mixin.client.perf.OutlineScissorGroupAccessor;
 import dev.atomvyn.atomplus.mixin.client.perf.OutlineScissorRendererAccessor;
@@ -98,10 +98,10 @@ public final class OutlineScissor {
         protected Boolean computeValue(Class<?> type) {
             try {
                 //? if >= 26.3 {
-                /*return type.getMethod("executeGroup", FeatureFrameContext.class, OitStage.class, RenderPass.class, int.class, List.class, boolean.class).getDeclaringClass() == RenderTypeFeatureRenderer.class;
-                *///?} else {
-                return type.getMethod("executeGroup", FeatureFrameContext.class, int.class, List.class, boolean.class).getDeclaringClass() == RenderTypeFeatureRenderer.class;
-                //?}
+                return type.getMethod("executeGroup", FeatureFrameContext.class, OitStage.class, RenderPass.class, int.class, List.class, boolean.class).getDeclaringClass() == RenderTypeFeatureRenderer.class;
+                //?} else {
+                /*return type.getMethod("executeGroup", FeatureFrameContext.class, int.class, List.class, boolean.class).getDeclaringClass() == RenderTypeFeatureRenderer.class;
+                *///?}
             } catch (NoSuchMethodException e) {
                 return false;
             }

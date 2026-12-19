@@ -1,8 +1,8 @@
 package dev.atomvyn.atomplus.vulkan;
 
 import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.systems.CommandEncoder;
-import com.mojang.blaze3d.textures.GpuTexture;
+import com.mojang.renderpearl.api.commands.CommandEncoder;
+import com.mojang.renderpearl.api.textures.GpuTexture;
 import com.mojang.logging.LogUtils;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;

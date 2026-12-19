@@ -10,33 +10,33 @@ import org.spongepowered.asm.mixin.injection.At;
 import java.nio.ByteBuffer;
 import java.util.function.Supplier;
 
-@Mixin(targets = "com.mojang.blaze3d.opengl.GlDevice")
+@Mixin(targets = "com.mojang.renderpearl.backend.opengl.GlDevice")
 public abstract class MixinGlCreateBufferErrorSync {
     @Unique
     private static final long atomplus$CHECKED_SIZE = 1L << 20;
 
-    @WrapOperation(method = "createBuffer(Ljava/util/function/Supplier;IJ)Lcom/mojang/blaze3d/buffers/GpuBuffer;",
-            at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/opengl/GlStateManager;clearGlErrors()V"))
+    @WrapOperation(method = "createBuffer(Ljava/util/function/Supplier;IJ)Lcom/mojang/renderpearl/api/buffers/GpuBuffer;",
+            at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/opengl/GlStateManager;clearGlErrors()V"))
     private void atomplus$skipClear(Operation<Void> original, Supplier<String> label, int usage, long size) {
         if (size >= atomplus$CHECKED_SIZE)
             original.call();
     }
 
-    @WrapOperation(method = "createBuffer(Ljava/util/function/Supplier;IJ)Lcom/mojang/blaze3d/buffers/GpuBuffer;",
-            at = @At(value = "INVOKE", target = /*? if >= 26.4 {*//*"Lorg/lwjgl/opengl/GL33C;glGetError()I"*//*?} else {*/"Lcom/mojang/blaze3d/opengl/GlStateManager;_getError()I"/*?}*/))
+    @WrapOperation(method = "createBuffer(Ljava/util/function/Supplier;IJ)Lcom/mojang/renderpearl/api/buffers/GpuBuffer;",
+            at = @At(value = "INVOKE", target = /*? if >= 26.4 {*//*"Lorg/lwjgl/opengl/GL33C;glGetError()I"*//*?} else {*/"Lcom/mojang/renderpearl/backend/opengl/GlStateManager;_getError()I"/*?}*/))
     private int atomplus$skipCheck(Operation<Integer> original, Supplier<String> label, int usage, long size) {
         return size >= atomplus$CHECKED_SIZE ? original.call() : 0;
     }
 
-    @WrapOperation(method = "createBuffer(Ljava/util/function/Supplier;ILjava/nio/ByteBuffer;)Lcom/mojang/blaze3d/buffers/GpuBuffer;",
-            at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/opengl/GlStateManager;clearGlErrors()V"))
+    @WrapOperation(method = "createBuffer(Ljava/util/function/Supplier;ILjava/nio/ByteBuffer;)Lcom/mojang/renderpearl/api/buffers/GpuBuffer;",
+            at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/opengl/GlStateManager;clearGlErrors()V"))
     private void atomplus$skipClearData(Operation<Void> original, Supplier<String> label, int usage, ByteBuffer data) {
         if (data.remaining() >= atomplus$CHECKED_SIZE)
             original.call();
     }
 
-    @WrapOperation(method = "createBuffer(Ljava/util/function/Supplier;ILjava/nio/ByteBuffer;)Lcom/mojang/blaze3d/buffers/GpuBuffer;",
-            at = @At(value = "INVOKE", target = /*? if >= 26.4 {*//*"Lorg/lwjgl/opengl/GL33C;glGetError()I"*//*?} else {*/"Lcom/mojang/blaze3d/opengl/GlStateManager;_getError()I"/*?}*/))
+    @WrapOperation(method = "createBuffer(Ljava/util/function/Supplier;ILjava/nio/ByteBuffer;)Lcom/mojang/renderpearl/api/buffers/GpuBuffer;",
+            at = @At(value = "INVOKE", target = /*? if >= 26.4 {*//*"Lorg/lwjgl/opengl/GL33C;glGetError()I"*//*?} else {*/"Lcom/mojang/renderpearl/backend/opengl/GlStateManager;_getError()I"/*?}*/))
     private int atomplus$skipCheckData(Operation<Integer> original, Supplier<String> label, int usage, ByteBuffer data) {
         return data.remaining() >= atomplus$CHECKED_SIZE ? original.call() : 0;
     }

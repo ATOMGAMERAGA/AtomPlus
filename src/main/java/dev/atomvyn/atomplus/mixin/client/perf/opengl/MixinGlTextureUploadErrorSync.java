@@ -6,10 +6,10 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(targets = "com.mojang.blaze3d.opengl.GlCommandEncoder")
+@Mixin(targets = "com.mojang.renderpearl.backend.opengl.GlCommandEncoder")
 public abstract class MixinGlTextureUploadErrorSync {
     @WrapOperation(method = {"writeToTexture", "copyBufferToTexture"},
-            at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/opengl/GlStateManager;clearGlErrors()V"),
+            at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/opengl/GlStateManager;clearGlErrors()V"),
             require = 2)
     private void atomplus$skipClear(Operation<Void> original) {
     }

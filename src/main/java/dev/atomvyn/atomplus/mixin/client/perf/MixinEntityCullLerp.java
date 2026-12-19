@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 1.21.4 && < 26.3 {
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+/*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.world.entity.Entity;
@@ -17,7 +17,7 @@ public abstract class MixinEntityCullLerp {
         return EntityCullLerp.lerp(entity, box);
     }
 }
-//?} else if < 1.21.4 {
+*///?} else if < 1.21.4 {
 /*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.renderer.entity.EntityRenderer;

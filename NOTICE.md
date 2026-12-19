@@ -2,9 +2,9 @@
 
 AtomPlus is developed and maintained by Atom (@atomvyn). See [LICENSE.md](LICENSE.md) for the AtomPlus Personal Use License.
 
-## Source attribution
+## Third-party source terms
 
-AtomPlus contains modified code from [Polydium](https://github.com/Polyfrost/Polydium) by Polyfrost Inc. The upstream terms are available at <https://polyformproject.org/licenses/shield/1.0.0>.
+This release includes modified third-party code. The upstream license terms are available at <https://polyformproject.org/licenses/shield/1.0.0>.
 
 ## MixinSquared
 

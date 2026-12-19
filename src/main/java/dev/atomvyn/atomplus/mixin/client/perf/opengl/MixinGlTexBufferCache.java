@@ -5,8 +5,8 @@ import com.google.common.collect.MapMaker;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReceiver;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
-import com.mojang.blaze3d.buffers.GpuBuffer;
-import com.mojang.blaze3d.opengl.Uniform;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
+import com.mojang.renderpearl.backend.opengl.Uniform;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.Slice;
 
 import java.util.Map;
 
-@Mixin(targets = "com.mojang.blaze3d.opengl.GlCommandEncoder")
+@Mixin(targets = "com.mojang.renderpearl.backend.opengl.GlCommandEncoder")
 public abstract class MixinGlTexBufferCache {
     @Unique
     private static final Map<Uniform.Utb, GpuBuffer> atomplus$attached = new MapMaker().weakKeys().makeMap();
@@ -24,13 +24,13 @@ public abstract class MixinGlTexBufferCache {
     @Unique
     private GpuBuffer atomplus$buffer;
 
-    @ModifyReceiver(method = {"trySetup", "setupDraw"}, at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/opengl/Uniform$Utb;texture()I"))
+    @ModifyReceiver(method = {"trySetup", "setupDraw"}, at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/opengl/Uniform$Utb;texture()I"))
     private Uniform.Utb atomplus$captureUtb(Uniform.Utb utb) {
         atomplus$utb = utb;
         return utb;
     }
 
-    @ModifyExpressionValue(method = {"trySetup", "setupDraw"}, slice = @Slice(from = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/opengl/Uniform$Utb;texture()I")), at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/buffers/GpuBufferSlice;buffer()Lcom/mojang/blaze3d/buffers/GpuBuffer;", ordinal = 0))
+    @ModifyExpressionValue(method = {"trySetup", "setupDraw"}, slice = @Slice(from = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/opengl/Uniform$Utb;texture()I")), at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;buffer()Lcom/mojang/renderpearl/api/buffers/GpuBuffer;", ordinal = 0))
     private GpuBuffer atomplus$captureBuffer(GpuBuffer buffer) {
         atomplus$buffer = buffer;
         return buffer;

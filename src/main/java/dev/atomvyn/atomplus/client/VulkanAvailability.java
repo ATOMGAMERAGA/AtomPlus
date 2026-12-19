@@ -6,7 +6,7 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
 //? if >= 26.2 {
-import com.mojang.blaze3d.vulkan.VulkanBackend;
+import com.mojang.renderpearl.backend.vulkan.VulkanBackend;
 //?} else
 /*import dev.atomvyn.atomplus.vulkan.VulkanBackend;*/
 //? if < 26.1

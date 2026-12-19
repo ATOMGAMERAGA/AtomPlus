@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.sodium;
 
 //? if >= 26.3 {
-/*import dev.atomvyn.atomplus.client.AtomPlusToggles;
+import dev.atomvyn.atomplus.client.AtomPlusToggles;
 import dev.atomvyn.atomplus.client.perf.SodiumGlIndirect;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
@@ -24,8 +24,8 @@ public abstract class MixinGlIndirectTerrainPrepare {
         }
     }
 }
-*///?} else if >= 26.2 {
-import com.llamalad7.mixinextras.sugar.Local;
+//?} else if >= 26.2 {
+/*import com.llamalad7.mixinextras.sugar.Local;
 import java.util.Iterator;
 import net.caffeinemc.mods.sodium.client.gpu.device.batch.MultiDrawBatch;
 import net.caffeinemc.mods.sodium.client.render.chunk.lists.ChunkRenderList;
@@ -43,7 +43,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Pseudo
 @Mixin(targets = "net.caffeinemc.mods.sodium.client.render.chunk.DefaultChunkRenderer", remap = false)
 public abstract class MixinGlIndirectTerrainPrepare {
-    @Inject(method = "render", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/CommandEncoder;createRenderPass(Ljava/util/function/Supplier;Lcom/mojang/blaze3d/textures/GpuTextureView;Ljava/util/Optional;Lcom/mojang/blaze3d/textures/GpuTextureView;Ljava/util/OptionalDouble;)Lcom/mojang/blaze3d/systems/RenderPass;"))
+    @Inject(method = "render", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/commands/CommandEncoder;createRenderPass(Ljava/util/function/Supplier;Lcom/mojang/renderpearl/api/textures/GpuTextureView;Ljava/util/Optional;Lcom/mojang/renderpearl/api/textures/GpuTextureView;Ljava/util/OptionalDouble;)Lcom/mojang/renderpearl/api/commands/RenderPass;"))
     private void atomplus$prepareIndirectCommands(CallbackInfo ci, @Local(argsOnly = true) ChunkRenderListIterable renderLists,
                                                   @Local(argsOnly = true) TerrainRenderPass renderPass) {
         SodiumGlIndirect.beginPrepare();
@@ -67,4 +67,4 @@ public abstract class MixinGlIndirectTerrainPrepare {
         SodiumGlIndirect.flushPrepared();
     }
 }
-//?}
+*///?}

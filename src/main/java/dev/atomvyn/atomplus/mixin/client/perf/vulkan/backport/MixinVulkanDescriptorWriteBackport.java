@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.vulkan.backport;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.vulkan.VkCommandBuffer;
 import org.objectweb.asm.Opcodes;

@@ -2,10 +2,10 @@ package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 1.21.8 {
 //? if >= 26.3 {
-/*import net.minecraft.client.renderer.DynamicGpuData;
-*///?} else {
-import net.minecraft.client.renderer.DynamicUniforms;
-//?}
+import net.minecraft.client.renderer.DynamicGpuData;
+//?} else {
+/*import net.minecraft.client.renderer.DynamicUniforms;
+*///?}
 import org.joml.Matrix4fc;
 import org.joml.Vector3fc;
 import org.joml.Vector4fc;
@@ -20,10 +20,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.nio.ByteBuffer;
 
 //? if >= 26.3 {
-/*@Mixin(DynamicGpuData.Transform.class)
-*///?} else {
-@Mixin(DynamicUniforms.Transform.class)
-//?}
+@Mixin(DynamicGpuData.Transform.class)
+//?} else {
+/*@Mixin(DynamicUniforms.Transform.class)
+*///?}
 public abstract class MixinTransformDirectWrite {
     @Shadow
     @Final

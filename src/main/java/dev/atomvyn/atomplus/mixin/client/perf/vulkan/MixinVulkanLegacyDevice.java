@@ -4,7 +4,7 @@ package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 /*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.logging.LogUtils;
-import com.mojang.blaze3d.vulkan.VulkanDevice;
+import com.mojang.renderpearl.backend.vulkan.VulkanDevice;
 import com.mojang.renderpearl.backend.vulkan.init.FeatureSet;
 import dev.atomvyn.atomplus.client.perf.VulkanSync;
 import org.spongepowered.asm.mixin.Mixin;
@@ -31,9 +31,9 @@ public abstract class MixinVulkanLegacyDevice {
 *///?} else if >= 26.2 {
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.logging.LogUtils;
-import com.mojang.blaze3d.vulkan.VulkanDevice;
+import com.mojang.renderpearl.backend.vulkan.VulkanDevice;
 //? if >= 26.3
-//import com.mojang.renderpearl.backend.vulkan.init.FeatureSet;
+import com.mojang.renderpearl.backend.vulkan.init.FeatureSet;
 import dev.atomvyn.atomplus.client.perf.VulkanLegacyRendering;
 import dev.atomvyn.atomplus.client.perf.VulkanSync;
 import org.spongepowered.asm.mixin.Mixin;
@@ -72,11 +72,11 @@ public abstract class MixinVulkanLegacyDevice implements VulkanLegacyRendering.D
 
     @Inject(method = "<init>", at = @At("TAIL"))
     //? if >= 26.3 {
-    /*private void atomplus$detectExtensions(CallbackInfo ci, @Local(argsOnly = true) FeatureSet enabledFeatures) {
+    private void atomplus$detectExtensions(CallbackInfo ci, @Local(argsOnly = true) FeatureSet enabledFeatures) {
         Set<String> extensions = enabledFeatures.extensions();
-    *///?} else {
-    private void atomplus$detectExtensions(CallbackInfo ci, @Local(argsOnly = true) Set<String> extensions) {
-    //?}
+    //?} else {
+    /*private void atomplus$detectExtensions(CallbackInfo ci, @Local(argsOnly = true) Set<String> extensions) {
+    *///?}
         this.atomplus$dynamicRendering = extensions.contains("VK_KHR_dynamic_rendering");
         this.atomplus$pushDescriptors = extensions.contains("VK_KHR_push_descriptor");
         VulkanSync.sync2 = extensions.contains("VK_KHR_synchronization2");

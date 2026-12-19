@@ -4,7 +4,6 @@ pluginManagement {
         maven("https://maven.kikugie.dev/releases") { name = "KikuGie Releases" }
         maven("https://maven.kikugie.dev/snapshots") { name = "KikuGie Snapshots" }
         maven("https://maven.fabricmc.net/")
-        maven("https://repo.polyfrost.org/releases")
         mavenCentral()
     }
 
@@ -20,9 +19,9 @@ plugins {
 }
 
 stonecutter.create(rootProject) {
-    val mcVersions = listOf("26.2")
+    val mcVersions = listOf("26.3")
     versions(mcVersions.associateBy { "$it-fabric" })
-    vcsVersion = "26.2-fabric"
+    vcsVersion = "26.3-fabric"
 }
 
 rootProject.name = "AtomPlus"

@@ -22,10 +22,10 @@ public final class TransformWrites {
     *///?}
 
     //? if >= 26.3 {
-    /*public static final int SIZE = 156;
-    *///?} else {
-    public static final int SIZE = 160;
-    //?}
+    public static final int SIZE = 156;
+    //?} else {
+    /*public static final int SIZE = 160;
+    *///?}
 
     private TransformWrites() {
     }
@@ -37,14 +37,14 @@ public final class TransformWrites {
         }
         modelView.get(position, buffer);
         //? if >= 26.3 {
-        /*textureMatrix.get(position + 64, buffer);
+        textureMatrix.get(position + 64, buffer);
         colorModulator.get(position + 128, buffer);
         modelOffset.get(position + 144, buffer);
-        *///?} else {
-        colorModulator.get(position + 64, buffer);
+        //?} else {
+        /*colorModulator.get(position + 64, buffer);
         modelOffset.get(position + 80, buffer);
         textureMatrix.get(position + 96, buffer);
-        //?}
+        *///?}
         buffer.position(position + SIZE);
         return true;
     }

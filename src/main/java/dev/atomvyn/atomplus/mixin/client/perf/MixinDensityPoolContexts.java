@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 26.3 {
-/*import java.util.ArrayList;
+import java.util.ArrayList;
 import net.minecraft.world.level.levelgen.densityfunction.DensityBufferPool;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import dev.atomvyn.atomplus.client.perf.DensityPoolContexts;
@@ -26,4 +26,4 @@ public abstract class MixinDensityPoolContexts implements DensityPoolContexts {
         this.atomplus$contexts.clear();
     }
 }
-*///?}
+//?}

@@ -2,13 +2,13 @@ package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 
 //? if >= 26.2 {
 //? if >= 26.3 {
-/*import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.renderpearl.backend.api.BackendRenderPipeline;
-*///?}
+//?}
 //? if >= 26.4
-//import com.mojang.blaze3d.pipeline.CompiledRenderPipeline;
-import com.mojang.blaze3d.vulkan.VulkanDevice;
+//import com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline;
+import com.mojang.renderpearl.backend.vulkan.VulkanDevice;
 import org.lwjgl.vulkan.VkDevice;
 import dev.atomvyn.atomplus.client.perf.VulkanPipelineCache;
 import org.spongepowered.asm.mixin.Final;
@@ -39,11 +39,11 @@ public abstract class MixinVulkanPipelineCache implements VulkanPipelineCache.Ho
     }
 
     //? if >= 26.3 {
-    /*@WrapMethod(method = "compilePipeline")
-    private BackendRenderPipeline.Pending atomplus$compileWhileOpen(/^? if >= 26.4 {^//^CompiledRenderPipeline^//^?} else {^/BackendRenderPipeline/^?}^/.CreateInfo createInfo, Operation<BackendRenderPipeline.Pending> original) {
+    @WrapMethod(method = "compilePipeline")
+    private BackendRenderPipeline.Pending atomplus$compileWhileOpen(/*? if >= 26.4 {*//*CompiledRenderPipeline*//*?} else {*/BackendRenderPipeline/*?}*/.CreateInfo createInfo, Operation<BackendRenderPipeline.Pending> original) {
         return this.atomplus$pipelineCache.compile(() -> original.call(createInfo));
     }
-    *///?}
+    //?}
 
     //? if >= 26.4 {
     /*// RenderSystem closes the device before the pipeline builder now, so in-flight compiles are drained here

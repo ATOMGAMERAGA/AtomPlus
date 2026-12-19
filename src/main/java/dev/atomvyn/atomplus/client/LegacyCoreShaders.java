@@ -3,7 +3,7 @@ package dev.atomvyn.atomplus.client;
 import java.util.regex.Pattern;
 
 //? if >= 26.3 {
-/*import net.minecraft.resources.Identifier;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import org.slf4j.Logger;
@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-*///?}
+//?}
 
 public final class LegacyCoreShaders {
     private LegacyCoreShaders() {
@@ -29,7 +29,7 @@ public final class LegacyCoreShaders {
     }
 
     //? if >= 26.3 {
-    /*private static final Logger LOGGER = LoggerFactory.getLogger("AtomPlus");
+    private static final Logger LOGGER = LoggerFactory.getLogger("AtomPlus");
 
     public static Map<Identifier, Resource> replaceLegacy(Map<Identifier, Resource> files, ResourceManager manager) {
         Map<Identifier, Resource> result = null;
@@ -61,5 +61,5 @@ public final class LegacyCoreShaders {
             return false;
         }
     }
-    *///?}
+    //?}
 }

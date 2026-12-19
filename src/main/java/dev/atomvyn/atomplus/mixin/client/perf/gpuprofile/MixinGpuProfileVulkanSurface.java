@@ -3,8 +3,8 @@ package dev.atomvyn.atomplus.mixin.client.perf.gpuprofile;
 //? if >= 26.2 {
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.vulkan.VulkanCommandEncoder;
-import com.mojang.blaze3d.vulkan.VulkanGpuSurface;
+import com.mojang.renderpearl.backend.vulkan.VulkanCommandEncoder;
+import com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface;
 import org.lwjgl.vulkan.VkCommandBuffer;
 import org.lwjgl.vulkan.VkDevice;
 import org.lwjgl.vulkan.VkPresentInfoKHR;
@@ -17,7 +17,7 @@ import java.nio.IntBuffer;
 
 @Mixin(VulkanGpuSurface.class)
 public abstract class MixinGpuProfileVulkanSurface {
-    @WrapOperation(method = "blitFromTexture", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vulkan/VulkanCommandEncoder;allocateAndBeginTransientCommandBuffer()Lorg/lwjgl/vulkan/VkCommandBuffer;"))
+    @WrapOperation(method = "blitFromTexture", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/vulkan/VulkanCommandEncoder;allocateAndBeginTransientCommandBuffer()Lorg/lwjgl/vulkan/VkCommandBuffer;"))
     private VkCommandBuffer atomplus$profileBlitStart(VulkanCommandEncoder encoder, Operation<VkCommandBuffer> original) {
         if (!GpuProfiler.recording)
             return original.call(encoder);

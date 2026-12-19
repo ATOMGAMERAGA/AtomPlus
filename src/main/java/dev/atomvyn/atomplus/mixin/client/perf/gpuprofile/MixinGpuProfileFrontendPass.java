@@ -3,11 +3,11 @@ package dev.atomvyn.atomplus.mixin.client.perf.gpuprofile;
 //? if >= 26.2 {
 import com.llamalad7.mixinextras.sugar.Local;
 //? if >= 26.3 {
-/*import com.mojang.blaze3d.pipeline.CompiledRenderPipeline;
+import com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline;
 import com.mojang.renderpearl.frontend.FrontendRenderPipeline;
-*///?} else
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
+//?} else
+//import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import org.lwjgl.PointerBuffer;
 import dev.atomvyn.atomplus.client.perf.gpuprofile.GpuProfiler;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,21 +18,21 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.nio.IntBuffer;
 import java.util.Collection;
 
-@Mixin(targets = /*? if >= 26.3 {*//*"com.mojang.renderpearl.frontend.FrontendRenderPass"*//*?} else {*/"com.mojang.blaze3d.systems.RenderPass"/*?}*/)
+@Mixin(targets = /*? if >= 26.3 {*/"com.mojang.renderpearl.frontend.FrontendRenderPass"/*?} else {*//*"com.mojang.renderpearl.api.commands.RenderPass"*//*?}*/)
 public abstract class MixinGpuProfileFrontendPass {
     //? if >= 26.3 {
-    /*@Inject(method = "setPipeline", at = @At("HEAD"))
+    @Inject(method = "setPipeline", at = @At("HEAD"))
     private void atomplus$profilePipeline(CompiledRenderPipeline pipeline, CallbackInfo ci) {
         if (GpuProfiler.recording && pipeline instanceof FrontendRenderPipeline frontend)
             GpuProfiler.pipeline(frontend, FrontendRenderPipeline::name);
     }
-    *///?} else {
-    @Inject(method = "setPipeline", at = @At("HEAD"))
+    //?} else {
+    /*@Inject(method = "setPipeline", at = @At("HEAD"))
     private void atomplus$profilePipeline(RenderPipeline pipeline, CallbackInfo ci) {
         if (GpuProfiler.recording)
             GpuProfiler.pipeline(pipeline, p -> p.getLocation().toString());
     }
-    //?}
+    *///?}
 
     @Inject(method = {"drawIndexed", "draw"}, at = @At("HEAD"))
     private void atomplus$profileDraw(CallbackInfo ci) {

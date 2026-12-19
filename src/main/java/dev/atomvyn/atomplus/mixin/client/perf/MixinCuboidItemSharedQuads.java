@@ -1,19 +1,19 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 1.21.5 && < 26.3 {
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import java.util.Collection;
 import java.util.List;
-import net.minecraft.client.renderer.item./*? if >= 26.1 {*/CuboidItemModelWrapper/*?} else {*//*BlockModelWrapper*//*?}*/;
+import net.minecraft.client.renderer.item./^? if >= 26.1 {^/CuboidItemModelWrapper/^?} else {^//^BlockModelWrapper^//^?}^/;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
-import net.minecraft.client./*? if >= 26.1 {*/resources.model.geometry/*?} else {*//*renderer.block.model*//*?}*/.BakedQuad;
+import net.minecraft.client./^? if >= 26.1 {^/resources.model.geometry/^?} else {^//^renderer.block.model^//^?}^/.BakedQuad;
 import dev.atomvyn.atomplus.client.perf.SharedItemQuads;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(/*? if >= 26.1 {*/CuboidItemModelWrapper/*?} else {*//*BlockModelWrapper*//*?}*/.class)
+@Mixin(/^? if >= 26.1 {^/CuboidItemModelWrapper/^?} else {^//^BlockModelWrapper^//^?}^/.class)
 public abstract class MixinCuboidItemSharedQuads {
     @SuppressWarnings("unchecked")
     @WrapOperation(method = "update", at = @At(value = "INVOKE", target = "Ljava/util/List;addAll(Ljava/util/Collection;)Z"))
@@ -26,4 +26,4 @@ public abstract class MixinCuboidItemSharedQuads {
         return !source.isEmpty();
     }
 }
-//?}
+*///?}

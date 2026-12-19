@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 26.2 && < 26.3 {
-import net.minecraft.client.Minecraft;
+/*import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.debug.EntityHitboxDebugRenderer;
 import net.minecraft.world.entity.Entity;
 import dev.atomvyn.atomplus.client.perf.EntityCullLerp;
@@ -24,4 +24,4 @@ public abstract class MixinHitboxCullPartialTick {
         EntityCullLerp.end();
     }
 }
-//?}
+*///?}

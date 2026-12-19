@@ -1,6 +1,6 @@
 mod.name = "AtomPlus"
 mod.id = "atomplus"
-mod.version = "1.0.1"
+mod.version = "1.0.2"
 mod.group = "dev.atomvyn"
 
 deps.fabric_loader = "0.19.5"

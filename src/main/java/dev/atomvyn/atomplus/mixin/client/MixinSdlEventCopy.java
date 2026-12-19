@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client;
 
 //? if >= 26.3 {
-/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.platform.SDLEventHandler;
@@ -30,9 +30,9 @@ public abstract class MixinSdlEventCopy {
     }
 
     @WrapOperation(method = "handleKeyEvent", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;execute(Ljava/lang/Runnable;)V"))
-    private void atomplus$copyKeyWindow(Minecraft minecraft, Runnable task, Operation<Void> original, SDL_Event event, @Local /^? if >= 26.4 {^//^Integer^//^?} else {^/int/^?}^/ action, @Local KeyEvent key) {
+    private void atomplus$copyKeyWindow(Minecraft minecraft, Runnable task, Operation<Void> original, SDL_Event event, @Local /*? if >= 26.4 {*//*Integer*//*?} else {*/int/*?}*/ action, @Local KeyEvent key) {
         long window = getWindowHandle(event);
         original.call(minecraft, (Runnable) () -> minecraft.keyboardHandler.keyPress(window, action, key));
     }
 }
-*///?}
+//?}

@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.client.perf
 
 //? if >= 26.2 {
-import com.mojang.blaze3d.systems.DeviceType
+import com.mojang.renderpearl.api.device.DeviceType
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test

@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.compat.cwb;
 
 //? if >= 26.2 {
-import com.mojang.blaze3d.vulkan.VulkanInstance;
+import com.mojang.renderpearl.backend.vulkan.VulkanInstance;
 import com.llamalad7.mixinextras.sugar.Local;
 import dev.atomvyn.atomplus.compat.CwbBorderlessPresent;
 import org.spongepowered.asm.mixin.Final;
@@ -21,7 +21,7 @@ public abstract class MixinCwbVulkanBorderlessInstance {
 
     @Inject(
         method = "<init>",
-        at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vulkan/VulkanDebug;create(IZLjava/util/Set;Ljava/util/Set;)Lcom/mojang/blaze3d/vulkan/VulkanDebug;")
+        at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/vulkan/VulkanDebug;create(IZLjava/util/Set;Ljava/util/Set;)Lcom/mojang/renderpearl/backend/vulkan/VulkanDebug;")
     )
     private void atomplus$enableSurfaceCapabilities2(CallbackInfo ci, @Local(ordinal = 0) Set<String> availableExtensions) {
         CwbBorderlessPresent.enableInstanceExtension(availableExtensions, this.enabledExtensions);

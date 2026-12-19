@@ -2,7 +2,7 @@ package dev.atomvyn.atomplus.vulkan;
 
 import dev.atomvyn.atomplus.client.perf.VmaPolicy;
 import dev.atomvyn.atomplus.vulkan.compat.GpuFormat;
-import com.mojang.blaze3d.textures.GpuTexture;
+import com.mojang.renderpearl.api.textures.GpuTexture;
 import com.mojang.blaze3d.textures.TextureFormat;
 import java.nio.LongBuffer;
 import org.lwjgl.PointerBuffer;

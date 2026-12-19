@@ -9,7 +9,7 @@ import java.lang.reflect.Field
 import java.lang.reflect.Modifier
 import java.nio.file.Files
 
-// Plain JSON config without OneConfig: no menu, no keybind, no popups. Edit config/atomplus.json while the game is closed.
+// Edit config/atomplus.json while the game is closed.
 object AtomPlusConfig {
     private val logger = LoggerFactory.getLogger("atomplus/config")
     private val gson = GsonBuilder().setPrettyPrinting().create()

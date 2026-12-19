@@ -5,7 +5,7 @@ import dev.atomvyn.atomplus.vulkan.compat.GpuSurface;
 import dev.atomvyn.atomplus.vulkan.compat.GpuSurfaceBackend;
 import dev.atomvyn.atomplus.vulkan.compat.SurfaceException;
 import dev.atomvyn.atomplus.client.perf.VulkanDeferral;
-import com.mojang.blaze3d.textures.GpuTextureView;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 import net.minecraft.client.Minecraft;
 import dev.atomvyn.atomplus.client.perf.VulkanHooks;
 import dev.atomvyn.atomplus.client.perf.VulkanSync;

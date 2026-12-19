@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.iris;
 
 //? if >= 1.21.5 && < 26.3 {
-import com.bawnorton.mixinsquared.TargetHandler;
+/*import com.bawnorton.mixinsquared.TargetHandler;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.irisshaders.iris.mixinterface.CustomPass;
@@ -18,21 +18,21 @@ import net.irisshaders.iris.Iris;
 import net.irisshaders.iris.vertices.ImmediateState;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(targets = "com.mojang.blaze3d.opengl.GlCommandEncoder", priority = 1500)
+@Mixin(targets = "com.mojang.renderpearl.backend.opengl.GlCommandEncoder", priority = 1500)
 public class MixinGlCommandEncoder {
     @Unique
     private static final String ATOMPLUS$IRIS_MIXIN = "net.irisshaders.iris.mixin.MixinGlCommandEncoder";
     //? if >= 26.1 {
     @Unique
-    private static final String ATOMPLUS$LAST_PASS = "Lcom/mojang/blaze3d/opengl/GlCommandEncoder;lastPass:Lcom/mojang/blaze3d/opengl/GlRenderPass;";
+    private static final String ATOMPLUS$LAST_PASS = "Lcom/mojang/renderpearl/backend/opengl/GlCommandEncoder;lastPass:Lcom/mojang/renderpearl/backend/opengl/GlRenderPass;";
     @Unique
-    private static final String ATOMPLUS$GET_CUSTOM_PASS = "Lcom/mojang/blaze3d/opengl/GlRenderPass;iris$getCustomPass()Lnet/irisshaders/iris/mixinterface/CustomPass;";
+    private static final String ATOMPLUS$GET_CUSTOM_PASS = "Lcom/mojang/renderpearl/backend/opengl/GlRenderPass;iris$getCustomPass()Lnet/irisshaders/iris/mixinterface/CustomPass;";
     //?} else {
-    /*@Unique
+    /^@Unique
     private static final String ATOMPLUS$LAST_PASS = "lastPass";
     @Unique
     private static final String ATOMPLUS$GET_CUSTOM_PASS = "iris$getCustomPass()Lnet/irisshaders/iris/mixinterface/CustomPass;";
-    *///?}
+    ^///?}
 
     @Unique
     private CustomPass atomplus$customPass;
@@ -64,7 +64,7 @@ public class MixinGlCommandEncoder {
 
     //? if = 26.2 {
     
-    @Unique
+    /^@Unique
     private boolean atomplus$drawBuffersSet;
 
     @TargetHandler(mixin = ATOMPLUS$IRIS_MIXIN, name = "iris$skipShadowDrawBuffers")
@@ -85,6 +85,6 @@ public class MixinGlCommandEncoder {
     private void atomplus$resetDrawBuffers(CallbackInfoReturnable<?> cir) {
         atomplus$drawBuffersSet = false;
     }
-    //?}
+    ^///?}
 }
-//?}
+*///?}

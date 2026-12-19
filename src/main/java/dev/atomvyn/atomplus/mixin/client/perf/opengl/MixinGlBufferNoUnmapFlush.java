@@ -1,12 +1,12 @@
 package dev.atomvyn.atomplus.mixin.client.perf.opengl;
 
 //? if >= 26.2 && < 26.3 {
-import org.spongepowered.asm.mixin.Mixin;
+/*import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(targets = {"com.mojang.blaze3d.opengl.DirectStateAccess$Core", "com.mojang.blaze3d.opengl.DirectStateAccess$Emulated"})
+@Mixin(targets = {"com.mojang.renderpearl.backend.opengl.DirectStateAccess$Core", "com.mojang.renderpearl.backend.opengl.DirectStateAccess$Emulated"})
 public abstract class MixinGlBufferNoUnmapFlush {
 
     @Inject(method = "flushMappedBufferRange", at = @At("HEAD"), cancellable = true)
@@ -14,7 +14,7 @@ public abstract class MixinGlBufferNoUnmapFlush {
         ci.cancel();
     }
 }
-//?} else if >= 1.21.11 && < 26.2 {
+*///?} else if >= 1.21.11 && < 26.2 {
 /*import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;

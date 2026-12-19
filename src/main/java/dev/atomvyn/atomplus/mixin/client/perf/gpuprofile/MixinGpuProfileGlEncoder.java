@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.function.Supplier;
 *///?}
 
-@Mixin(targets = "com.mojang.blaze3d.opengl.GlCommandEncoder")
+@Mixin(targets = "com.mojang.renderpearl.backend.opengl.GlCommandEncoder")
 public abstract class MixinGpuProfileGlEncoder {
     @Inject(method = "createRenderPass", at = @At("HEAD"))
     private void atomplus$profilePass(CallbackInfoReturnable<?> cir/*? if > 1.21.5 && < 26.2 {*//*, @Local(argsOnly = true) Supplier<String> label*//*?}*/) {

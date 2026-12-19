@@ -4,7 +4,7 @@ import dev.atomvyn.atomplus.client.AtomPlusToggles;
 
 //? if >= 1.21.10 {
 //? if >= 26.2 && < 26.3
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+//import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 //? if < 26.2 {
@@ -12,17 +12,17 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.framegraph.FramePass;
 *///?}
 //? if >= 26.3 {
-/*import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
-*///?}
+//?}
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
-import com.mojang.blaze3d.systems.RenderPass;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.commands.RenderPass;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LevelRenderer;
 //? if < 26.3
-import net.minecraft.client.renderer.LevelTargetBundle;
+//import net.minecraft.client.renderer.LevelTargetBundle;
 import net.minecraft.client.renderer.SkyRenderer;
 import net.minecraft.client.renderer.chunk.ChunkSectionsToRender;
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
@@ -32,7 +32,7 @@ import net.minecraft.client.renderer.state.level.SkyRenderState;
 /*import net.minecraft.client.renderer.state.SkyRenderState;
 *///?}
 //? if >= 26.3
-//import dev.atomvyn.atomplus.client.perf.MainPassSwap;
+import dev.atomvyn.atomplus.client.perf.MainPassSwap;
 import dev.atomvyn.atomplus.client.perf.SkyFarPlane;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -50,7 +50,7 @@ public abstract class MixinDeferredSky {
 
     @WrapOperation(
             method = "lambda$addMainPass$0",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SkyRenderer;render(Lnet/minecraft/client/renderer/state/level/SkyRenderState;Lcom/mojang/blaze3d/systems/RenderPass;Lorg/joml/Vector4f;)V")
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SkyRenderer;render(Lnet/minecraft/client/renderer/state/level/SkyRenderState;Lcom/mojang/renderpearl/api/commands/RenderPass;Lorg/joml/Vector4f;)V")
     )
     private void atomplus$deferSky(SkyRenderer renderer, SkyRenderState state, RenderPass pass, Vector4f fogColor, Operation<Void> original) {
         if (AtomPlusToggles.deferredSky && SkyFarPlane.canDefer(state, this.gameRenderer.useImprovedTransparency())) {
@@ -62,7 +62,7 @@ public abstract class MixinDeferredSky {
 
     @WrapOperation(
             method = "executeSolid",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;executeSolid(Lcom/mojang/blaze3d/systems/RenderPass;)V")
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;executeSolid(Lcom/mojang/renderpearl/api/commands/RenderPass;)V")
     )
     private void atomplus$drawSkyAfterTerrain(FeatureRenderDispatcher.PreparedFrame frame, RenderPass pass, Operation<Void> original) {
         if (SkyFarPlane.hasDeferred()) {
@@ -71,7 +71,7 @@ public abstract class MixinDeferredSky {
         original.call(frame, pass);
     }
     *///?} else if >= 26.3 {
-    /*@Shadow @Final
+    @Shadow @Final
     private GameRenderer gameRenderer;
 
     @Unique
@@ -87,7 +87,7 @@ public abstract class MixinDeferredSky {
 
     @WrapOperation(
             method = "lambda$addSkyPass$0",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SkyRenderer;render(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lnet/minecraft/client/renderer/state/level/SkyRenderState;)V")
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SkyRenderer;render(Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;Lnet/minecraft/client/renderer/state/level/SkyRenderState;)V")
     )
     private void atomplus$deferSky(SkyRenderer renderer, GpuBufferSlice fog, SkyRenderState state, Operation<Void> original) {
         if (AtomPlusToggles.deferredSky && SkyFarPlane.canDefer(state, this.gameRenderer.useImprovedTransparency()) && SkyFarPlane.drawsIntoMain(renderer)) {
@@ -99,7 +99,7 @@ public abstract class MixinDeferredSky {
 
     @WrapOperation(
             method = "executeSolid",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;executeSolid(Lcom/mojang/blaze3d/systems/RenderPass;)V")
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;executeSolid(Lcom/mojang/renderpearl/api/commands/RenderPass;)V")
     )
     private void atomplus$drawSkyAfterTerrain(FeatureRenderDispatcher.PreparedFrame frame, RenderPass pass, Operation<Void> original) {
         if (!SkyFarPlane.hasDeferred()) {
@@ -120,7 +120,7 @@ public abstract class MixinDeferredSky {
 
     @WrapOperation(
             method = "lambda$addMainPass$0",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;executeSolid(Lnet/minecraft/client/renderer/chunk/ChunkSectionsToRender;Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;Lcom/mojang/blaze3d/systems/RenderPass;)V")
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;executeSolid(Lnet/minecraft/client/renderer/chunk/ChunkSectionsToRender;Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;Lcom/mojang/renderpearl/api/commands/RenderPass;)V")
     )
     private void atomplus$continueAfterSky(LevelRenderer renderer, ChunkSectionsToRender sections, FeatureRenderDispatcher.PreparedFrame frame, RenderPass pass, Operation<Void> original, @Local LocalRef<RenderPass> mainPass) {
         original.call(renderer, sections, frame, pass);
@@ -129,8 +129,8 @@ public abstract class MixinDeferredSky {
             mainPass.set(reopened);
         }
     }
-    *///?} else if >= 26.2 {
-    @Shadow @Final
+    //?} else if >= 26.2 {
+    /*@Shadow @Final
     private LevelTargetBundle targets;
 
     @WrapMethod(method = "lambda$addSkyPass$0")
@@ -152,7 +152,7 @@ public abstract class MixinDeferredSky {
         }
         original.call(frame);
     }
-    //?} else {
+    *///?} else {
     /*@Shadow @Final
     private LevelTargetBundle targets;
 

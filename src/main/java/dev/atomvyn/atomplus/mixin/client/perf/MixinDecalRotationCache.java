@@ -21,11 +21,11 @@ public abstract class MixinDecalRotationCache {
     }
 
     //? if >= 26.3 {
-    /*@WrapOperation(method = "setSheetedDecalUv", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/Direction;getRotation()Lorg/joml/Quaternionf;"))
+    @WrapOperation(method = "setSheetedDecalUv", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/Direction;getRotation()Lorg/joml/Quaternionf;"))
     private static Quaternionf atomplus$cachedStaticRotation(Direction direction, Operation<Quaternionf> original) {
         return atomplus$ROTATIONS[direction.ordinal()];
     }
-    *///?}
+    //?}
 
     @Unique
     private static Quaternionf[] atomplus$rotations() {

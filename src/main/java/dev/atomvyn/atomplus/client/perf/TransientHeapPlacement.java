@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.client.perf;
 
 //? if >= 26.2 && < 26.3 {
-import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
+/*import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.vulkan.VK10;
 import org.lwjgl.vulkan.VkMemoryType;
@@ -58,4 +58,4 @@ public final class TransientHeapPlacement {
         return expected != -1 && this.typeToHeap[memoryType] != expected;
     }
 }
-//?}
+*///?}

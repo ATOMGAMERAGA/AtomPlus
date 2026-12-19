@@ -2,13 +2,13 @@ package dev.atomvyn.atomplus.client.perf;
 
 //? if >= 26.2 {
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.GpuTextureView;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 //? if >= 26.3 {
-/*import com.mojang.renderpearl.util.TextureViewAndSampler;
+import com.mojang.renderpearl.util.TextureViewAndSampler;
 import it.unimi.dsi.fastutil.objects.ReferenceArrayList;
-*///?} else {
-import dev.atomvyn.atomplus.mixin.client.perf.vulkan.VulkanTextureBindingAccessor;
-//?}
+//?} else {
+/*import dev.atomvyn.atomplus.mixin.client.perf.vulkan.VulkanTextureBindingAccessor;
+*///?}
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayDeque;
@@ -20,7 +20,7 @@ public final class VulkanPassPool {
     private static final ArrayDeque<HashMap<?, ?>> MAPS = new ArrayDeque<>();
     private static final ArrayDeque<Object[]> SLOTS = new ArrayDeque<>();
     //? if >= 26.3
-    //private static final ArrayDeque<ReferenceArrayList<?>> LISTS = new ArrayDeque<>();
+    private static final ArrayDeque<ReferenceArrayList<?>> LISTS = new ArrayDeque<>();
     private static final Object[] BINDINGS = new Object[64];
     private static int sweep;
 
@@ -44,7 +44,7 @@ public final class VulkanPassPool {
     }
 
     //? if >= 26.3 {
-    /*@SuppressWarnings("unchecked")
+    @SuppressWarnings("unchecked")
     public static <T> @Nullable ReferenceArrayList<T> pollList() {
         return RenderSystem.isOnRenderThread() ? (ReferenceArrayList<T>) LISTS.pollFirst() : null;
     }
@@ -55,7 +55,7 @@ public final class VulkanPassPool {
             LISTS.addFirst(list);
         }
     }
-    *///?}
+    //?}
 
     public static Object[] pollSlots() {
         Object[] slots = RenderSystem.isOnRenderThread() ? SLOTS.pollFirst() : null;
@@ -95,18 +95,18 @@ public final class VulkanPassPool {
 
     private static GpuTextureView view(Object binding) {
         //? if >= 26.3 {
-        /*return ((TextureViewAndSampler) binding).view();
-        *///?} else {
-        return ((VulkanTextureBindingAccessor) binding).atomplus$view();
-        //?}
+        return ((TextureViewAndSampler) binding).view();
+        //?} else {
+        /*return ((VulkanTextureBindingAccessor) binding).atomplus$view();
+        *///?}
     }
 
     private static Object sampler(Object binding) {
         //? if >= 26.3 {
-        /*return ((TextureViewAndSampler) binding).sampler();
-        *///?} else {
-        return ((VulkanTextureBindingAccessor) binding).atomplus$sampler();
-        //?}
+        return ((TextureViewAndSampler) binding).sampler();
+        //?} else {
+        /*return ((VulkanTextureBindingAccessor) binding).atomplus$sampler();
+        *///?}
     }
 }
 //?}

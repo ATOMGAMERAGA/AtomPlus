@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client;
 
 //? if >= 26.3 {
-/*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.renderer.ShaderManager;
 import net.minecraft.resources.Identifier;
@@ -23,4 +23,4 @@ public abstract class MixinLegacyCoreShaderFallback {
         return LegacyCoreShaders.replaceLegacy(files, manager);
     }
 }
-*///?}
+//?}

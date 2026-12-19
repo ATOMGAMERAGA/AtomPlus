@@ -1,9 +1,9 @@
 package dev.atomvyn.atomplus.mixin.client.perf.opengl;
 
 //? if >= 26.2 && < 26.3 {
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.opengl.GlStateManager;
+import com.mojang.renderpearl.backend.opengl.GlStateManager;
 import org.lwjgl.opengl.GL33C;
 import dev.atomvyn.atomplus.client.perf.IrisShaders;
 import org.spongepowered.asm.mixin.Mixin;
@@ -20,7 +20,7 @@ public abstract class MixinGlBlendEnableIndexed {
     @Unique
     private static final int[] atomplus$seenEpoch = new int[8];
 
-    @WrapOperation(method = "_enableBlend", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/opengl/GlStateManager$BooleanState;enable()V"))
+    @WrapOperation(method = "_enableBlend", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/opengl/GlStateManager$BooleanState;enable()V"))
     private static void atomplus$enableIndexed(@Coerce Object mode, Operation<Void> original, int index) {
         GlBooleanStateAccessor state = (GlBooleanStateAccessor) mode;
         if (IrisShaders.packInUse()) {
@@ -35,7 +35,7 @@ public abstract class MixinGlBlendEnableIndexed {
         }
     }
 
-    @WrapOperation(method = "_disableBlend", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/opengl/GlStateManager$BooleanState;disable()V"))
+    @WrapOperation(method = "_disableBlend", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/opengl/GlStateManager$BooleanState;disable()V"))
     private static void atomplus$disableIndexed(@Coerce Object mode, Operation<Void> original, int index) {
         GlBooleanStateAccessor state = (GlBooleanStateAccessor) mode;
         if (IrisShaders.packInUse()) {
@@ -65,4 +65,4 @@ public abstract class MixinGlBlendEnableIndexed {
         return true;
     }
 }
-//?}
+*///?}

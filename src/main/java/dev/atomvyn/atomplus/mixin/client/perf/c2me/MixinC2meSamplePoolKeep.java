@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.c2me;
 
 //? if >= 26.3 {
-/*import java.lang.ref.SoftReference;
+import java.lang.ref.SoftReference;
 import net.minecraft.world.level.levelgen.densityfunction.DensityBufferPool;
 import dev.atomvyn.atomplus.client.perf.DensityPoolContexts;
 import org.spongepowered.asm.mixin.Mixin;
@@ -31,4 +31,4 @@ public abstract class MixinC2meSamplePoolKeep {
         }
     }
 }
-*///?}
+//?}

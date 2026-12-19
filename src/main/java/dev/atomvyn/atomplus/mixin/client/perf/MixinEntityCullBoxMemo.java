@@ -1,10 +1,10 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 26.3 {
-/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.spongepowered.asm.mixin.injection.At;
-*///?}
+//?}
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
@@ -44,10 +44,10 @@ public abstract class MixinEntityCullBoxMemo implements CullBoxMemo {
     }
 
     //? if >= 26.3 {
-    /*// AABB.move is pure, so the memo computes misses itself rather than through original
+    // AABB.move is pure, so the memo computes misses itself rather than through original
     @WrapOperation(method = "getInterpolatedBoundingBox", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/phys/AABB;move(DDD)Lnet/minecraft/world/phys/AABB;"))
     private AABB atomplus$memoInterpolatedBox(AABB base, double dx, double dy, double dz, Operation<AABB> original) {
         return this.atomplus$moveCullBox(base, dx, dy, dz);
     }
-    *///?}
+    //?}
 }

@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.vulkan.compat;
 
 //? if < 26.1 {
-/*import com.mojang.blaze3d.systems.GpuDevice;
+/*import com.mojang.renderpearl.api.device.GpuDevice;
 
 public interface GpuDeviceBackend extends GpuDevice {
   @Override

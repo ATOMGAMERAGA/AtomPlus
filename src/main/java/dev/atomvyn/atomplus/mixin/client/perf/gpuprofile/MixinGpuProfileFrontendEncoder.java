@@ -1,11 +1,11 @@
 package dev.atomvyn.atomplus.mixin.client.perf.gpuprofile;
 
 //? if >= 26.2 {
-import com.mojang.blaze3d.systems.RenderPassDescriptor;
+import com.mojang.renderpearl.api.commands.RenderPassDescriptor;
 //? if >= 26.3 {
-/*import com.mojang.renderpearl.backend.api.CommandEncoderBackend;
-*///?} else
-import com.mojang.blaze3d.systems.CommandEncoderBackend;
+import com.mojang.renderpearl.backend.api.CommandEncoderBackend;
+//?} else
+//import com.mojang.blaze3d.systems.CommandEncoderBackend;
 import org.lwjgl.vulkan.VkCommandBuffer;
 import dev.atomvyn.atomplus.client.perf.gpuprofile.GpuProfiler;
 import org.spongepowered.asm.mixin.Final;
@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(targets = /*? if >= 26.3 {*//*"com.mojang.renderpearl.frontend.FrontendCommandEncoder"*//*?} else {*/"com.mojang.blaze3d.systems.CommandEncoder"/*?}*/)
+@Mixin(targets = /*? if >= 26.3 {*/"com.mojang.renderpearl.frontend.FrontendCommandEncoder"/*?} else {*//*"com.mojang.renderpearl.api.commands.CommandEncoder"*//*?}*/)
 public abstract class MixinGpuProfileFrontendEncoder {
     @Shadow
     @Final
@@ -35,7 +35,7 @@ public abstract class MixinGpuProfileFrontendEncoder {
         return this;
     }
 
-    @Inject(method = "createRenderPass(Lcom/mojang/blaze3d/systems/RenderPassDescriptor;)Lcom/mojang/blaze3d/systems/RenderPass;", at = @At("HEAD"))
+    @Inject(method = "createRenderPass(Lcom/mojang/renderpearl/api/commands/RenderPassDescriptor;)Lcom/mojang/renderpearl/api/commands/RenderPass;", at = @At("HEAD"))
     private void atomplus$profilePass(RenderPassDescriptor descriptor, CallbackInfoReturnable<?> cir) {
         if (GpuProfiler.recording)
             GpuProfiler.pass(descriptor.label());

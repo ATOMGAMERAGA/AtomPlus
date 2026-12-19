@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.vulkan.checkpoints;
 
 import dev.atomvyn.atomplus.vulkan.compat.VkMappedView;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import dev.atomvyn.atomplus.vulkan.VulkanDevice;
 import dev.atomvyn.atomplus.vulkan.VulkanGpuBuffer;
 import dev.atomvyn.atomplus.vulkan.VulkanQueue;

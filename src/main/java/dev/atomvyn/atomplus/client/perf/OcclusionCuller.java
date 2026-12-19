@@ -3,7 +3,7 @@ package dev.atomvyn.atomplus.client.perf;
 //? if >= 1.21.8 && sodium {
 
 //? if >= 26.3
-//import net.minecraft.client.Minecraft;
+import net.minecraft.client.Minecraft;
 //? if >= 26.1 && < 26.2
 /*import com.mojang.blaze3d.systems.RenderSystem;*/
 import dev.atomvyn.atomplus.client.AtomPlusToggles;
@@ -188,9 +188,9 @@ public final class OcclusionCuller {
             return false;
 
         //? if >= 26.3 {
-        /*if (Minecraft.getInstance().gameRenderer.useImprovedTransparency() || OcclusionDepth.mainPassForeign())
+        if (Minecraft.getInstance().gameRenderer.useImprovedTransparency() || OcclusionDepth.mainPassForeign())
             return false;
-        *///?}
+        //?}
 
         return FORCE || GpuWaitMeter.cullingPays();
     }

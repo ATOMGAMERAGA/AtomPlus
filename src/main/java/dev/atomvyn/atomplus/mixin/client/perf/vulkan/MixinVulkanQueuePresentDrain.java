@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 
 //? if >= 26.2 {
-import com.mojang.blaze3d.vulkan.VulkanQueue;
+import com.mojang.renderpearl.backend.vulkan.VulkanQueue;
 import dev.atomvyn.atomplus.client.perf.PresentThread;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

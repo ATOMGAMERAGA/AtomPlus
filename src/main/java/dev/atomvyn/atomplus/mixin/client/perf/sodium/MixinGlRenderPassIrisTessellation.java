@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.sodium;
 
 //? if = 26.2 && iris {
-import com.mojang.blaze3d.opengl.GlRenderPipeline;
+/*import com.mojang.renderpearl.backend.opengl.GlRenderPipeline;
 import net.irisshaders.iris.pipeline.programs.ExtendedShader;
 import dev.atomvyn.atomplus.client.perf.SodiumGlIndirect;
 import dev.atomvyn.atomplus.compat.Mods;
@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(targets = "com.mojang.blaze3d.opengl.GlRenderPass")
+@Mixin(targets = "com.mojang.renderpearl.backend.opengl.GlRenderPass")
 public abstract class MixinGlRenderPassIrisTessellation {
     @Unique
     private static final boolean atomplus$IRIS = Mods.loaded("iris");
@@ -25,4 +25,4 @@ public abstract class MixinGlRenderPassIrisTessellation {
         SodiumGlIndirect.irisTessellation = atomplus$IRIS && pipeline.program() instanceof ExtendedShader shader && shader.usesTessellation();
     }
 }
-//?}
+*///?}

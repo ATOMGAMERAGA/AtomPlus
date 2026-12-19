@@ -1,8 +1,8 @@
 package dev.atomvyn.atomplus.client.perf;
 
 //? if >= 26.3 {
-/*import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.systems.RenderPass;
+import com.mojang.blaze3d.pipeline.RenderTarget;
+import com.mojang.renderpearl.api.commands.RenderPass;
 import java.util.function.Consumer;
 import org.jspecify.annotations.Nullable;
 
@@ -72,4 +72,4 @@ public final class MainPassSwap {
             open = null;
     }
 }
-*///?}
+//?}

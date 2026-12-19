@@ -1,14 +1,14 @@
 package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 
 //? if >= 26.2 {
-import com.mojang.blaze3d.textures.GpuTextureView;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 //? if >= 26.3 {
-/*import com.mojang.renderpearl.backend.api.CommandEncoderBackend;
-*///?} else
-import com.mojang.blaze3d.systems.CommandEncoderBackend;
+import com.mojang.renderpearl.backend.api.CommandEncoderBackend;
+//?} else
+//import com.mojang.blaze3d.systems.CommandEncoderBackend;
 //? if >= 26.4
 //import com.mojang.renderpearl.backend.vulkan.D3D12GpuSurface;
-import com.mojang.blaze3d.vulkan.VulkanGpuSurface;
+import com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface;
 import dev.atomvyn.atomplus.client.perf.VulkanDeferral;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

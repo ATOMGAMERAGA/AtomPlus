@@ -5,7 +5,7 @@ package dev.atomvyn.atomplus.mixin.client.perf.atmospherics;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.systems.RenderPass;
+import com.mojang.renderpearl.api.commands.RenderPass;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SkyRenderer;
 import net.minecraft.client.renderer.state.level.SkyRenderState;
@@ -23,7 +23,7 @@ public class MixinAtmosphericsAfterSky {
     }
 
     @TargetHandler(mixin = "com.beash.atmospherics.mixin.WorldRendererMixin", name = "atmospherics$renderSkyLayers")
-    @WrapOperation(method = "@MixinSquared:Handler", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;atmospherics$renderHorizonHaze(Lcom/mojang/blaze3d/systems/RenderPass;)V"), require = 0, expect = 0)
+    @WrapOperation(method = "@MixinSquared:Handler", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;atmospherics$renderHorizonHaze(Lcom/mojang/renderpearl/api/commands/RenderPass;)V"), require = 0, expect = 0)
     private void atomplus$holdAtmosphericsHaze(LevelRenderer renderer, RenderPass pass, Operation<Void> original) {
         if (!SkyFarPlane.holdsLayers()) {
             original.call(renderer, pass);
@@ -31,7 +31,7 @@ public class MixinAtmosphericsAfterSky {
     }
 
     @TargetHandler(mixin = "com.beash.atmospherics.mixin.WorldRendererMixin", name = "atmospherics$renderSkyLayers")
-    @WrapOperation(method = "@MixinSquared:Handler", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;ambientfog$renderCometLayer(Lcom/mojang/blaze3d/systems/RenderPass;)V"), require = 0, expect = 0)
+    @WrapOperation(method = "@MixinSquared:Handler", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;ambientfog$renderCometLayer(Lcom/mojang/renderpearl/api/commands/RenderPass;)V"), require = 0, expect = 0)
     private void atomplus$holdAtmosphericsComets(LevelRenderer renderer, RenderPass pass, Operation<Void> original) {
         if (!SkyFarPlane.holdsLayers()) {
             original.call(renderer, pass);
@@ -39,14 +39,14 @@ public class MixinAtmosphericsAfterSky {
     }
 }
 *///?} else if >= 26.3 {
-/*import com.bawnorton.mixinsquared.TargetHandler;
+import com.bawnorton.mixinsquared.TargetHandler;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
-import com.mojang.blaze3d.systems.CommandEncoder;
-import com.mojang.blaze3d.systems.RenderPass;
-import com.mojang.blaze3d.textures.GpuTextureView;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.commands.CommandEncoder;
+import com.mojang.renderpearl.api.commands.RenderPass;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.state.level.SkyRenderState;
 import org.joml.Vector4fc;
@@ -83,7 +83,7 @@ public class MixinAtmosphericsAfterSky {
 
     @WrapOperation(
             method = "ambientfog$drawMesh",
-            at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/CommandEncoder;createRenderPass(Ljava/util/function/Supplier;Lcom/mojang/blaze3d/textures/GpuTextureView;Ljava/util/Optional;Lcom/mojang/blaze3d/textures/GpuTextureView;Ljava/util/OptionalDouble;)Lcom/mojang/blaze3d/systems/RenderPass;"),
+            at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/commands/CommandEncoder;createRenderPass(Ljava/util/function/Supplier;Lcom/mojang/renderpearl/api/textures/GpuTextureView;Ljava/util/Optional;Lcom/mojang/renderpearl/api/textures/GpuTextureView;Ljava/util/OptionalDouble;)Lcom/mojang/renderpearl/api/commands/RenderPass;"),
             require = 0, expect = 0
     )
     private static RenderPass atomplus$hostAtmosphericsHaze(CommandEncoder encoder, Supplier<String> label, GpuTextureView color, Optional<Vector4fc> clearColor, GpuTextureView depth, OptionalDouble clearDepth, Operation<RenderPass> original) {
@@ -91,11 +91,11 @@ public class MixinAtmosphericsAfterSky {
         return host != null ? host : original.call(encoder, label, color, clearColor, depth, clearDepth);
     }
 
-    @WrapOperation(method = "ambientfog$drawMesh", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderPass;close()V"), require = 0, expect = 0)
+    @WrapOperation(method = "ambientfog$drawMesh", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/commands/RenderPass;close()V"), require = 0, expect = 0)
     private static void atomplus$keepAtmosphericsHazeHost(RenderPass pass, Operation<Void> original) {
         if (!SkyFarPlane.isHosting()) {
             original.call(pass);
         }
     }
 }
-*///?}
+//?}

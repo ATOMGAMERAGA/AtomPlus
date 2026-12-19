@@ -2,20 +2,20 @@ package dev.atomvyn.atomplus.client.perf;
 
 //? if >= 1.21.11 {
 //? if >= 26.2 {
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
-import com.mojang.blaze3d.vulkan.VulkanCommandEncoder;
-import com.mojang.blaze3d.vulkan.VulkanDevice;
-import com.mojang.blaze3d.vulkan.VulkanGpuBuffer;
-import com.mojang.blaze3d.vulkan.VulkanUtils;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.backend.vulkan.VulkanCommandEncoder;
+import com.mojang.renderpearl.backend.vulkan.VulkanDevice;
+import com.mojang.renderpearl.backend.vulkan.VulkanGpuBuffer;
+import com.mojang.renderpearl.backend.vulkan.VulkanUtils;
 //?} else {
-/*import com.mojang.blaze3d.buffers.GpuBufferSlice;
+/*import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import dev.atomvyn.atomplus.vulkan.VulkanCommandEncoder;
 import dev.atomvyn.atomplus.vulkan.VulkanDevice;
 import dev.atomvyn.atomplus.vulkan.VulkanGpuBuffer;
 import dev.atomvyn.atomplus.vulkan.VulkanUtils;
 *///?}
 import com.mojang.logging.LogUtils;
-import com.mojang.blaze3d.textures.GpuTextureView;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.system.MemoryUtil;
 import org.lwjgl.vulkan.KHRPushDescriptor;

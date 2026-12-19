@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 //? if >= 1.21.11 && < 26.1
 /*import dev.atomvyn.atomplus.vulkan.VulkanActive;*/
 
-@Mixin(targets = /*? if >= 26.2 {*/"com.mojang.blaze3d.opengl.GlSurface"/*?} elif >= 26.1 {*//*"com.mojang.blaze3d.opengl.GlDevice"*//*?} else {*//*"com.mojang.blaze3d.systems.RenderSystem"*//*?}*/)
+@Mixin(targets = /*? if >= 26.2 {*/"com.mojang.renderpearl.backend.opengl.GlSurface"/*?} elif >= 26.1 {*//*"com.mojang.renderpearl.backend.opengl.GlDevice"*//*?} else {*//*"com.mojang.blaze3d.systems.RenderSystem"*//*?}*/)
 public abstract class MixinGpuProfileGlSwap {
     //? if >= 26.2 {
     @WrapMethod(method = "present")

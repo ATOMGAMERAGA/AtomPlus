@@ -6,8 +6,8 @@ import com.mojang.logging.LogUtils;
 //? if >= 26.4 {
 /*import com.mojang.blaze3d.pipeline.ShaderSource;
 *///?} else
-import com.mojang.blaze3d.shaders.ShaderSource;
-import com.mojang.blaze3d.shaders.ShaderType;
+import com.mojang.renderpearl.api.pipeline.ShaderSource;
+import com.mojang.renderpearl.api.pipeline.ShaderType;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.renderer.ShaderDefines;
 import net.minecraft.client.renderer.ShaderManager;
@@ -57,10 +57,10 @@ public final class SpirvCache {
     }
 
     //? if >= 26.3 {
-    /*public static Path file(boolean zeroToOne, boolean drawParameters, String name, String source, ShaderType type, ShaderDefines defines, ShaderManager.Configs configs) {
-    *///?} else {
-    public static Path file(String name, String source, ShaderType type) {
-    //?}
+    public static Path file(boolean zeroToOne, boolean drawParameters, String name, String source, ShaderType type, ShaderDefines defines, ShaderManager.Configs configs) {
+    //?} else {
+    /*public static Path file(String name, String source, ShaderType type) {
+    *///?}
         try {
             MessageDigest digest = sha256();
             update(digest, "atomplus-spirv-1");
@@ -71,15 +71,15 @@ public final class SpirvCache {
             update(digest, GlslCompiler.OPTIONS);
             *///?}
             //? if >= 26.3 {
-            /*update(digest, Boolean.toString(zeroToOne));
+            update(digest, Boolean.toString(zeroToOne));
             update(digest, Boolean.toString(drawParameters));
             update(digest, Boolean.toString(RenderSystem.getDevice().getDeviceInfo().hintsAndWorkarounds().isExplicitDepthRequired()));
-            *///?}
+            //?}
             update(digest, name);
             update(digest, type.name());
             update(digest, source);
             //? if >= 26.3 {
-            /*for (Map.Entry<String, String> macro : new TreeMap<>(defines.values()).entrySet()) {
+            for (Map.Entry<String, String> macro : new TreeMap<>(defines.values()).entrySet()) {
                 update(digest, macro.getKey());
                 update(digest, macro.getValue());
             }
@@ -88,7 +88,7 @@ public final class SpirvCache {
                 update(digest, flag);
             }
             digest.update(includesDigest(configs));
-            *///?}
+            //?}
             return Game.DIRECTORY.resolve(HexFormat.of().formatHex(digest.digest(), 0, 20) + ".spv");
         } catch (RuntimeException e) {
             return null;
@@ -142,7 +142,7 @@ public final class SpirvCache {
     }
 
     //? if >= 26.3 {
-    /*private static byte[] includesDigest(ShaderManager.Configs configs) {
+    private static byte[] includesDigest(ShaderManager.Configs configs) {
         ShaderIncludesDigest holder = (ShaderIncludesDigest) (Object) configs;
         byte[] cached = holder.atomplus$includesDigest();
         if (cached != null) {
@@ -167,7 +167,7 @@ public final class SpirvCache {
         holder.atomplus$setIncludesDigest(result);
         return result;
     }
-    *///?}
+    //?}
 
     private static void update(MessageDigest digest, String value) {
         byte[] bytes = value.getBytes(StandardCharsets.UTF_8);

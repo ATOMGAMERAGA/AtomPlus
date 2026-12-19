@@ -1,8 +1,8 @@
 package dev.atomvyn.atomplus.mixin.client.perf.opengl;
 
 //? if >= 26.2 && < 26.3 {
-import com.mojang.blaze3d.opengl.GlBuffer;
-import com.mojang.blaze3d.opengl.GlStateManager;
+/*import com.mojang.renderpearl.backend.opengl.GlBuffer;
+import com.mojang.renderpearl.backend.opengl.GlStateManager;
 import net.minecraft.util.Util;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -15,7 +15,7 @@ public abstract class MixinGlBufferMapFlags {
     @Unique
     private static Boolean atomplus$glOnDx12;
 
-    @ModifyArg(method = "map", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/opengl/DirectStateAccess;mapBufferRange(IJJII)Ljava/nio/ByteBuffer;"), index = 3)
+    @ModifyArg(method = "map", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/opengl/DirectStateAccess;mapBufferRange(IJJII)Ljava/nio/ByteBuffer;"), index = 3)
     private int atomplus$coherentMapFlags(int flags) {
         if ((flags & 2) != 0) {
             flags &= ~16;
@@ -29,7 +29,7 @@ public abstract class MixinGlBufferMapFlags {
         return (flags & 64) != 0 ? flags | 128 : flags;
     }
 }
-//?} else if >= 1.21.8 && < 26.2 {
+*///?} else if >= 1.21.8 && < 26.2 {
 /*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

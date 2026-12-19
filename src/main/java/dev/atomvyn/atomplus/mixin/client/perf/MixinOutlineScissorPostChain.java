@@ -8,11 +8,11 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 //? if >= 26.3 {
-/*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.blaze3d.resource.RenderTargetDescriptor;
-*///?} else if >= 1.21.4 {
-import org.spongepowered.asm.mixin.injection.ModifyArg;
-//?} else {
+//?} else if >= 1.21.4 {
+/*import org.spongepowered.asm.mixin.injection.ModifyArg;
+*///?} else {
 /*import com.llamalad7.mixinextras.sugar.Local;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 *///?}
@@ -31,16 +31,16 @@ public abstract class MixinOutlineScissorPostChain implements OutlineScissor.Pas
     }
 
     //? if >= 26.3 {
-    /*@ModifyExpressionValue(method = "addToFrame", at = @At(value = "FIELD", target = "Lcom/mojang/blaze3d/resource/RenderTargetDescriptor$TextureProperties;DEFAULT_DEPTH:Lcom/mojang/blaze3d/resource/RenderTargetDescriptor$TextureProperties;"))
+    @ModifyExpressionValue(method = "addToFrame", at = @At(value = "FIELD", target = "Lcom/mojang/blaze3d/resource/RenderTargetDescriptor$TextureProperties;DEFAULT_DEPTH:Lcom/mojang/blaze3d/resource/RenderTargetDescriptor$TextureProperties;"))
     private RenderTargetDescriptor.TextureProperties atomplus$dropOutlineDepth(RenderTargetDescriptor.TextureProperties depth) {
         return OutlineScissor.isOutlineChain((PostChain) (Object) this) ? null : depth;
     }
-    *///?} else if >= 26.2 {
-    @ModifyArg(method = "addToFrame", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/resource/RenderTargetDescriptor;<init>(IIZLorg/joml/Vector4fc;Lcom/mojang/blaze3d/GpuFormat;)V"), index = 2)
+    //?} else if >= 26.2 {
+    /*@ModifyArg(method = "addToFrame", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/resource/RenderTargetDescriptor;<init>(IIZLorg/joml/Vector4fc;Lcom/mojang/renderpearl/api/GpuFormat;)V"), index = 2)
     private boolean atomplus$dropOutlineDepth(boolean useDepth) {
         return useDepth && !OutlineScissor.isOutlineChain((PostChain) (Object) this);
     }
-    //?} else if >= 1.21.5 {
+    *///?} else if >= 1.21.5 {
     /*@ModifyArg(method = "addToFrame", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/resource/RenderTargetDescriptor;<init>(IIZI)V"), index = 2)
     private boolean atomplus$dropOutlineDepth(boolean useDepth) {
         return useDepth && !OutlineScissor.isOutlineChain((PostChain) (Object) this);

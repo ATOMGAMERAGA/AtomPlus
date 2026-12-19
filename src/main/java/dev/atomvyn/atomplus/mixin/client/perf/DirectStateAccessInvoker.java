@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 1.21.8 {
-import com.mojang.blaze3d.opengl.DirectStateAccess;
+import com.mojang.renderpearl.backend.opengl.DirectStateAccess;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 

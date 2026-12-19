@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 
 //? if >= 26.3 {
-/*import com.mojang.renderpearl.frontend.FrontendRenderPipeline;
+import com.mojang.renderpearl.frontend.FrontendRenderPipeline;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import dev.atomvyn.atomplus.client.perf.PipelineUniforms;
 import org.spongepowered.asm.mixin.Final;
@@ -64,4 +64,4 @@ public abstract class MixinFrontendRenderPipelineUniforms implements PipelineUni
         this.atomplus$names = names;
     }
 }
-*///?}
+//?}

@@ -2,14 +2,14 @@ package dev.atomvyn.atomplus.client.perf.gpuprofile;
 
 //? if >= 26.2 {
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.systems.CommandEncoder;
-import com.mojang.blaze3d.systems.RenderPass;
-import com.mojang.blaze3d.systems.GpuDevice;
-import com.mojang.blaze3d.vulkan.VulkanDevice;
+import com.mojang.renderpearl.api.commands.CommandEncoder;
+import com.mojang.renderpearl.api.commands.RenderPass;
+import com.mojang.renderpearl.api.device.GpuDevice;
+import com.mojang.renderpearl.backend.vulkan.VulkanDevice;
 //? if >= 26.3 {
-/*import com.mojang.renderpearl.api.commands.GpuQueryPool;
-*///?} else
-import com.mojang.blaze3d.systems.GpuQueryPool;
+import com.mojang.renderpearl.api.commands.GpuQueryPool;
+//?} else
+//import com.mojang.blaze3d.systems.GpuQueryPool;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.vulkan.VK12;
 import org.lwjgl.vulkan.VkCommandBuffer;

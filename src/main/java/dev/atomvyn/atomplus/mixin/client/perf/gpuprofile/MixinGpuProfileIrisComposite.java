@@ -37,13 +37,13 @@ public abstract class MixinGpuProfileIrisComposite {
     }
 
     //? if < 1.21.5 || >= 26.1 {
-    @Inject(method = "renderAll", at = @At(value = "INVOKE", target = /*? if >= 26.1 {*/"Lcom/mojang/blaze3d/opengl/GlStateManager;_drawElements(IIIJ)V"/*?} else {*//*"Lnet/irisshaders/iris/pathways/FullScreenQuadRenderer;renderQuad()V"*//*?}*/), require = 0)
+    @Inject(method = "renderAll", at = @At(value = "INVOKE", target = /*? if >= 26.1 {*/"Lcom/mojang/renderpearl/backend/opengl/GlStateManager;_drawElements(IIIJ)V"/*?} else {*//*"Lnet/irisshaders/iris/pathways/FullScreenQuadRenderer;renderQuad()V"*//*?}*/), require = 0)
     private void atomplus$profileDraw(CallbackInfo ci) {
         if (GpuProfiler.recording)
             GpuProfiler.beginDraw(null, "iris:composite", 1);
     }
 
-    @Inject(method = "renderAll", at = @At(value = "INVOKE", target = /*? if >= 26.1 {*/"Lcom/mojang/blaze3d/opengl/GlStateManager;_drawElements(IIIJ)V"/*?} else {*//*"Lnet/irisshaders/iris/pathways/FullScreenQuadRenderer;renderQuad()V"*//*?}*/, shift = At.Shift.AFTER), require = 0)
+    @Inject(method = "renderAll", at = @At(value = "INVOKE", target = /*? if >= 26.1 {*/"Lcom/mojang/renderpearl/backend/opengl/GlStateManager;_drawElements(IIIJ)V"/*?} else {*//*"Lnet/irisshaders/iris/pathways/FullScreenQuadRenderer;renderQuad()V"*//*?}*/, shift = At.Shift.AFTER), require = 0)
     private void atomplus$profileDrawEnd(CallbackInfo ci) {
         if (GpuProfiler.recording)
             GpuProfiler.end(null);

@@ -1,10 +1,10 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 26.3 {
-/*import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
-import com.mojang.blaze3d.systems.RenderPass;
-import com.mojang.blaze3d.textures.GpuSampler;
-import com.mojang.blaze3d.textures.GpuTextureView;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import com.mojang.renderpearl.api.commands.RenderPass;
+import com.mojang.renderpearl.api.textures.GpuSampler;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 import com.mojang.renderpearl.util.TextureViewAndSampler;
 import net.minecraft.client.renderer.rendertype.PreparedRenderType;
 import dev.atomvyn.atomplus.client.perf.TextureList;
@@ -21,7 +21,7 @@ public class MixinPreparedTextureBinding {
     @Final
     private List<PreparedRenderType.Texture> textures;
 
-    @WrapWithCondition(method = "draw", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderPass;setUniform(Ljava/lang/String;Lcom/mojang/blaze3d/textures/GpuTextureView;Lcom/mojang/blaze3d/textures/GpuSampler;)V"))
+    @WrapWithCondition(method = "draw", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/commands/RenderPass;setUniform(Ljava/lang/String;Lcom/mojang/renderpearl/api/textures/GpuTextureView;Lcom/mojang/renderpearl/api/textures/GpuSampler;)V"))
     private boolean atomplus$bindPreparedTexture(RenderPass pass, String name, GpuTextureView view, GpuSampler sampler) {
         if (!(this.textures instanceof TextureList list) || !(pass instanceof TextureList.Binder binder)) {
             return true;
@@ -30,4 +30,4 @@ public class MixinPreparedTextureBinding {
         return binding == null || !binder.atomplus$bindTexture(name, binding);
     }
 }
-*///?}
+//?}

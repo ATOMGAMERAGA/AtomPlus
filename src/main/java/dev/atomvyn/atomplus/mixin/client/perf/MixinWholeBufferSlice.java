@@ -3,19 +3,19 @@ package dev.atomvyn.atomplus.mixin.client.perf;
 //? if >= 1.21.8 {
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.buffers.GpuBuffer;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 //? if >= 26.3
-//import dev.atomvyn.atomplus.client.perf.WholeBufferSlice;
+import dev.atomvyn.atomplus.client.perf.WholeBufferSlice;
 import org.spongepowered.asm.mixin.Mixin;
 //? if < 26.3
-import org.spongepowered.asm.mixin.Unique;
+//import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 //? if >= 26.3 {
-/*@Mixin(GpuBuffer.class)
+@Mixin(GpuBuffer.class)
 public interface MixinWholeBufferSlice {
-    @WrapOperation(method = "slice()Lcom/mojang/blaze3d/buffers/GpuBufferSlice;", at = @At(value = "NEW", target = "com/mojang/blaze3d/buffers/GpuBufferSlice"))
+    @WrapOperation(method = "slice()Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;", at = @At(value = "NEW", target = "com/mojang/renderpearl/api/buffers/GpuBufferSlice"))
     private GpuBufferSlice atomplus$cachedWholeSlice(GpuBuffer buffer, long offset, long length, Operation<GpuBufferSlice> original) {
         if (!(this instanceof WholeBufferSlice cache)) {
             return original.call(buffer, offset, length);
@@ -27,13 +27,13 @@ public interface MixinWholeBufferSlice {
         return slice;
     }
 }
-*///?} else if < 26.2 {
+//?} else if < 26.2 {
 /*@Mixin(GpuBuffer.class)
 public abstract class MixinWholeBufferSlice {
     @Unique
     private GpuBufferSlice atomplus$wholeSlice;
 
-    @WrapOperation(method = "slice()Lcom/mojang/blaze3d/buffers/GpuBufferSlice;", at = @At(value = "NEW", target = "com/mojang/blaze3d/buffers/GpuBufferSlice"))
+    @WrapOperation(method = "slice()Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;", at = @At(value = "NEW", target = "com/mojang/renderpearl/api/buffers/GpuBufferSlice"))
     private GpuBufferSlice atomplus$cachedWholeSlice(GpuBuffer buffer, long offset, long length, Operation<GpuBufferSlice> original) {
         GpuBufferSlice slice = this.atomplus$wholeSlice;
         if (slice == null) {

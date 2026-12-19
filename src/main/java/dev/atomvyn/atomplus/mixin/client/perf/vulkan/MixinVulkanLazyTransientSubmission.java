@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 
 //? if >= 26.2 {
-import com.mojang.blaze3d.vulkan.VulkanQueue;
+import com.mojang.renderpearl.backend.vulkan.VulkanQueue;
 import it.unimi.dsi.fastutil.objects.ReferenceArrayList;
 import org.lwjgl.vulkan.VkCommandBuffer;
 import dev.atomvyn.atomplus.client.perf.VulkanFrontSubmission;

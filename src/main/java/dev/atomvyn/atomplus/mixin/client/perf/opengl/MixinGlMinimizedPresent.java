@@ -10,13 +10,13 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 //? if >= 26.3 {
-/*import org.lwjgl.sdl.SDLProperties;
+import org.lwjgl.sdl.SDLProperties;
 import org.lwjgl.sdl.SDLVideo;
-*///?} else {
-import org.lwjgl.glfw.GLFWNativeWin32;
-//?}
+//?} else {
+/*import org.lwjgl.glfw.GLFWNativeWin32;
+*///?}
 
-@Mixin(targets = "com.mojang.blaze3d.opengl.GlCommandEncoder")
+@Mixin(targets = "com.mojang.renderpearl.backend.opengl.GlCommandEncoder")
 public abstract class MixinGlMinimizedPresent {
     @Unique
     private static final boolean atomplus$windows = Platform.get() == Platform.WINDOWS;
@@ -40,11 +40,11 @@ public abstract class MixinGlMinimizedPresent {
     @Unique
     private static long atomplus$findHwnd(long window) {
         //? if >= 26.3 {
-        /*int properties = SDLVideo.SDL_GetWindowProperties(window);
+        int properties = SDLVideo.SDL_GetWindowProperties(window);
         return properties == 0 ? 0L : SDLProperties.SDL_GetPointerProperty(properties, SDLVideo.SDL_PROP_WINDOW_WIN32_HWND_POINTER, 0L);
-        *///?} else {
-        return GLFWNativeWin32.glfwGetWin32Window(window);
-        //?}
+        //?} else {
+        /*return GLFWNativeWin32.glfwGetWin32Window(window);
+        *///?}
     }
 }
 //?}

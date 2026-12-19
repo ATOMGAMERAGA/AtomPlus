@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 26.3 {
-/*import net.minecraft.util.context.ContextMap;
+import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.densityfunction.DensityBufferArena;
 import net.minecraft.world.level.levelgen.densityfunction.DensityBufferPool;
@@ -26,4 +26,4 @@ public abstract class MixinSamplerContextCacheRelease {
         ((DensityPoolContexts) pool).atomplus$closeContexts();
     }
 }
-*///?}
+//?}

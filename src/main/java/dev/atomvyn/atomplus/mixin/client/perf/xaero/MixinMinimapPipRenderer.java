@@ -2,14 +2,14 @@ package dev.atomvyn.atomplus.mixin.client.perf.xaero;
 
 //? if xaerominimap && >= 1.21.6 {
 //? if >= 26.3 {
-/*import com.llamalad7.mixinextras.injector.WrapWithCondition;
+import com.llamalad7.mixinextras.injector.WrapWithCondition;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import org.spongepowered.asm.mixin.injection.At;
 import xaero.common.core.IPictureInPictureRenderer;
 import xaero.hud.minimap.render.MinimapPipRenderer;
-*///?}
+//?}
 //? if >= 26.1 {
 import net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState;
 //?} else {
@@ -58,7 +58,7 @@ public abstract class MixinMinimapPipRenderer extends PictureInPictureRenderer<P
     }
 
     //? if >= 26.3 {
-    /*private static final String PREPARE = "prepare(Lxaero/hud/minimap/render/MinimapPipRenderState;Lnet/minecraft/client/renderer/state/gui/GuiRenderState;Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher;I)V";
+    private static final String PREPARE = "prepare(Lxaero/hud/minimap/render/MinimapPipRenderState;Lnet/minecraft/client/renderer/state/gui/GuiRenderState;Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher;I)V";
 
     @Unique
     private boolean atomplus$reused;
@@ -73,6 +73,6 @@ public abstract class MixinMinimapPipRenderer extends PictureInPictureRenderer<P
     private boolean atomplus$skipRender(MinimapPipRenderer<?> renderer, MinimapPipRenderState state, PoseStack poseStack, SubmitNodeCollector collector) {
         return !atomplus$reused;
     }
-    *///?}
+    //?}
 }
 //?}

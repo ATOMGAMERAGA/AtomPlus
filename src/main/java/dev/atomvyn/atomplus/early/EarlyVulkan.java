@@ -422,10 +422,10 @@ public final class EarlyVulkan implements LanguageAdapter {
         cleanNonRenderStartupCrash();
         recheckStartupFailure();
         //? if >= 26.3 {
-        /*glLoadCrashed = glLoadCrash();
+        glLoadCrashed = glLoadCrash();
         if (glLoadCrashed && !failed())
             switchAfterGlLoadCrash();
-        *///?}
+        //?}
 
         //? if >= 26.2 {
         boolean irisRetry = irisRetryDue();
@@ -650,7 +650,7 @@ public final class EarlyVulkan implements LanguageAdapter {
     }
 
     //? if >= 26.3 {
-    /*private static boolean glLoadCrash() throws IOException {
+    private static boolean glLoadCrash() throws IOException {
         Path pidFile = marker().resolveSibling("last-pid");
         String lastPid = Files.exists(pidFile) ? Files.readString(pidFile).trim() : "";
         String pid = String.valueOf(ProcessHandle.current().pid());
@@ -675,10 +675,10 @@ public final class EarlyVulkan implements LanguageAdapter {
         }
         return false;
     }
-    *///?}
+    //?}
 
     //? if >= 26.3 {
-    /*private static void switchAfterGlLoadCrash() throws IOException {
+    private static void switchAfterGlLoadCrash() throws IOException {
         Path options = FabricLoader.getInstance().getGameDir().resolve("options.txt").toRealPath();
         List<String> lines = new ArrayList<>(Files.readAllLines(options));
         int index = -1;
@@ -692,7 +692,7 @@ public final class EarlyVulkan implements LanguageAdapter {
         backendChanged = true;
         writeBackend(options, lines, index, "vulkan");
     }
-    *///?}
+    //?}
 
     private static void recheckStartupFailure() throws IOException {
         Path done = crashRecheckFile();

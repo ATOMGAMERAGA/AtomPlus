@@ -5,11 +5,11 @@ import net.minecraft.client.Minecraft;
 //? if >= 26.2 {
 import com.mojang.blaze3d.systems.RenderSystem;
 //? if >= 26.3 {
-/*import com.mojang.renderpearl.api.device.DeviceInfo;
-*///?} else
-import com.mojang.blaze3d.systems.DeviceInfo;
+import com.mojang.renderpearl.api.device.DeviceInfo;
+//?} else
+//import com.mojang.blaze3d.systems.DeviceInfo;
 //?} elif >= 1.21.5 {
-/*import com.mojang.blaze3d.systems.GpuDevice;
+/*import com.mojang.renderpearl.api.device.GpuDevice;
 import com.mojang.blaze3d.systems.RenderSystem;
 *///?} else {
 /*import com.mojang.blaze3d.platform.GlUtil;

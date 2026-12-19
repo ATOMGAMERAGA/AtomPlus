@@ -3,21 +3,21 @@ package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 //? if >= 1.21.8 {
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.buffers.GpuBuffer;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 //? if < 26.2
-/*import com.mojang.blaze3d.systems.CommandEncoder;*/
-import com.mojang.blaze3d.opengl.GlBuffer;
+/*import com.mojang.renderpearl.api.commands.CommandEncoder;*/
+import com.mojang.renderpearl.backend.opengl.GlBuffer;
 //? if >= 26.2 {
-import com.mojang.blaze3d.vulkan.VulkanGpuBuffer;
+import com.mojang.renderpearl.backend.vulkan.VulkanGpuBuffer;
 //?} else {
 /*import dev.atomvyn.atomplus.vulkan.VulkanGpuBuffer;
 *///?}
 //? if >= 26.3 {
-/*import net.minecraft.client.renderer.DynamicGpuDataStorageMapped;
-*///?} else {
-import net.minecraft.client.renderer.DynamicUniformStorage;
-//?}
+import net.minecraft.client.renderer.DynamicGpuDataStorageMapped;
+//?} else {
+/*import net.minecraft.client.renderer.DynamicUniformStorage;
+*///?}
 import net.minecraft.client.renderer.MappableRingBuffer;
 import dev.atomvyn.atomplus.client.perf.PersistentRingBuffer;
 //? if < 26.2 {
@@ -39,29 +39,29 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 //?}
 
 //? if >= 26.3 {
-/*@Mixin(DynamicGpuDataStorageMapped.class)
-*///?} else {
-@Mixin(DynamicUniformStorage.class)
-//?}
+@Mixin(DynamicGpuDataStorageMapped.class)
+//?} else {
+/*@Mixin(DynamicUniformStorage.class)
+*///?}
 public abstract class MixinDynamicGpuDataPersistentWrite {
     @Unique
     //? if >= 26.3 {
-    /*private static final String ATOMPLUS$WRITE_DATA = "writeData(Lnet/minecraft/client/renderer/DynamicGpuDataStorage$DynamicGpuData;)Lcom/mojang/blaze3d/buffers/GpuBufferSlice;";
-    *///?} else {
-    private static final String ATOMPLUS$WRITE_DATA = "writeUniform";
-    //?}
+    private static final String ATOMPLUS$WRITE_DATA = "writeData(Lnet/minecraft/client/renderer/DynamicGpuDataStorage$DynamicGpuData;)Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;";
+    //?} else {
+    /*private static final String ATOMPLUS$WRITE_DATA = "writeUniform";
+    *///?}
 
     //? if >= 26.3 {
-    /*@Unique
-    private static final String ATOMPLUS$WRITE_DATA_ARRAY = "writeData([Lnet/minecraft/client/renderer/DynamicGpuDataStorage$DynamicGpuData;)[Lcom/mojang/blaze3d/buffers/GpuBufferSlice;";
+    @Unique
+    private static final String ATOMPLUS$WRITE_DATA_ARRAY = "writeData([Lnet/minecraft/client/renderer/DynamicGpuDataStorage$DynamicGpuData;)[Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;";
     @Unique
     private static final String ATOMPLUS$WRITE_DATA_BATCHED = "writeDataBatched";
     @Unique
     private static final String ATOMPLUS$WRITE_DATA_BATCHED_MULTIPLE = "writeDataBatchedMultiple";
-    *///?} else {
-    @Unique
+    //?} else {
+    /*@Unique
     private static final String ATOMPLUS$WRITE_DATA_ARRAY = "writeUniforms";
-    //?}
+    *///?}
 
     @Shadow
     private MappableRingBuffer ringBuffer;
@@ -92,7 +92,7 @@ public abstract class MixinDynamicGpuDataPersistentWrite {
 
     @WrapOperation(
         method = ATOMPLUS$WRITE_DATA,
-        at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/buffers/GpuBuffer;slice(JJ)Lcom/mojang/blaze3d/buffers/GpuBufferSlice;")
+        at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/buffers/GpuBuffer;slice(JJ)Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;")
     )
     private GpuBufferSlice atomplus$reuseSlice(GpuBuffer buffer, long offset, long length, Operation<GpuBufferSlice> original) {
         GpuBufferSlice last = this.atomplus$lastSlice;
@@ -105,11 +105,11 @@ public abstract class MixinDynamicGpuDataPersistentWrite {
     //? if >= 26.2 {
     @WrapOperation(
         //? if >= 26.3 {
-        /*method = {ATOMPLUS$WRITE_DATA, ATOMPLUS$WRITE_DATA_ARRAY, ATOMPLUS$WRITE_DATA_BATCHED, ATOMPLUS$WRITE_DATA_BATCHED_MULTIPLE},
-        *///?} else {
-        method = {ATOMPLUS$WRITE_DATA, ATOMPLUS$WRITE_DATA_ARRAY},
-        //?}
-        at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/buffers/GpuBufferSlice;map(ZZ)Lcom/mojang/blaze3d/buffers/GpuBufferSlice$MappedView;")
+        method = {ATOMPLUS$WRITE_DATA, ATOMPLUS$WRITE_DATA_ARRAY, ATOMPLUS$WRITE_DATA_BATCHED, ATOMPLUS$WRITE_DATA_BATCHED_MULTIPLE},
+        //?} else {
+        /*method = {ATOMPLUS$WRITE_DATA, ATOMPLUS$WRITE_DATA_ARRAY},
+        *///?}
+        at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;map(ZZ)Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice$MappedView;")
     )
     private GpuBufferSlice.MappedView atomplus$inline$writeThroughPersistentView(GpuBufferSlice slice, boolean read, boolean write, Operation<GpuBufferSlice.MappedView> original) {
         if ((slice.buffer() instanceof VulkanGpuBuffer.Direct || slice.buffer() instanceof GlBuffer.Direct) && !slice.buffer().isClosed()) {
@@ -151,7 +151,7 @@ public abstract class MixinDynamicGpuDataPersistentWrite {
     //?} else {
     /*@WrapOperation(
         method = {ATOMPLUS$WRITE_DATA, ATOMPLUS$WRITE_DATA_ARRAY},
-        at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/CommandEncoder;mapBuffer(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;ZZ)Lcom/mojang/blaze3d/buffers/GpuBuffer$MappedView;")
+        at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/commands/CommandEncoder;mapBuffer(Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;ZZ)Lcom/mojang/renderpearl/api/buffers/GpuBuffer$MappedView;")
     )
     private GpuBuffer.MappedView atomplus$inline$writeThroughPersistentView(CommandEncoder encoder, GpuBufferSlice slice, boolean read, boolean write, Operation<GpuBuffer.MappedView> original) {
         if (slice.buffer() instanceof VulkanGpuBuffer.Direct buffer && !buffer.isClosed()) {

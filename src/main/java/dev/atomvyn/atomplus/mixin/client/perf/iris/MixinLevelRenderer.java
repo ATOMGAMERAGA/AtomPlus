@@ -77,12 +77,12 @@ public class MixinLevelRenderer {
 
     // Iris 1.12 skips its translucent setup without a pack on its own
     //? if < 26.3 {
-    @TargetHandler(mixin = ATOMPLUS$IRIS_MIXIN, name = "iris$beginTranslucents")
+    /*@TargetHandler(mixin = ATOMPLUS$IRIS_MIXIN, name = "iris$beginTranslucents")
     @Inject(method = "@MixinSquared:Handler", at = @At("HEAD"), cancellable = true, require = 0, expect = 0)
     private void atomplus$skipTranslucentSetup(CallbackInfo ci) {
         if (!Iris.isPackInUseQuick()) ci.cancel();
     }
-    //?}
+    *///?}
 
     @TargetHandler(mixin = ATOMPLUS$IRIS_MIXIN, name = "iris$beginTranslucents")
     @WrapOperation(method = "@MixinSquared:Handler", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/profiling/ProfilerFiller;popPush(Ljava/lang/String;)V"), require = 0, expect = 0)

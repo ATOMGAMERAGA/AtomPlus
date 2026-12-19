@@ -3,8 +3,8 @@ package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 //? if >= 26.2 {
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.vulkan.VulkanCommandEncoder;
-import com.mojang.blaze3d.vulkan.VulkanQueue;
+import com.mojang.renderpearl.backend.vulkan.VulkanCommandEncoder;
+import com.mojang.renderpearl.backend.vulkan.VulkanQueue;
 import dev.atomvyn.atomplus.client.perf.FramePath;
 import dev.atomvyn.atomplus.client.perf.PresentThread;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(VulkanCommandEncoder.class)
 public abstract class MixinVulkanCommandEncoderPresentThread {
 
-    @WrapOperation(method = "submit", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vulkan/VulkanCommandEncoder;awaitSubmitCompletion(JJ)Z"))
+    @WrapOperation(method = "submit", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/vulkan/VulkanCommandEncoder;awaitSubmitCompletion(JJ)Z"))
     private boolean atomplus$measureGpuWait(VulkanCommandEncoder encoder, long submitIndex, long timeout, Operation<Boolean> original) {
         long start = System.nanoTime();
         boolean result = original.call(encoder, submitIndex, timeout);
@@ -23,7 +23,7 @@ public abstract class MixinVulkanCommandEncoderPresentThread {
         return result;
     }
 
-    @WrapOperation(method = "submit", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vulkan/VulkanQueue$Submission;close()V"))
+    @WrapOperation(method = "submit", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/vulkan/VulkanQueue$Submission;close()V"))
     private void atomplus$submitOnPresentThread(VulkanQueue.Submission submission, Operation<Void> original) {
         if (!PresentThread.isArmed()) {
             original.call(submission);

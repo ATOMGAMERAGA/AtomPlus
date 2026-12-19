@@ -1,11 +1,11 @@
 package dev.atomvyn.atomplus.mixin.client.perf.opengl;
 
 //? if >= 26.2 && < 26.3 {
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.opengl.VertexArrayCache;
-import com.mojang.blaze3d.vertex.VertexFormat;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.vertex.VertexFormat;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -40,11 +40,11 @@ public abstract class MixinVertexArrayLookup {
         return array;
     }
 
-    @WrapOperation(method = "bindVertexArray", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/opengl/GlStateManager;_glBindVertexArray(I)V", ordinal = 1))
+    @WrapOperation(method = "bindVertexArray", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/opengl/GlStateManager;_glBindVertexArray(I)V", ordinal = 1))
     private void atomplus$inline$bindIfChanged(int id, Operation<Void> original, VertexFormat[] bindings, GpuBufferSlice[] buffers, VertexArrayCache.VertexArray lastBound) {
         if (lastBound != atomplus$lastArray) {
             original.call(id);
         }
     }
 }
-//?}
+*///?}

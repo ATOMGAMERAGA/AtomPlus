@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.vulkan;
 
 import dev.atomvyn.atomplus.vulkan.compat.GpuDeviceLossException;
-import com.mojang.blaze3d.systems.BackendCreationException;
+import com.mojang.renderpearl.api.device.BackendCreationException;
 import dev.atomvyn.atomplus.vulkan.checkpoints.CheckpointExtension;
 import java.util.List;
 import dev.atomvyn.atomplus.client.perf.PresentThread;

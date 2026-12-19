@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.client.perf;
 
 //? if >= 26.3 {
-/*import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodHandles;
 import java.lang.invoke.VarHandle;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import net.minecraft.world.level.levelgen.densityfunction.ScopedDensityBuffer;
@@ -46,4 +46,4 @@ public interface DensityPoolContexts {
         }
     }
 }
-*///?}
+//?}

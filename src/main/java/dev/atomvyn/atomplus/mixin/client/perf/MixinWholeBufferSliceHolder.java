@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 26.3 {
-/*import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.backend.common.BaseGpuBuffer;
 import dev.atomvyn.atomplus.client.perf.WholeBufferSlice;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,4 +22,4 @@ public abstract class MixinWholeBufferSliceHolder implements WholeBufferSlice {
         this.atomplus$wholeSlice = slice;
     }
 }
-*///?}
+//?}

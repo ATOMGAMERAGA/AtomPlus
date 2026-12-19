@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 
 //? if >= 26.2 && < 26.3 {
-import com.mojang.blaze3d.util.TransientBlockAllocator;
+/*import com.mojang.renderpearl.backend.util.TransientBlockAllocator;
 import it.unimi.dsi.fastutil.objects.ReferenceArrayList;
 import dev.atomvyn.atomplus.client.perf.TransientHeapPlacement;
 import org.spongepowered.asm.mixin.Final;
@@ -40,4 +40,4 @@ public abstract class MixinTransientBlockRecycle<T> {
         ci.cancel();
     }
 }
-//?}
+*///?}

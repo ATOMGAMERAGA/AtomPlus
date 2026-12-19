@@ -2,7 +2,7 @@ package dev.atomvyn.atomplus.mixin.client.perf.gpuprofile;
 
 //? if >= 1.21.5 && < 26.2 {
 /*import com.llamalad7.mixinextras.sugar.Local;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import dev.atomvyn.atomplus.client.perf.gpuprofile.GpuProfiler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Collection;
 
-@Mixin(targets = "com.mojang.blaze3d.opengl.GlRenderPass")
+@Mixin(targets = "com.mojang.renderpearl.backend.opengl.GlRenderPass")
 public abstract class MixinGpuProfileGlPass {
     @Inject(method = "setPipeline", at = @At("HEAD"))
     private void atomplus$profilePipeline(RenderPipeline pipeline, CallbackInfo ci) {

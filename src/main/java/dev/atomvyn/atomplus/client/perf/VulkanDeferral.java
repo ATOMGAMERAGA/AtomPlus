@@ -2,23 +2,23 @@ package dev.atomvyn.atomplus.client.perf;
 
 //? if >= 1.21.11 {
 //? if >= 26.2 {
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
-import com.mojang.blaze3d.systems.RenderPass.RenderArea;
-import com.mojang.blaze3d.systems.RenderPassDescriptor;
-import com.mojang.blaze3d.textures.GpuTexture;
-import com.mojang.blaze3d.textures.GpuTextureView;
-import com.mojang.blaze3d.vulkan.VulkanCommandEncoder;
-import com.mojang.blaze3d.vulkan.VulkanDebug;
-import com.mojang.blaze3d.vulkan.VulkanDevice;
-import com.mojang.blaze3d.vulkan.VulkanGpuBuffer;
-import com.mojang.blaze3d.vulkan.VulkanGpuTexture;
-import com.mojang.blaze3d.vulkan.VulkanGpuTextureView;
-import com.mojang.blaze3d.vulkan.VulkanRenderPass;
-import com.mojang.blaze3d.vulkan.checkpoints.CheckpointExtension;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.commands.RenderPass.RenderArea;
+import com.mojang.renderpearl.api.commands.RenderPassDescriptor;
+import com.mojang.renderpearl.api.textures.GpuTexture;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
+import com.mojang.renderpearl.backend.vulkan.VulkanCommandEncoder;
+import com.mojang.renderpearl.backend.vulkan.VulkanDebug;
+import com.mojang.renderpearl.backend.vulkan.VulkanDevice;
+import com.mojang.renderpearl.backend.vulkan.VulkanGpuBuffer;
+import com.mojang.renderpearl.backend.vulkan.VulkanGpuTexture;
+import com.mojang.renderpearl.backend.vulkan.VulkanGpuTextureView;
+import com.mojang.renderpearl.backend.vulkan.VulkanRenderPass;
+import com.mojang.renderpearl.backend.vulkan.checkpoints.CheckpointExtension;
 //?} else {
-/*import com.mojang.blaze3d.buffers.GpuBufferSlice;
-import com.mojang.blaze3d.textures.GpuTexture;
-import com.mojang.blaze3d.textures.GpuTextureView;
+/*import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.textures.GpuTexture;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 import dev.atomvyn.atomplus.vulkan.VulkanCommandEncoder;
 import dev.atomvyn.atomplus.vulkan.VulkanDebug;
 import dev.atomvyn.atomplus.vulkan.VulkanDevice;
@@ -50,7 +50,7 @@ import org.lwjgl.vulkan.VkRect2D;
 import org.lwjgl.vulkan.VkRenderingAttachmentInfo;
 import org.lwjgl.vulkan.VkRenderingInfo;
 //? if >= 26.4 {
-/*import com.mojang.blaze3d.vulkan.VulkanUtils;
+/*import com.mojang.renderpearl.backend.vulkan.VulkanUtils;
 import org.lwjgl.vulkan.VK12;
 import org.lwjgl.vulkan.VkFramebufferCreateInfo;
 import org.lwjgl.vulkan.VkRenderPassBeginInfo;
@@ -258,14 +258,14 @@ public final class VulkanDeferral {
     //? if < 26.4 {
     private static RenderPassDescriptor replaced(RenderPassDescriptor descriptor, List<RenderPassDescriptor.Attachment<Optional<Vector4fc>>> colors, RenderPassDescriptor.Attachment<OptionalDouble> depth, RenderArea area) {
         //? if >= 26.3 {
-        /*return new RenderPassDescriptor(descriptor.label(), colors, depth, area);
-        *///?} else {
-        RenderPassDescriptor replaced = RenderPassDescriptor.create(descriptor.label());
+        return new RenderPassDescriptor(descriptor.label(), colors, depth, area);
+        //?} else {
+        /*RenderPassDescriptor replaced = RenderPassDescriptor.create(descriptor.label());
         replaced.colorAttachments = colors;
         replaced.depthAttachment = depth;
         replaced.renderArea = area;
         return replaced;
-        //?}
+        *///?}
     }
     //?}
 
@@ -815,10 +815,10 @@ public final class VulkanDeferral {
 
     private static RenderArea area(RenderPassDescriptor descriptor) {
         //? if >= 26.3 {
-        /*return descriptor.renderArea();
-        *///?} else {
-        return descriptor.renderArea;
-        //?}
+        return descriptor.renderArea();
+        //?} else {
+        /*return descriptor.renderArea;
+        *///?}
     }
 
     //? if >= 26.4 {

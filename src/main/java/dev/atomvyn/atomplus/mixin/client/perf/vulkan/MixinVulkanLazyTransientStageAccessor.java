@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 import java.util.List;
 
-@Mixin(targets = "com.mojang.blaze3d.vulkan.VulkanQueue$Submission$SubmitStage")
+@Mixin(targets = "com.mojang.renderpearl.backend.vulkan.VulkanQueue$Submission$SubmitStage")
 public interface MixinVulkanLazyTransientStageAccessor {
     @Accessor("waits")
     List<?> atomplus$waits();

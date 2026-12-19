@@ -4,7 +4,7 @@ package dev.atomvyn.atomplus.mixin.client.perf;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.systems.RenderPass;
+import com.mojang.renderpearl.api.commands.RenderPass;
 import dev.atomvyn.atomplus.client.perf.OutlineScissor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(RenderTarget.class)
 public abstract class MixinOutlineScissorRenderTarget {
     //? if >= 26.2 {
-    @WrapOperation(method = "blitAndBlendToTexture", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderPass;draw(IIII)V"))
+    @WrapOperation(method = "blitAndBlendToTexture", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/commands/RenderPass;draw(IIII)V"))
     private void atomplus$blendInsideOutline(RenderPass renderPass, int vertexCount, int instanceCount, int firstVertex, int firstInstance, Operation<Void> original) {
         if (OutlineScissor.isBlitting()) {
             RenderTarget target = (RenderTarget) (Object) this;
@@ -23,7 +23,7 @@ public abstract class MixinOutlineScissorRenderTarget {
         original.call(renderPass, vertexCount, instanceCount, firstVertex, firstInstance);
     }
     //?} else {
-    /*@WrapOperation(method = "blitAndBlendToTexture", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderPass;draw(II)V"))
+    /*@WrapOperation(method = "blitAndBlendToTexture", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/commands/RenderPass;draw(II)V"))
     private void atomplus$blendInsideOutline(RenderPass renderPass, int firstVertex, int vertexCount, Operation<Void> original) {
         if (OutlineScissor.isBlitting()) {
             RenderTarget target = (RenderTarget) (Object) this;

@@ -2,7 +2,7 @@ package dev.atomvyn.atomplus.mixin.client.perf.sodium.vulkan;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import net.caffeinemc.mods.sodium.client.gl.buffer.GlBuffer;
 import dev.atomvyn.atomplus.vulkan.VulkanActive;
 import dev.atomvyn.atomplus.vulkan.sodium.VkBacked;

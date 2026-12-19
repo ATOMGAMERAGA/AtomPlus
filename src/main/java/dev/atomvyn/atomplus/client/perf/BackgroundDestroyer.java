@@ -2,11 +2,11 @@ package dev.atomvyn.atomplus.client.perf;
 
 //? if >= 1.21.11 {
 //? if >= 26.2 {
-import com.mojang.blaze3d.vulkan.Destroyable;
-import com.mojang.blaze3d.vulkan.DestructionQueue;
-import com.mojang.blaze3d.vulkan.VulkanGpuBuffer;
-import com.mojang.blaze3d.vulkan.VulkanGpuTexture;
-import com.mojang.blaze3d.vulkan.VulkanGpuTextureView;
+import com.mojang.renderpearl.backend.vulkan.Destroyable;
+import com.mojang.renderpearl.backend.vulkan.DestructionQueue;
+import com.mojang.renderpearl.backend.vulkan.VulkanGpuBuffer;
+import com.mojang.renderpearl.backend.vulkan.VulkanGpuTexture;
+import com.mojang.renderpearl.backend.vulkan.VulkanGpuTextureView;
 //?} else {
 /*import dev.atomvyn.atomplus.vulkan.Destroyable;
 import dev.atomvyn.atomplus.vulkan.DestructionQueue;

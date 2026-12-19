@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.iris;
 
 //? if = 26.2 {
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+/*import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.irisshaders.iris.compat.sodium.config.ShaderPackScreenPlaceholder;
 import net.irisshaders.iris.mixin.IrisMixinPlugin;
@@ -20,4 +20,4 @@ public class MixinIrisVkOnlyModMenu {
         return IrisMixinPlugin.usingVulkan ? IrisModMenuPlaceholder.factory(getClass().getClassLoader(), ShaderPackScreenPlaceholder::new) : original.call();
     }
 }
-//?}
+*///?}

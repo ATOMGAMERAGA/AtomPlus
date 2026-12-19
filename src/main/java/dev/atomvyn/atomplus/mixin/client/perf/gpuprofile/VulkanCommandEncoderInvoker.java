@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.gpuprofile;
 
 //? if >= 26.2 {
-import com.mojang.blaze3d.vulkan.VulkanCommandEncoder;
+import com.mojang.renderpearl.backend.vulkan.VulkanCommandEncoder;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.vulkan.VkCommandBuffer;
 import org.spongepowered.asm.mixin.Mixin;

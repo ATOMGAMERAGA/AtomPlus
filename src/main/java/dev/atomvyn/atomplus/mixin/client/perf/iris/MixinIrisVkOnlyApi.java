@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.iris;
 
 //? if = 26.2 {
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+/*import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.irisshaders.iris.mixin.IrisMixinPlugin;
 import net.irisshaders.iris.apiimpl.IrisApiV0Impl;
@@ -17,4 +17,4 @@ public class MixinIrisVkOnlyApi {
         return IrisMixinPlugin.usingVulkan ? new ShaderPackScreenPlaceholder((Screen) parent) : original.call(parent);
     }
 }
-//?}
+*///?}

@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 1.21.10 && < 26.3 {
-import dev.atomvyn.atomplus.client.perf.FontGeneration;
+/*import dev.atomvyn.atomplus.client.perf.FontGeneration;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -27,4 +27,4 @@ public abstract class MixinFontProviderInvalidate {
         }
     }
 }
-//?}
+*///?}

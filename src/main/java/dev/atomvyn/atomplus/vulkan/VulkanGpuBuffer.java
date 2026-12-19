@@ -2,8 +2,8 @@ package dev.atomvyn.atomplus.vulkan;
 
 import dev.atomvyn.atomplus.client.perf.VmaPolicy;
 import dev.atomvyn.atomplus.vulkan.compat.VkMappedView;
-import com.mojang.blaze3d.buffers.GpuBuffer;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import java.nio.ByteBuffer;
 import java.nio.LongBuffer;
 import java.util.Objects;

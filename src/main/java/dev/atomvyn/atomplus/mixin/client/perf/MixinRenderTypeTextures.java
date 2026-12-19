@@ -9,9 +9,9 @@ import com.mojang.blaze3d.systems.SamplerCache;
 /*import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 *///?}
-import com.mojang.blaze3d.textures.FilterMode;
-import com.mojang.blaze3d.textures.GpuSampler;
-import com.mojang.blaze3d.textures.GpuTextureView;
+import com.mojang.renderpearl.api.textures.FilterMode;
+import com.mojang.renderpearl.api.textures.GpuSampler;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 //? if >= 26.2
 import dev.atomvyn.atomplus.client.perf.TextureList;
 //? if < 26.4

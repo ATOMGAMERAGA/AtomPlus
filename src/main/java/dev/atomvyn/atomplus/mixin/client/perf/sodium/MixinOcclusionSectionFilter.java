@@ -5,11 +5,11 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 //? if < 26.3 {
-import net.caffeinemc.mods.sodium.client.render.chunk.ChunkRenderMatrices;
+/*import net.caffeinemc.mods.sodium.client.render.chunk.ChunkRenderMatrices;
 import net.caffeinemc.mods.sodium.client.render.chunk.lists.ChunkRenderListIterable;
 import net.caffeinemc.mods.sodium.client.render.chunk.terrain.DefaultTerrainRenderPasses;
 import net.caffeinemc.mods.sodium.client.render.viewport.CameraTransform;
-//?}
+*///?}
 import net.caffeinemc.mods.sodium.client.render.chunk.lists.ChunkRenderList;
 import net.caffeinemc.mods.sodium.client.render.chunk.region.RenderRegion;
 import net.caffeinemc.mods.sodium.client.render.chunk.terrain.TerrainRenderPass;
@@ -40,12 +40,12 @@ public abstract class MixinOcclusionSectionFilter {
     }
 
     //? if < 26.3 {
-    @Inject(method = "render", at = @At("HEAD"))
+    /*@Inject(method = "render", at = @At("HEAD"))
     private void atomplus$cullHiddenSections(CallbackInfo ci, @Local(argsOnly = true) ChunkRenderMatrices matrices, @Local(argsOnly = true) ChunkRenderListIterable lists, @Local(argsOnly = true) TerrainRenderPass pass, @Local(argsOnly = true) CameraTransform camera) {
         if (pass == DefaultTerrainRenderPasses.SOLID) {
             OcclusionCuller.cull(lists, matrices, camera.x, camera.y, camera.z);
         }
     }
-    //?}
+    *///?}
 }
 //?}

@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.opengl;
 
 //? if >= 1.21.8 && < 26.3 {
-import dev.atomvyn.atomplus.client.perf.GlPassDirty;
+/*import dev.atomvyn.atomplus.client.perf.GlPassDirty;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.HashMap;
 import java.util.Set;
 
-@Mixin(targets = "com.mojang.blaze3d.opengl.GlRenderPass")
+@Mixin(targets = "com.mojang.renderpearl.backend.opengl.GlRenderPass")
 public abstract class MixinGlRenderPassDirty {
     @Shadow
     @Final
@@ -27,9 +27,9 @@ public abstract class MixinGlRenderPassDirty {
         this.dirtyUniforms.addAll(this.uniforms.keySet());
     }
 
-    @Inject(method = {"draw", "drawIndexed", "drawMultipleIndexed"/*? if >= 26.2 {*/, "drawIndirect", "drawIndexedIndirect", "multiDraw*", "multiDrawIndexed*"/*?}*/}, at = @At("HEAD"))
+    @Inject(method = {"draw", "drawIndexed", "drawMultipleIndexed"/^? if >= 26.2 {^/, "drawIndirect", "drawIndexedIndirect", "multiDraw*", "multiDrawIndexed*"/^?}^/}, at = @At("HEAD"))
     private void atomplus$markDrawing(CallbackInfo ci) {
         GlPassDirty.drawing = this.dirtyUniforms;
     }
 }
-//?}
+*///?}

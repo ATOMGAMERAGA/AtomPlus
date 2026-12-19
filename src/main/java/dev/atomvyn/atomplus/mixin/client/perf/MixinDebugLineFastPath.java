@@ -78,10 +78,10 @@ public abstract class MixinDebugLineFastPath {
     *///?}
 
         //? if >= 26.3 {
-        /*VertexConsumer builder = this.getVertexBuilder(opaque ? RenderTypes.lines() : RenderTypes.linesTranslucentNoDepthWrite());
-        *///?} else if >= 26.2 {
-        VertexConsumer builder = this.getVertexBuilder(opaque ? RenderTypes.lines() : RenderTypes.linesTranslucent());
-        //?} else {
+        VertexConsumer builder = this.getVertexBuilder(opaque ? RenderTypes.lines() : RenderTypes.linesTranslucentNoDepthWrite());
+        //?} else if >= 26.2 {
+        /*VertexConsumer builder = this.getVertexBuilder(opaque ? RenderTypes.lines() : RenderTypes.linesTranslucent());
+        *///?} else {
         /*VertexConsumer builder = bufferSource.getBuffer(this.opaque ? RenderTypes.lines() : RenderTypes.linesTranslucent());
         *///?}
         boolean plain = builder.getClass() == BufferBuilder.class;

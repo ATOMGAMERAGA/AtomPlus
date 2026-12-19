@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.iris;
 
 //? if >= 26.3 {
-/*import dev.atomvyn.atomplus.client.perf.VulkanDynamicState;
+import dev.atomvyn.atomplus.client.perf.VulkanDynamicState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
@@ -16,4 +16,4 @@ public class MixinIrisVulkanRawCommands {
         VulkanDynamicState.reset();
     }
 }
-*///?}
+//?}

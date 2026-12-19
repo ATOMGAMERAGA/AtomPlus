@@ -2,7 +2,7 @@ package dev.atomvyn.atomplus.mixin.client.perf;
 
 
 //? if >= 26.2 && < 26.3 {
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.platform.FramerateLimitTracker;
 import com.mojang.blaze3d.platform.Window;
@@ -17,7 +17,7 @@ public abstract class MixinUnfocusedFullscreenThrottle {
         return original.call(window) || !window.isFocused() && window.isFullscreen() && ((WindowExclusiveFullscreenAccessor) (Object) window).atomplus$exclusiveFullscreen();
     }
 }
-//?} else if >= 26.1 && < 26.2 {
+*///?} else if >= 26.1 && < 26.2 {
 /*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.platform.FramerateLimitTracker;

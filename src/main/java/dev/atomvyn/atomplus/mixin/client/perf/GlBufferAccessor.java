@@ -1,12 +1,12 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 1.21.8 {
-import com.mojang.blaze3d.opengl.GlBuffer;
+import com.mojang.renderpearl.backend.opengl.GlBuffer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
 //? if < 26.2 {
-/*import com.mojang.blaze3d.opengl.DirectStateAccess;
+/*import com.mojang.renderpearl.backend.opengl.DirectStateAccess;
 
 import java.nio.ByteBuffer;
 *///?}

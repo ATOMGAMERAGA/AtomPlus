@@ -5,7 +5,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/** Describes a numeric option in config/atomplus.json. Replaces OneConfig's annotation; no menu is built from it. */
+/** Describes a numeric option in config/atomplus.json. */
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.FIELD)
 public @interface Slider {

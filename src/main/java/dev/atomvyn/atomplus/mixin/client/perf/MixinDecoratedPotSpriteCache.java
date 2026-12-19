@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 26.1 && < 26.3 {
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.client.renderer.blockentity.DecoratedPotRenderer;
@@ -52,7 +52,7 @@ public abstract class MixinDecoratedPotSpriteCache {
         return id == this.atomplus$lastId ? this.atomplus$lastSide.getSecond() : original.call(sprites, id);
     }
 }
-//?} else if >= 1.21.10 && < 26.1 {
+*///?} else if >= 1.21.10 && < 26.1 {
 /*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;

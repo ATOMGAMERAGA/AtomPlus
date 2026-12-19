@@ -6,35 +6,35 @@ import java.util.Arrays;
 import java.util.RandomAccess;
 import net.minecraft.client.renderer.rendertype.PreparedRenderType;
 //? if >= 26.3 {
-/*import com.mojang.blaze3d.textures.GpuSampler;
-import com.mojang.blaze3d.textures.GpuTextureView;
+import com.mojang.renderpearl.api.textures.GpuSampler;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 import com.mojang.renderpearl.util.TextureViewAndSampler;
-*///?}
+//?}
 
 public final class TextureList extends AbstractList<PreparedRenderType.Texture> implements RandomAccess {
 
     private final PreparedRenderType.Texture[] textures;
     private final int hash;
     //? if >= 26.3 {
-    /*private final TextureViewAndSampler[] bindings;
-    *///?}
+    private final TextureViewAndSampler[] bindings;
+    //?}
 
     public TextureList(PreparedRenderType.Texture[] textures) {
         this.textures = textures;
         this.hash = Arrays.hashCode(textures);
         //? if >= 26.3 {
-        /*this.bindings = new TextureViewAndSampler[textures.length];
+        this.bindings = new TextureViewAndSampler[textures.length];
         for (int index = 0; index < textures.length; index++) {
             PreparedRenderType.Texture texture = textures[index];
             if (texture.textureView() != null && texture.sampler() != null) {
                 this.bindings[index] = new TextureViewAndSampler(texture.textureView(), texture.sampler());
             }
         }
-        *///?}
+        //?}
     }
 
     //? if >= 26.3 {
-    /*public TextureViewAndSampler binding(String name, GpuTextureView view, GpuSampler sampler) {
+    public TextureViewAndSampler binding(String name, GpuTextureView view, GpuSampler sampler) {
         PreparedRenderType.Texture[] textures = this.textures;
         for (int index = 0; index < textures.length; index++) {
             PreparedRenderType.Texture texture = textures[index];
@@ -48,7 +48,7 @@ public final class TextureList extends AbstractList<PreparedRenderType.Texture> 
     public interface Binder {
         boolean atomplus$bindTexture(String name, TextureViewAndSampler binding);
     }
-    *///?}
+    //?}
 
     @Override
     public PreparedRenderType.Texture get(int index) {

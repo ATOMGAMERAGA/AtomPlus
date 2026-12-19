@@ -8,11 +8,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 //? if >= 26.2 {
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.buffers.GpuBuffer;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
-import com.mojang.blaze3d.systems.DeviceType;
-import com.mojang.blaze3d.opengl.GlBuffer;
-import com.mojang.blaze3d.opengl.GlStateManager;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.device.DeviceType;
+import com.mojang.renderpearl.backend.opengl.GlBuffer;
+import com.mojang.renderpearl.backend.opengl.GlStateManager;
 import it.unimi.dsi.fastutil.objects.ReferenceArrayList;
 //?} else {
 /*import java.util.Objects;
@@ -231,11 +231,11 @@ public final class SodiumGlIndirect {
         var info = RenderSystem.getDevice().getDeviceInfo();
         var features = info.features();
         //? if >= 26.3 {
-        /*return allowsMultiDrawIndirect(features.multiDrawIndirect(), features.nonZeroFirstInstance(), info.vendorName())
+        return allowsMultiDrawIndirect(features.multiDrawIndirect(), features.nonZeroFirstInstance(), info.vendorName())
                 && info.limits().maxDrawIndirectDrawCount() > 0 && !info.hintsAndWorkarounds().multiDrawIndirectHasKnownIssues();
-        *///?} else {
-        return allowsMultiDrawIndirect(features.multiDrawIndirect(), features.nonZeroFirstInstance(), info.vendorName());
-        //?}
+        //?} else {
+        /*return allowsMultiDrawIndirect(features.multiDrawIndirect(), features.nonZeroFirstInstance(), info.vendorName());
+        *///?}
     }
 
     public static GpuBufferSlice upload(long commands, int bytes) {

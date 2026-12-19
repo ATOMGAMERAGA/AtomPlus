@@ -1,6 +1,6 @@
 package dev.atomvyn.atomplus.vulkan;
 
-import com.mojang.blaze3d.systems.BackendCreationException;
+import com.mojang.renderpearl.api.device.BackendCreationException;
 import dev.atomvyn.atomplus.vulkan.compat.DeviceType;
 import it.unimi.dsi.fastutil.ints.Int2IntArrayMap;
 import it.unimi.dsi.fastutil.ints.Int2IntMap;

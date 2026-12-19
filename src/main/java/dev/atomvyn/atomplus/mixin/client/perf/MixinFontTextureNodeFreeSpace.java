@@ -1,11 +1,11 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if < 26.3 {
-//? if >= 1.21.10 {
+/*//? if >= 1.21.10 {
 import com.mojang.blaze3d.font.GlyphBitmap;
 //?} else {
-/*import com.mojang.blaze3d.font.SheetGlyphInfo;
-*///?}
+/^import com.mojang.blaze3d.font.SheetGlyphInfo;
+^///?}
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.objectweb.asm.Opcodes;
@@ -50,9 +50,9 @@ public abstract class MixinFontTextureNodeFreeSpace {
     @Inject(method = "insert", at = @At("HEAD"), cancellable = true)
     private void atomplus$skipFull(GlyphBitmap glyph, CallbackInfoReturnable<Object> cir) {
     //?} else {
-    /*@Inject(method = "insert", at = @At("HEAD"), cancellable = true)
+    /^@Inject(method = "insert", at = @At("HEAD"), cancellable = true)
     private void atomplus$skipFull(SheetGlyphInfo glyph, CallbackInfoReturnable<Object> cir) {
-    *///?}
+    ^///?}
         int free = this.atomplus$freeBits;
 
         if (!atomplus$fits(glyph.getPixelWidth(), free & NIBBLE_MASK) || !atomplus$fits(glyph.getPixelHeight(), free >>> NIBBLE & NIBBLE_MASK))
@@ -63,9 +63,9 @@ public abstract class MixinFontTextureNodeFreeSpace {
     @Inject(method = "insert", at = @At("RETURN"))
     private void atomplus$refreshAfterInsert(GlyphBitmap glyph, CallbackInfoReturnable<Object> cir) {
     //?} else {
-    /*@Inject(method = "insert", at = @At("RETURN"))
+    /^@Inject(method = "insert", at = @At("RETURN"))
     private void atomplus$refreshAfterInsert(SheetGlyphInfo glyph, CallbackInfoReturnable<Object> cir) {
-    *///?}
+    ^///?}
         this.atomplus$refresh();
     }
 
@@ -105,4 +105,4 @@ public abstract class MixinFontTextureNodeFreeSpace {
         return Math.min(Integer.SIZE - Integer.numberOfLeadingZeros(Math.max(size, 0)), NIBBLE_MASK);
     }
 }
-//?}
+*///?}

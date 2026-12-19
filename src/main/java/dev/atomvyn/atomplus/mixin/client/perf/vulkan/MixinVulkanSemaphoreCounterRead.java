@@ -3,9 +3,9 @@ package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 //? if >= 26.2 {
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.mojang.blaze3d.vulkan.VulkanCommandEncoder;
-import com.mojang.blaze3d.vulkan.VulkanDevice;
-import com.mojang.blaze3d.vulkan.VulkanUtils;
+import com.mojang.renderpearl.backend.vulkan.VulkanCommandEncoder;
+import com.mojang.renderpearl.backend.vulkan.VulkanDevice;
+import com.mojang.renderpearl.backend.vulkan.VulkanUtils;
 import java.nio.LongBuffer;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.vulkan.VK12;

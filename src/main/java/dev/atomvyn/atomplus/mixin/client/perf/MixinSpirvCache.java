@@ -3,24 +3,24 @@ package dev.atomvyn.atomplus.mixin.client.perf;
 //? if >= 26.2 {
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.mojang.blaze3d.shaders.ShaderType;
+import com.mojang.renderpearl.api.pipeline.ShaderType;
 //? if >= 26.4 {
 /*import com.mojang.blaze3d.pipeline.GlslCompiler;
 import com.mojang.blaze3d.pipeline.ShaderSource;
 import com.mojang.renderpearl.api.device.DeviceInfo;
 *///?} else {
-import com.mojang.blaze3d.shaders.ShaderSource;
-import com.mojang.blaze3d.vulkan.glsl.GlslCompiler;
+import com.mojang.renderpearl.api.pipeline.ShaderSource;
+import com.mojang.renderpearl.frontend.shaders.GlslCompiler;
 //?}
 //? if >= 26.4 {
 //?} else if >= 26.3 {
-/*import com.mojang.renderpearl.backend.api.SpvModule;
+import com.mojang.renderpearl.backend.api.SpvModule;
 import com.mojang.renderpearl.frontend.shaders.SPIRVModule;
-*///?} else {
-import com.mojang.blaze3d.vulkan.glsl.IntermediaryShaderModule;
-import com.mojang.blaze3d.vulkan.glsl.ShaderCompileException;
+//?} else {
+/*import com.mojang.blaze3d.vulkan.glsl.IntermediaryShaderModule;
+import com.mojang.renderpearl.util.ShaderCompileException;
 import org.lwjgl.system.MemoryUtil;
-//?}
+*///?}
 import net.minecraft.client.renderer.ShaderDefines;
 import net.minecraft.client.renderer.ShaderManager;
 import dev.atomvyn.atomplus.client.perf.SpirvCache;
@@ -54,7 +54,7 @@ public abstract class MixinSpirvCache {
         return spirv;
     }
     *///?} else if >= 26.3 {
-    /*@Shadow
+    @Shadow
     @Final
     private boolean isZeroToOne;
 
@@ -79,8 +79,8 @@ public abstract class MixinSpirvCache {
         SpirvCache.write(file, module.spv());
         return module;
     }
-    *///?} else {
-    @WrapMethod(method = "createIntermediary")
+    //?} else {
+    /*@WrapMethod(method = "createIntermediary")
     private IntermediaryShaderModule atomplus$cacheSpirv(String name, String source, ShaderType type, Operation<IntermediaryShaderModule> original) throws ShaderCompileException {
         Path file = SpirvCache.file(name, source, type);
         if (file == null) {
@@ -98,6 +98,6 @@ public abstract class MixinSpirvCache {
         SpirvCache.write(file, module.spirv());
         return module;
     }
-    //?}
+    *///?}
 }
 //?}

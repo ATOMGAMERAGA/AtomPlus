@@ -1,6 +1,6 @@
 package dev.atomvyn.atomplus.mixin.client.perf.vulkan.backport;
 
-import com.mojang.blaze3d.systems.GpuBackend;
+import com.mojang.renderpearl.api.device.GpuBackend;
 import net.minecraft.client.Minecraft;
 import dev.atomvyn.atomplus.client.VulkanAvailability;
 import dev.atomvyn.atomplus.vulkan.EssentialVulkan;

@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 26.3 {
-/*import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.client.renderer.texture.DynamicAtlasTree;
 import org.jspecify.annotations.Nullable;
@@ -82,4 +82,4 @@ public abstract class MixinDynamicAtlasTreeFreeSpace {
         return (MixinDynamicAtlasTreeFreeSpace) (Object) tree;
     }
 }
-*///?}
+//?}

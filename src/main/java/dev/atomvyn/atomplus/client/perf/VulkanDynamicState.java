@@ -2,8 +2,8 @@ package dev.atomvyn.atomplus.client.perf;
 
 //? if >= 1.21.11 {
 //? if >= 26.2 && < 26.3 {
-import com.mojang.blaze3d.vulkan.VulkanBindGroupLayout;
-//?} else if < 26.2 {
+/*import com.mojang.blaze3d.vulkan.VulkanBindGroupLayout;
+*///?} else if < 26.2 {
 /*import dev.atomvyn.atomplus.vulkan.VulkanBindGroupLayout;
 *///?}
 import it.unimi.dsi.fastutil.objects.ReferenceList;
@@ -143,7 +143,7 @@ public final class VulkanDynamicState {
     }
 
     //? if < 26.3 {
-    public static int[] slots(List<VulkanBindGroupLayout.Entry> entries) {
+    /*public static int[] slots(List<VulkanBindGroupLayout.Entry> entries) {
         int[] slots = new int[entries.size()];
         for (int index = 0; index < slots.length; index++) {
             slots[index] = slot(entries.get(index).name());
@@ -163,13 +163,13 @@ public final class VulkanDynamicState {
         }
         return endDescriptors(layout, count);
     }
-    //?}
+    *///?}
 
     //? if >= 26.2 && < 26.3 {
-    public interface LayoutSlots {
+    /*public interface LayoutSlots {
         int[] atomplus$slots();
     }
-    //?}
+    *///?}
 
     private static void beginDescriptors(long buffer, long layout, int count) {
         sameDescriptors = buffer == commandBuffer && layout == descriptorLayout && count == descriptorCount;

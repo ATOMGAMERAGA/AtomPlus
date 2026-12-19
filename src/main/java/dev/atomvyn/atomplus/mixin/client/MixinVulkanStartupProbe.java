@@ -10,15 +10,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 //? if >= 26.4 {
 /*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.systems.BackendCreationException;
-import com.mojang.blaze3d.systems.GpuBackend;
+import com.mojang.renderpearl.api.device.BackendCreationException;
+import com.mojang.renderpearl.api.device.GpuBackend;
 import com.mojang.renderpearl.api.device.GpuDebugOptions;
-import com.mojang.blaze3d.systems.GpuDevice;
-import com.mojang.blaze3d.vulkan.VulkanBackend;
+import com.mojang.renderpearl.api.device.GpuDevice;
+import com.mojang.renderpearl.backend.vulkan.VulkanBackend;
 import dev.atomvyn.atomplus.client.VulkanAvailability;
 *///?} else if >= 26.2 {
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.mojang.blaze3d.systems.BackendCreationException;
+import com.mojang.renderpearl.api.device.BackendCreationException;
 import org.jspecify.annotations.Nullable;
 import dev.atomvyn.atomplus.client.VulkanAvailability;
 //?}
@@ -33,7 +33,7 @@ public abstract class MixinVulkanStartupProbe {
 
     //? if >= 26.4 {
     /*// Vanilla no longer probes Vulkan before the window; the real library load and device creation tell why Vulkan is unavailable
-    @WrapOperation(method = "<init>", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/GpuBackend;loadLibrary()V"))
+    @WrapOperation(method = "<init>", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/device/GpuBackend;loadLibrary()V"))
     private void atomplus$recordVulkanLoad(GpuBackend backend, Operation<Void> original) {
         try {
             original.call(backend);
@@ -44,7 +44,7 @@ public abstract class MixinVulkanStartupProbe {
         }
     }
 
-    @WrapOperation(method = "<init>", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/GpuBackend;createDevice(Ljava/lang/String;ILcom/mojang/renderpearl/api/device/GpuDebugOptions;)Lcom/mojang/blaze3d/systems/GpuDevice;"))
+    @WrapOperation(method = "<init>", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/device/GpuBackend;createDevice(Ljava/lang/String;ILcom/mojang/renderpearl/api/device/GpuDebugOptions;)Lcom/mojang/renderpearl/api/device/GpuDevice;"))
     private GpuDevice atomplus$recordVulkanCreation(GpuBackend backend, String applicationName, int applicationVersion, GpuDebugOptions debugOptions, Operation<GpuDevice> original) {
         if (!(backend instanceof VulkanBackend))
             return original.call(backend, applicationName, applicationVersion, debugOptions);
@@ -59,7 +59,7 @@ public abstract class MixinVulkanStartupProbe {
         }
     }
     *///?} else if >= 26.2 {
-    @ModifyExpressionValue(method = "<init>", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vulkan/VulkanBackend;checkBackendAvailable()Lcom/mojang/blaze3d/systems/BackendCreationException;"))
+    @ModifyExpressionValue(method = "<init>", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/vulkan/VulkanBackend;checkBackendAvailable()Lcom/mojang/renderpearl/api/device/BackendCreationException;"))
     private @Nullable BackendCreationException atomplus$recordVanillaProbe(@Nullable BackendCreationException unavailable) {
         VulkanAvailability.record(unavailable == null ? null : unavailable.getMessage());
         return unavailable;

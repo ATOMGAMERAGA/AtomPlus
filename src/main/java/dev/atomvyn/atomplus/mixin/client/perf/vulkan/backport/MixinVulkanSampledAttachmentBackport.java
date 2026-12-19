@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.vulkan.backport;
 
-import com.mojang.blaze3d.textures.GpuSampler;
-import com.mojang.blaze3d.textures.GpuTextureView;
+import com.mojang.renderpearl.api.textures.GpuSampler;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 import dev.atomvyn.atomplus.client.perf.VulkanDeferral;
 import dev.atomvyn.atomplus.vulkan.VulkanCommandEncoder;
 import dev.atomvyn.atomplus.vulkan.VulkanRenderPass;

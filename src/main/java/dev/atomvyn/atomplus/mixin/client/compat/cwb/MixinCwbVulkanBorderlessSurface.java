@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.compat.cwb;
 
 //? if >= 26.2 {
-import com.mojang.blaze3d.vulkan.VulkanGpuSurface;
+import com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface;
 import org.lwjgl.vulkan.VkSwapchainCreateInfoKHR;
 import dev.atomvyn.atomplus.compat.CwbBorderlessPresent;
 import org.spongepowered.asm.mixin.Mixin;

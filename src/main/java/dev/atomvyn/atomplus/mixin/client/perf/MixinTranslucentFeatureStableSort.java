@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 26.2 && < 26.3 {
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+/*import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.client.renderer.feature.phase.TranslucentFeatureRenderPhase;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,4 +14,4 @@ public abstract class MixinTranslucentFeatureStableSort {
         return byDistance != 0 ? byDistance : Integer.compare(i1, i2);
     }
 }
-//?}
+*///?}

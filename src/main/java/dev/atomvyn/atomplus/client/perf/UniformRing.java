@@ -1,12 +1,12 @@
 package dev.atomvyn.atomplus.client.perf;
 
 //? if >= 1.21.8 {
-import com.mojang.blaze3d.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
 //? if >= 26.2 {
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
-import com.mojang.blaze3d.buffers.GpuFence;
-import com.mojang.blaze3d.opengl.GlBuffer;
-import com.mojang.blaze3d.vulkan.VulkanGpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.commands.GpuFence;
+import com.mojang.renderpearl.backend.opengl.GlBuffer;
+import com.mojang.renderpearl.backend.vulkan.VulkanGpuBuffer;
 import dev.atomvyn.atomplus.mixin.client.perf.MappableRingBufferAccessor;
 //?} else
 /*import com.mojang.blaze3d.systems.RenderSystem;*/

@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.compat.flashback;
 
 //? if >= 26.3 {
-/*import dev.atomvyn.atomplus.compat.FlashbackImGui;
+import dev.atomvyn.atomplus.compat.FlashbackImGui;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
@@ -16,4 +16,4 @@ public abstract class MixinImGuiWindowerSdl {
         if (!FlashbackImGui.AVAILABLE) cir.setReturnValue(false);
     }
 }
-*///?}
+//?}

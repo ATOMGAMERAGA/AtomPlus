@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.client.perf;
 
 //? if >= 1.21.8 {
-import com.mojang.blaze3d.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import org.jspecify.annotations.Nullable;
 import net.minecraft.client.renderer.MappableRingBuffer;
 

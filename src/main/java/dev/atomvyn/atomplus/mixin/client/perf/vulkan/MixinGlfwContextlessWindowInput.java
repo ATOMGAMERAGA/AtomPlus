@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 
 //? if >= 1.21.11 && < 26.3 {
-import com.mojang.blaze3d.platform.Window;
+/*import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Mixin;
@@ -23,4 +23,4 @@ public class MixinGlfwContextlessWindowInput {
         return window == null ? 0L : window.handle();
     }
 }
-//?}
+*///?}

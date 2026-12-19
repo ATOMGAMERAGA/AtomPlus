@@ -1,5 +1,9 @@
 # AtomPlus
 
+## 1.0.2
+- Add a Minecraft 26.3 build for Fabric.
+- Keep the same performance features, JSON settings and popup-free behavior as the 26.2 build.
+
 ## 1.0.1
 - Introduce the AtomPlus Personal Use License and separate third-party notices.
 - Update the author and license information shown by Fabric.

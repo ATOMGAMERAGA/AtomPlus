@@ -2,7 +2,7 @@ package dev.atomvyn.atomplus.mixin.client.perf;
 
 
 //? if >= 26.1 && < 26.3 {
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+/*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.renderer.WorldBorderRenderer;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
@@ -27,7 +27,7 @@ public abstract class MixinWorldBorderInset {
         return max - 0.01;
     }
 }
-//?} else if >= 1.21.10 && < 26.1 {
+*///?} else if >= 1.21.10 && < 26.1 {
 /*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.renderer.WorldBorderRenderer;
 import org.objectweb.asm.Opcodes;

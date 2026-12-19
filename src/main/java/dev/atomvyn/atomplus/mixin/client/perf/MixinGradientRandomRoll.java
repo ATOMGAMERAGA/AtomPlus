@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(targets = /*? if >= 26.3 {*//*"net.minecraft.world.level.levelgen.material.condition.VerticalGradientCondition$1"*//*?} else {*/"net.minecraft.world.level.levelgen.SurfaceRules$VerticalGradientConditionSource$1VerticalGradientCondition"/*?}*/)
+@Mixin(targets = /*? if >= 26.3 {*/"net.minecraft.world.level.levelgen.material.condition.VerticalGradientCondition$1"/*?} else {*//*"net.minecraft.world.level.levelgen.SurfaceRules$VerticalGradientConditionSource$1VerticalGradientCondition"*//*?}*/)
 public abstract class MixinGradientRandomRoll {
     @Unique
     private static final RandomSource atomplus$ROLLED = new XoroshiroRandomSource(0L, 0L);

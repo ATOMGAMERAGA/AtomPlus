@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.client.perf
 
 //? if >= 26.3 {
-/*import com.mojang.blaze3d.systems.RenderPass
+import com.mojang.renderpearl.api.commands.RenderPass
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
@@ -94,4 +94,4 @@ class MainPassSwapTest {
         assertNull(MainPassSwap.take())
     }
 }
-*///?}
+//?}

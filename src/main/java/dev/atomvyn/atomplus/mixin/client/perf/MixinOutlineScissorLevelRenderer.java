@@ -19,7 +19,7 @@ import java.util.Set;
 /*import org.spongepowered.asm.mixin.Shadow;
 *///?}
 //? if >= 1.21.8 {
-import com.mojang.blaze3d.textures.GpuTextureView;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 //?} else {
 /*import com.mojang.blaze3d.systems.RenderSystem;
 *///?}
@@ -62,7 +62,7 @@ public abstract class MixinOutlineScissorLevelRenderer {
     *///?}
 
     //? if >= 26.4 {
-    /*@WrapOperation(method = "blitEntityOutline", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/pipeline/RenderTarget;blitAndBlendToTexture(Lcom/mojang/blaze3d/textures/GpuTextureView;)V"))
+    /*@WrapOperation(method = "blitEntityOutline", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/pipeline/RenderTarget;blitAndBlendToTexture(Lcom/mojang/renderpearl/api/textures/GpuTextureView;)V"))
     private void atomplus$blendInsideOutline(RenderTarget target, GpuTextureView output, Operation<Void> original) {
         OutlineScissor.beginBlit();
         try {
@@ -72,7 +72,7 @@ public abstract class MixinOutlineScissorLevelRenderer {
         }
     }
     *///?} else if >= 26.3 {
-    /*@WrapOperation(method = "blitEntityOutline", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/pipeline/RenderTarget;blitAndBlendToTexture(Lcom/mojang/blaze3d/textures/GpuTextureView;Lcom/mojang/blaze3d/textures/GpuTextureView;)V"))
+    @WrapOperation(method = "blitEntityOutline", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/pipeline/RenderTarget;blitAndBlendToTexture(Lcom/mojang/renderpearl/api/textures/GpuTextureView;Lcom/mojang/renderpearl/api/textures/GpuTextureView;)V"))
     private void atomplus$blendInsideOutline(RenderTarget target, GpuTextureView color, GpuTextureView depth, Operation<Void> original) {
         OutlineScissor.beginBlit();
         try {
@@ -81,8 +81,8 @@ public abstract class MixinOutlineScissorLevelRenderer {
             OutlineScissor.endBlit();
         }
     }
-    *///?} else if >= 26.2 {
-    @WrapOperation(method = "doEntityOutline", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/pipeline/RenderTarget;blitAndBlendToTexture(Lcom/mojang/blaze3d/textures/GpuTextureView;Lcom/mojang/blaze3d/textures/GpuTextureView;)V"))
+    //?} else if >= 26.2 {
+    /*@WrapOperation(method = "doEntityOutline", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/pipeline/RenderTarget;blitAndBlendToTexture(Lcom/mojang/renderpearl/api/textures/GpuTextureView;Lcom/mojang/renderpearl/api/textures/GpuTextureView;)V"))
     private void atomplus$blendInsideOutline(RenderTarget target, GpuTextureView color, GpuTextureView depth, Operation<Void> original) {
         OutlineScissor.beginBlit();
         try {
@@ -91,8 +91,8 @@ public abstract class MixinOutlineScissorLevelRenderer {
             OutlineScissor.endBlit();
         }
     }
-    //?} else if >= 1.21.8 {
-    /*@WrapOperation(method = "doEntityOutline", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/pipeline/RenderTarget;blitAndBlendToTexture(Lcom/mojang/blaze3d/textures/GpuTextureView;)V"))
+    *///?} else if >= 1.21.8 {
+    /*@WrapOperation(method = "doEntityOutline", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/pipeline/RenderTarget;blitAndBlendToTexture(Lcom/mojang/renderpearl/api/textures/GpuTextureView;)V"))
     private void atomplus$blendInsideOutline(RenderTarget target, GpuTextureView output, Operation<Void> original) {
         OutlineScissor.beginBlit();
         try {

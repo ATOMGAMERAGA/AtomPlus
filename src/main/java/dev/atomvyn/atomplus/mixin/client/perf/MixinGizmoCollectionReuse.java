@@ -43,10 +43,10 @@ public class MixinGizmoCollectionReuse {
     @Unique
     private static boolean atomplus$isEmpty(DrawableGizmoPrimitives primitives) {
         //? if >= 26.3 || < 26.2 {
-        /*return primitives.isEmpty();
-        *///?} else {
-        return ((DrawableGizmoPrimitivesAccessor) primitives).atomplus$isEmpty();
-        //?}
+        return primitives.isEmpty();
+        //?} else {
+        /*return ((DrawableGizmoPrimitivesAccessor) primitives).atomplus$isEmpty();
+        *///?}
     }
 }
 //?}

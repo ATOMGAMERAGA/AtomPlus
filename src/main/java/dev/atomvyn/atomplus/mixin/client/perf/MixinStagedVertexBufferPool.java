@@ -1,8 +1,8 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 26.2 {
-import com.mojang.blaze3d.buffers.GpuBuffer;
-import com.mojang.blaze3d.systems.GpuDevice;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.device.GpuDevice;
 import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;

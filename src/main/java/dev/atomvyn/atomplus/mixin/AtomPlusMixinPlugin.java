@@ -42,9 +42,9 @@ import dev.atomvyn.atomplus.early.OperationInliner;
 import org.slf4j.LoggerFactory;
 
 //? if = 26.2 {
-import java.nio.file.Files;
+/*import java.nio.file.Files;
 import java.util.Locale;
-//?}
+*///?}
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -63,10 +63,10 @@ public class AtomPlusMixinPlugin implements IMixinConfigPlugin {
     /*private static final String GL_TEXTURE = "net/minecraft/class_10868", GL_ID = "method_68427", RENDER_TARGET = "Lnet/minecraft/class_276;";*/
     private static final String SODIUM_PERF_PACKAGE = "dev.atomvyn.atomplus.mixin.client.perf.sodium.";
     //? if >= 26.3 {
-    /*private static final String[] SODIUM_PERF_VERSIONS = {"0.9.2", "0.9.3", "0.9.4"};
-    *///?} else if >= 26.2 {
-    private static final String[] SODIUM_PERF_VERSIONS = {"0.9.2", "0.9.4"};
-    //?} else if >= 26.1 {
+    private static final String[] SODIUM_PERF_VERSIONS = {"0.9.2", "0.9.3", "0.9.4"};
+    //?} else if >= 26.2 {
+    /*private static final String[] SODIUM_PERF_VERSIONS = {"0.9.2", "0.9.4"};
+    *///?} else if >= 26.1 {
     /*private static final String[] SODIUM_PERF_VERSIONS = {"0.9.2", "0.9.4", "0.8.9", "0.8.10", "0.8.11", "0.8.12"};
     *///?} else if >= 1.21.11 {
     /*private static final String[] SODIUM_PERF_VERSIONS = {"0.8.14", "0.8.15"};
@@ -75,10 +75,10 @@ public class AtomPlusMixinPlugin implements IMixinConfigPlugin {
     *///?}
 
     //? if >= 26.3 {
-    /*private static final String POLYTONE_FLUID_FIXED = null;
-    *///?} else if >= 26.2 {
-    private static final String POLYTONE_FLUID_FIXED = "26.2-6.8.4";
-    //?} else if >= 26.1 {
+    private static final String POLYTONE_FLUID_FIXED = null;
+    //?} else if >= 26.2 {
+    /*private static final String POLYTONE_FLUID_FIXED = "26.2-6.8.4";
+    *///?} else if >= 26.1 {
     /*private static final String POLYTONE_FLUID_FIXED = "26.1.2-6.7.3";
     *///?} else if >= 1.21.11 {
     /*private static final String POLYTONE_FLUID_FIXED = null;
@@ -141,7 +141,7 @@ public class AtomPlusMixinPlugin implements IMixinConfigPlugin {
             Map.entry("TransformSharedDefaults", new String[]{"zakoopt"}),
             // Iris begins its own render passes from the descriptor it passed in, so a clear folded into the load op never runs and its shadow map keeps stale depth
             //? if = 26.3
-            //Map.entry("VulkanDeferral", new String[]{"iris"}),
+            Map.entry("VulkanDeferral", new String[]{"iris"}),
             // Vitrail wraps VulkanRenderPass.pushDescriptors to swap in its comparison samplers and storage bindings, which writing the descriptors directly would skip
             Map.entry("VulkanDescriptorWrite", new String[]{"vitrail"})
     );
@@ -280,7 +280,7 @@ public class AtomPlusMixinPlugin implements IMixinConfigPlugin {
             Map.entry("ItemModelUpscale", new String[]{"SpriteContentsUpscale"}),
             Map.entry("BobbySkyFog", new String[]{"BobbySkyFogUpdate"}),
             //? if >= 26.3 && < 26.4
-            //Map.entry("DeferredSky", new String[]{"SkyRendererAccessor"}),
+            Map.entry("DeferredSky", new String[]{"SkyRendererAccessor"}),
             //? if < 1.21.10 {
             /*Map.entry("OpaqueSpriteParticle", new String[]{"SpriteContentsTransparency", "OpaqueParticleRenderOrder"}),
             *///?} else {
@@ -385,9 +385,9 @@ public class AtomPlusMixinPlugin implements IMixinConfigPlugin {
         }
         if (xaeroMethod(target, "textureIsReadyToBlit") != null) return false;
         //? if >= 26.3 {
-        /*MethodNode prepare = xaeroMethod(target, "prepare");
+        MethodNode prepare = xaeroMethod(target, "prepare");
         if (prepare == null || !xaeroInvokes(prepare, "xaero_mm_prepareTexturesAndProjection") || !xaeroInvokes(prepare, "renderToTexture")) return false;
-        *///?}
+        //?}
         return true;
         //?}
     }
@@ -619,9 +619,9 @@ public class AtomPlusMixinPlugin implements IMixinConfigPlugin {
         new EarlyVulkanPreLaunch().beforeMixinSelection();
         //?}
         //? if = 26.2 {
-        if (Mods.loaded("iris"))
+        /*if (Mods.loaded("iris"))
             syncIrisBackend();
-        //?}
+        *///?}
         if (!isDisabled("OperationInliner"))
             MixinInternals.registerExtension(new OperationInliner("particle_core", "mountopacity", "overflowparticles", "obe", "inline"));
         if (!isDisabled("LocalRefHoister") && Mods.loaded("sodium"))
@@ -633,7 +633,7 @@ public class AtomPlusMixinPlugin implements IMixinConfigPlugin {
     }
 
     //? if = 26.2 {
-    private static void syncIrisBackend() {
+    /*private static void syncIrisBackend() {
         try {
             boolean vulkan = Files.readAllLines(FabricLoader.getInstance().getGameDir().resolve("options.txt")).stream()
                 .anyMatch(line -> line.startsWith("preferredGraphicsBackend:") && line.toLowerCase(Locale.ROOT).contains("vulkan"));
@@ -644,7 +644,7 @@ public class AtomPlusMixinPlugin implements IMixinConfigPlugin {
             LoggerFactory.getLogger("atomplus/perf").warn("Couldn't sync Iris graphics backend", t);
         }
     }
-    //?}
+    *///?}
 
     @Override
     public String getRefMapperConfig() {
@@ -886,7 +886,7 @@ public class AtomPlusMixinPlugin implements IMixinConfigPlugin {
                         method.instructions.remove(cast);
                     else if (insn instanceof MethodInsnNode call && call.owner.equals(OWO_GL_ENCODER) && call.name.equals("owo$setInRenderPass"))
                         method.instructions.set(call, new MethodInsnNode(Opcodes.INVOKESTATIC, OWO_VULKAN, "setInRenderPass", "(Ljava/lang/Object;Z)V"));
-                    else if (insn instanceof MethodInsnNode call && call.name.equals("copyTextureToTexture") && call.owner.equals("com/mojang/blaze3d/systems/CommandEncoder"))
+                    else if (insn instanceof MethodInsnNode call && call.name.equals("copyTextureToTexture") && call.owner.equals("com/mojang/renderpearl/api/commands/CommandEncoder"))
                         method.instructions.set(call, new MethodInsnNode(Opcodes.INVOKESTATIC, OWO_VULKAN, "copyTextureToTexture", "(L" + call.owner + ";" + call.desc.substring(1)));
             }
             return;
@@ -973,7 +973,7 @@ public class AtomPlusMixinPlugin implements IMixinConfigPlugin {
                             for (AbstractInsnNode ret : method.instructions.toArray())
                                 if (ret.getOpcode() == Opcodes.ARETURN) {
                                     method.instructions.insertBefore(ret, new InsnNode(Opcodes.DUP));
-                                    method.instructions.insertBefore(ret, new MethodInsnNode(Opcodes.INVOKESTATIC, MOULBERRY_VULKAN, "tagCullFace", "(Lcom/mojang/blaze3d/pipeline/RenderPipeline;)V"));
+                                    method.instructions.insertBefore(ret, new MethodInsnNode(Opcodes.INVOKESTATIC, MOULBERRY_VULKAN, "tagCullFace", "(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)V"));
                                 }
                     }
 
@@ -988,7 +988,7 @@ public class AtomPlusMixinPlugin implements IMixinConfigPlugin {
                         new InsnNode(Opcodes.ARETURN)));
 
                 if (targetClass.name.endsWith("/exporting/SaveableFramebuffer")) {
-                    String gpuTexture = "Lcom/mojang/blaze3d/textures/GpuTexture;";
+                    String gpuTexture = "Lcom/mojang/renderpearl/api/textures/GpuTexture;";
                     if (method.name.equals("startDownload") && method.desc.equals("(" + gpuTexture + "II)V"))
                         method.instructions.insert(vulkanReturn(new VarInsnNode(Opcodes.ALOAD, 0), new VarInsnNode(Opcodes.ALOAD, 1),
                             new VarInsnNode(Opcodes.ILOAD, 2), new VarInsnNode(Opcodes.ILOAD, 3),
@@ -1136,7 +1136,7 @@ public class AtomPlusMixinPlugin implements IMixinConfigPlugin {
         "glGenQueries()I", "glBeginQuery(II)V", "glEndQuery(I)V", "glGetQueryObjecti(II)I", "glDeleteQueries(I)V");
 
     private static boolean isMoulberryGl(MethodInsnNode call) {
-        return (call.owner.startsWith("org/lwjgl/opengl/GL") || call.owner.equals("com/mojang/blaze3d/opengl/GlStateManager"))
+        return (call.owner.startsWith("org/lwjgl/opengl/GL") || call.owner.equals("com/mojang/renderpearl/backend/opengl/GlStateManager"))
             && MOULBERRY_GL.contains(call.name + call.desc);
     }
 
@@ -1152,7 +1152,7 @@ public class AtomPlusMixinPlugin implements IMixinConfigPlugin {
                 body.add(new LdcInsnNode(mod));
                 body.add(new MethodInsnNode(Opcodes.INVOKESTATIC, MOULBERRY_VULKAN, "destroyFontsTexture", "(Ljava/lang/String;)V"));
             }
-            case "getTextureId(Lcom/mojang/blaze3d/textures/GpuTextureView;)" -> {
+            case "getTextureId(Lcom/mojang/renderpearl/api/textures/GpuTextureView;)" -> {
                 body.add(new VarInsnNode(Opcodes.ALOAD, 1));
                 body.add(new MethodInsnNode(Opcodes.INVOKESTATIC, MOULBERRY_VULKAN, "getTextureId", "(Ljava/lang/Object;)J"));
             }
@@ -1226,53 +1226,53 @@ public class AtomPlusMixinPlugin implements IMixinConfigPlugin {
                 body.add(new InsnNode(Opcodes.ARETURN));
             }
             case "clearColor(LUGpuTexture;LURenderPassDescriptor$RenderArea;LURenderPassDescriptor$ClearColor;)V" -> {
-                body.add(universalCraftMc(r, "UGpuTextureImpl", 1, "Lcom/mojang/blaze3d/textures/GpuTexture;"));
+                body.add(universalCraftMc(r, "UGpuTextureImpl", 1, "Lcom/mojang/renderpearl/api/textures/GpuTexture;"));
                 for (String channel : new String[]{"getRed", "getGreen", "getBlue", "getAlpha"}) {
                     body.add(new VarInsnNode(Opcodes.ALOAD, 3));
                     body.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, r + "URenderPassDescriptor$ClearColor", channel, "()F"));
                 }
-                body.add(new MethodInsnNode(Opcodes.INVOKESTATIC, UC_VULKAN, "clearColor", "(Lcom/mojang/blaze3d/textures/GpuTexture;FFFF)V"));
+                body.add(new MethodInsnNode(Opcodes.INVOKESTATIC, UC_VULKAN, "clearColor", "(Lcom/mojang/renderpearl/api/textures/GpuTexture;FFFF)V"));
                 body.add(new InsnNode(Opcodes.RETURN));
             }
             case "clearDepth(LUGpuTexture;LURenderPassDescriptor$RenderArea;D)V" -> {
-                body.add(universalCraftMc(r, "UGpuTextureImpl", 1, "Lcom/mojang/blaze3d/textures/GpuTexture;"));
+                body.add(universalCraftMc(r, "UGpuTextureImpl", 1, "Lcom/mojang/renderpearl/api/textures/GpuTexture;"));
                 body.add(new VarInsnNode(Opcodes.DLOAD, 3));
-                body.add(new MethodInsnNode(Opcodes.INVOKESTATIC, UC_VULKAN, "clearDepth", "(Lcom/mojang/blaze3d/textures/GpuTexture;D)V"));
+                body.add(new MethodInsnNode(Opcodes.INVOKESTATIC, UC_VULKAN, "clearDepth", "(Lcom/mojang/renderpearl/api/textures/GpuTexture;D)V"));
                 body.add(new InsnNode(Opcodes.RETURN));
             }
             case "copyBufferToTexture(LUGpuBufferSlice;IIIILUGpuTexture;IIIIII)V" -> {
                 body.add(new VarInsnNode(Opcodes.ALOAD, 1));
                 body.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, r + "UGpuBufferSlice", "getBuffer", "()L" + r + "UGpuBuffer;"));
                 body.add(new TypeInsnNode(Opcodes.CHECKCAST, r + "UGpuBufferImpl"));
-                body.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, r + "UGpuBufferImpl", "getMc", "()Lcom/mojang/blaze3d/buffers/GpuBuffer;"));
+                body.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, r + "UGpuBufferImpl", "getMc", "()Lcom/mojang/renderpearl/api/buffers/GpuBuffer;"));
                 for (String range : new String[]{"getOffset", "getSize"}) {
                     body.add(new VarInsnNode(Opcodes.ALOAD, 1));
                     body.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, r + "UGpuBufferSlice", range, "()J"));
                 }
                 for (int slot = 2; slot <= 5; slot++) body.add(new VarInsnNode(Opcodes.ILOAD, slot));
-                body.add(universalCraftMc(r, "UGpuTextureImpl", 6, "Lcom/mojang/blaze3d/textures/GpuTexture;"));
+                body.add(universalCraftMc(r, "UGpuTextureImpl", 6, "Lcom/mojang/renderpearl/api/textures/GpuTexture;"));
                 for (int slot = 7; slot <= 12; slot++) body.add(new VarInsnNode(Opcodes.ILOAD, slot));
                 body.add(new MethodInsnNode(Opcodes.INVOKESTATIC, UC_VULKAN, "copyBufferToTexture",
-                    "(Lcom/mojang/blaze3d/buffers/GpuBuffer;JJIIIILcom/mojang/blaze3d/textures/GpuTexture;IIIIII)V"));
+                    "(Lcom/mojang/renderpearl/api/buffers/GpuBuffer;JJIIIILcom/mojang/renderpearl/api/textures/GpuTexture;IIIIII)V"));
                 body.add(new InsnNode(Opcodes.RETURN));
             }
             case "copyTextureToTexture(LUGpuTexture;IIIILUGpuTexture;IIIIII)V" -> {
-                body.add(universalCraftMc(r, "UGpuTextureImpl", 1, "Lcom/mojang/blaze3d/textures/GpuTexture;"));
+                body.add(universalCraftMc(r, "UGpuTextureImpl", 1, "Lcom/mojang/renderpearl/api/textures/GpuTexture;"));
                 for (int slot = 2; slot <= 4; slot++) body.add(new VarInsnNode(Opcodes.ILOAD, slot));
-                body.add(universalCraftMc(r, "UGpuTextureImpl", 6, "Lcom/mojang/blaze3d/textures/GpuTexture;"));
+                body.add(universalCraftMc(r, "UGpuTextureImpl", 6, "Lcom/mojang/renderpearl/api/textures/GpuTexture;"));
                 for (int slot : new int[]{7, 8, 11, 12}) body.add(new VarInsnNode(Opcodes.ILOAD, slot));
                 body.add(new MethodInsnNode(Opcodes.INVOKESTATIC, UC_VULKAN, "copyTextureToTexture",
-                    "(Lcom/mojang/blaze3d/textures/GpuTexture;IIILcom/mojang/blaze3d/textures/GpuTexture;IIII)V"));
+                    "(Lcom/mojang/renderpearl/api/textures/GpuTexture;IIILcom/mojang/renderpearl/api/textures/GpuTexture;IIII)V"));
                 body.add(new InsnNode(Opcodes.RETURN));
             }
             case "copyTextureToBuffer(LUGpuTexture;IILUGpuBufferSlice;IIIIIIII)V" -> {
-                body.add(universalCraftMc(r, "UGpuTextureImpl", 1, "Lcom/mojang/blaze3d/textures/GpuTexture;"));
+                body.add(universalCraftMc(r, "UGpuTextureImpl", 1, "Lcom/mojang/renderpearl/api/textures/GpuTexture;"));
                 body.add(new VarInsnNode(Opcodes.ILOAD, 2));
                 body.add(new VarInsnNode(Opcodes.ILOAD, 3));
                 body.add(new VarInsnNode(Opcodes.ALOAD, 4));
                 body.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, r + "UGpuBufferSlice", "getBuffer", "()L" + r + "UGpuBuffer;"));
                 body.add(new TypeInsnNode(Opcodes.CHECKCAST, r + "UGpuBufferImpl"));
-                body.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, r + "UGpuBufferImpl", "getMc", "()Lcom/mojang/blaze3d/buffers/GpuBuffer;"));
+                body.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, r + "UGpuBufferImpl", "getMc", "()Lcom/mojang/renderpearl/api/buffers/GpuBuffer;"));
                 body.add(new VarInsnNode(Opcodes.ALOAD, 4));
                 body.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, r + "UGpuBufferSlice", "getOffset", "()J"));
                 body.add(new VarInsnNode(Opcodes.ALOAD, 1));
@@ -1285,7 +1285,7 @@ public class AtomPlusMixinPlugin implements IMixinConfigPlugin {
                 body.add(new InsnNode(Opcodes.IMUL));
                 for (int slot : new int[]{5, 6, 7, 9, 10, 11}) body.add(new VarInsnNode(Opcodes.ILOAD, slot));
                 body.add(new MethodInsnNode(Opcodes.INVOKESTATIC, UC_VULKAN, "copyTextureToBuffer",
-                    "(Lcom/mojang/blaze3d/textures/GpuTexture;IILcom/mojang/blaze3d/buffers/GpuBuffer;JIIIIIII)V"));
+                    "(Lcom/mojang/renderpearl/api/textures/GpuTexture;IILcom/mojang/renderpearl/api/buffers/GpuBuffer;JIIIIIII)V"));
                 body.add(new InsnNode(Opcodes.RETURN));
             }
             case "glFenceSync(II)Ljava/lang/Long;" -> {
@@ -1319,7 +1319,7 @@ public class AtomPlusMixinPlugin implements IMixinConfigPlugin {
     }
 
     private static final String ESSENTIAL_VULKAN = "dev/atomvyn/atomplus/vulkan/EssentialVulkan";
-    private static final String MC_TEXTURE = "Lcom/mojang/blaze3d/textures/GpuTexture;";
+    private static final String MC_TEXTURE = "Lcom/mojang/renderpearl/api/textures/GpuTexture;";
 
     private static InsnList essentialVulkan(String owner, MethodNode method) {
         InsnList body = new InsnList();

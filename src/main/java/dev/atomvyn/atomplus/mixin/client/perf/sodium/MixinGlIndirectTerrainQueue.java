@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.sodium;
 
 //? if >= 26.3 {
-/*import net.caffeinemc.mods.sodium.client.gpu.device.context.DrawContext;
+import net.caffeinemc.mods.sodium.client.gpu.device.context.DrawContext;
 import dev.atomvyn.atomplus.client.AtomPlusToggles;
 import dev.atomvyn.atomplus.client.perf.SodiumGlIndirect;
 import org.spongepowered.asm.mixin.Mixin;
@@ -20,4 +20,4 @@ public abstract class MixinGlIndirectTerrainQueue {
         }
     }
 }
-*///?}
+//?}

@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.ixeris;
 
 //? if >= 26.3 {
-/*import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.lwjgl.sdl.SDL_Event;
@@ -35,4 +35,4 @@ public abstract class MixinIxerisSdlEventReuse {
         return true;
     }
 }
-*///?}
+//?}

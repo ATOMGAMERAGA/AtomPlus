@@ -23,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 *///?}
 //? if >= 1.21.11 && < 26.2 {
-/*import com.mojang.blaze3d.pipeline.RenderPipeline;
+/*import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderType;
 *///?} else if < 1.21.4 {
@@ -41,10 +41,10 @@ public abstract class MixinOutlineScissorRenderType {
     public abstract boolean isOutline();
 
     //? if >= 26.3 {
-    /*@ModifyArg(method = "writeDynamicTransforms", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/DynamicGpuData;writeTransform(Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;)Lcom/mojang/blaze3d/buffers/GpuBufferSlice;"), index = 0)
-    *///?} else {
-    @ModifyArg(method = "writeDynamicTransforms", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/DynamicUniforms;writeTransform(Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;)Lcom/mojang/blaze3d/buffers/GpuBufferSlice;"), index = 0)
-    //?}
+    @ModifyArg(method = "writeDynamicTransforms", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/DynamicGpuData;writeTransform(Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;)Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;"), index = 0)
+    //?} else {
+    /*@ModifyArg(method = "writeDynamicTransforms", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/DynamicUniforms;writeTransform(Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;)Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;"), index = 0)
+    *///?}
     private Matrix4f atomplus$keepOutlineModelView(Matrix4f modelView) {
         if (this.isOutline())
             atomplus$outlineModelView = modelView;
@@ -69,7 +69,7 @@ public abstract class MixinOutlineScissorRenderType {
     @Shadow
     public abstract RenderPipeline pipeline();
 
-    @Inject(method = "draw", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/VertexFormat;uploadImmediateVertexBuffer(Ljava/nio/ByteBuffer;)Lcom/mojang/blaze3d/buffers/GpuBuffer;"))
+    @Inject(method = "draw", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/vertex/VertexFormat;uploadImmediateVertexBuffer(Ljava/nio/ByteBuffer;)Lcom/mojang/renderpearl/api/buffers/GpuBuffer;"))
     private void atomplus$measureOutline(MeshData mesh, CallbackInfo ci) {
         if (AtomPlusToggles.outlineScissor && this.isOutline()) {
             RenderPipeline pipeline = this.pipeline();

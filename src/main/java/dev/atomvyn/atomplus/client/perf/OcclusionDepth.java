@@ -5,29 +5,29 @@ package dev.atomvyn.atomplus.client.perf;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
 //? if >= 26.2 {
-import com.mojang.blaze3d.GpuFormat;
-import com.mojang.blaze3d.pipeline.BindGroupLayout;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.PrimitiveTopology;
+import com.mojang.renderpearl.api.GpuFormat;
+import com.mojang.renderpearl.api.pipeline.BindGroupLayout;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 //?} else {
 /*import com.mojang.blaze3d.textures.TextureFormat;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.renderpearl.api.vertex.VertexFormat;
 import java.util.OptionalInt;
 *///?}
 //? if >= 26.3 {
-/*import com.mojang.renderpearl.api.pipeline.UniformType;
+import com.mojang.renderpearl.api.pipeline.UniformType;
 import org.lwjgl.opengl.GL;
 import org.lwjgl.system.MemoryStack;
-*///?}
+//?}
 //? if >= 26.4
 //import com.mojang.renderpearl.api.pipeline.RenderPassLayout;
-import com.mojang.blaze3d.buffers.GpuBuffer;
-import com.mojang.blaze3d.systems.RenderPass;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.textures.FilterMode;
-import com.mojang.blaze3d.textures.GpuTexture;
-import com.mojang.blaze3d.textures.GpuTextureView;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.commands.RenderPass;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.textures.FilterMode;
+import com.mojang.renderpearl.api.textures.GpuTexture;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
@@ -46,15 +46,15 @@ public final class OcclusionDepth {
     private static final int TEXTURE_USAGE = GpuTexture.USAGE_RENDER_ATTACHMENT | GpuTexture.USAGE_COPY_SRC;
     private static final int BUFFER_USAGE = GpuBuffer.USAGE_MAP_READ | GpuBuffer.USAGE_COPY_DST;
     //? if >= 26.3 {
-    /*private static final int PUSH_CONSTANTS = 16;
+    private static final int PUSH_CONSTANTS = 16;
     private static final int WRITE_RED = 1;
     private static final BindGroupLayout SAMPLER = BindGroupLayout.builder().withUniform("DepthSampler", UniformType.COMBINED_IMAGE_SAMPLER).build();
     //? if >= 26.4
     //private static final RenderPassLayout LAYOUT = RenderPassLayout.simple("AtomPlus depth downsample", GpuFormat.R32_FLOAT);
     private static final RenderPipeline PIPELINE = pipelineBuilder().withLocation(Identifier.fromNamespaceAndPath("atomplus", "pipeline/occlusion_depth")).build();
     private static final RenderPipeline FETCH_PIPELINE = pipelineBuilder().withLocation(Identifier.fromNamespaceAndPath("atomplus", "pipeline/occlusion_depth_fetch")).withShaderDefine("TEXEL_FETCH").build();
-    *///?} else if >= 26.2 {
-    private static final RenderPipeline PIPELINE = RenderPipeline.builder()
+    //?} else if >= 26.2 {
+    /*private static final RenderPipeline PIPELINE = RenderPipeline.builder()
         .withLocation(Identifier.fromNamespaceAndPath("atomplus", "pipeline/occlusion_depth"))
         .withBindGroupLayout(BindGroupLayout.builder().withSampler("DepthSampler").build())
         .withCull(false)
@@ -63,7 +63,7 @@ public final class OcclusionDepth {
         .withColorTargetState(new ColorTargetState(Optional.empty(), GpuFormat.R32_FLOAT, ColorTargetState.WRITE_RED))
         .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
         .build();
-    //?} else {
+    *///?} else {
     /*private static final RenderPipeline PIPELINE = RenderPipeline.builder()
         .withLocation(Identifier.fromNamespaceAndPath("atomplus", "pipeline/occlusion_depth"))
         .withSampler("DepthSampler")
@@ -87,7 +87,7 @@ public final class OcclusionDepth {
     private static boolean captureDue;
     private static boolean captureRequested;
     //? if >= 26.3
-    //private static boolean mainPassForeign;
+    private static boolean mainPassForeign;
     private static double frameX;
     private static double frameY;
     private static double frameZ;
@@ -129,14 +129,14 @@ public final class OcclusionDepth {
     }
 
     //? if >= 26.3 {
-    /*public static void mainPassForeign(boolean foreign) {
+    public static void mainPassForeign(boolean foreign) {
         mainPassForeign = foreign;
     }
 
     public static boolean mainPassForeign() {
         return mainPassForeign;
     }
-    *///?}
+    //?}
 
     public static void requestCapture() {
         captureRequested = true;
@@ -164,17 +164,17 @@ public final class OcclusionDepth {
         createTarget();
 
         //? if >= 26.3
-        //GpuTexture depth = mainTarget.getDepthTexture();
+        GpuTexture depth = mainTarget.getDepthTexture();
 
         //? if >= 26.3 {
-        /*//? if >= 26.4 {
-        /^try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "AtomPlus depth downsample", LAYOUT, targetView, Optional.empty());
+        //? if >= 26.4 {
+        /*try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "AtomPlus depth downsample", LAYOUT, targetView, Optional.empty());
              MemoryStack stack = MemoryStack.stackPush()) {
             ByteBuffer sizes = stack.malloc(PUSH_CONSTANTS);
 
             sizes.putInt(depth.getWidth(0)).putInt(depth.getHeight(0)).putInt(WIDTH).putInt(HEIGHT).flip();
             pass.setPipeline(RenderSystem.getCompiledPipeline(canGather() ? PIPELINE : FETCH_PIPELINE, pass.activeSubpass()));
-        ^///?} else {
+        *///?} else {
         try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "AtomPlus depth downsample", targetView, Optional.empty());
              MemoryStack stack = MemoryStack.stackPush()) {
             ByteBuffer sizes = stack.malloc(PUSH_CONSTANTS);
@@ -186,13 +186,13 @@ public final class OcclusionDepth {
             pass.pushConstants(sizes);
             pass.draw(3, 1, 0, 0);
         }
-        *///?} else if >= 26.2 {
-        try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "AtomPlus depth downsample", targetView, Optional.empty())) {
+        //?} else if >= 26.2 {
+        /*try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "AtomPlus depth downsample", targetView, Optional.empty())) {
             pass.setPipeline(PIPELINE);
             pass.bindTexture("DepthSampler", mainTarget.getDepthTextureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));
             pass.draw(3, 1, 0, 0);
         }
-        //?} else {
+        *///?} else {
         /*try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "AtomPlus depth downsample", targetView, OptionalInt.empty())) {
             pass.setPipeline(PIPELINE);
             pass.bindTexture("DepthSampler", mainTarget.getDepthTextureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));
@@ -283,7 +283,7 @@ public final class OcclusionDepth {
     }
 
     //? if >= 26.3 {
-    /*private static RenderPipeline.Builder pipelineBuilder() {
+    private static RenderPipeline.Builder pipelineBuilder() {
         return RenderPipeline.builder()
             .withBindGroupLayout(SAMPLER)
             .withPushConstantSize(PUSH_CONSTANTS)
@@ -291,8 +291,8 @@ public final class OcclusionDepth {
             .withVertexShader(Identifier.fromNamespaceAndPath("atomplus", "core/occlusion_depth"))
             .withFragmentShader(Identifier.fromNamespaceAndPath("atomplus", "core/occlusion_depth"))
             //? if >= 26.4 {
-            /^.withColorTargetState(new ColorTargetState(Optional.empty(), WRITE_RED))
-            ^///?} else
+            /*.withColorTargetState(new ColorTargetState(Optional.empty(), WRITE_RED))
+            *///?} else
             .withColorTargetState(new ColorTargetState(Optional.empty(), GpuFormat.R32_FLOAT, WRITE_RED))
             .withPrimitiveTopology(PrimitiveTopology.TRIANGLES);
     }
@@ -300,7 +300,7 @@ public final class OcclusionDepth {
     private static boolean canGather() {
         return !"OpenGL".equals(RenderSystem.getDevice().getDeviceInfo().backendName()) || GL.getCapabilities().GL_ARB_texture_gather;
     }
-    *///?}
+    //?}
 
     private static void complete(Slot slot, long captureGeneration) {
         slot.pending = false;

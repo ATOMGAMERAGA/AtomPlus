@@ -5,27 +5,27 @@ package dev.atomvyn.atomplus.mixin.client.perf;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 //? if < 26.3 {
-import com.mojang.blaze3d.systems.GpuDevice;
-import com.mojang.blaze3d.pipeline.CompiledRenderPipeline;
-//?}
+/*import com.mojang.renderpearl.api.device.GpuDevice;
+import com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline;
+*///?}
 //? if >= 1.21.11 && < 26.3
-import com.mojang.blaze3d.shaders.ShaderSource;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+//import com.mojang.renderpearl.api.pipeline.ShaderSource;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.renderer.ShaderManager;
 import dev.atomvyn.atomplus.client.perf.LazyPipelines;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 //? if >= 26.3 {
-/*import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-*///?} else {
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-//?}
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+//?} else {
+/*import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+*///?}
 //? if >= 26.4 {
 /*import com.mojang.blaze3d.pipeline.PipelineBuilder;
 import com.mojang.blaze3d.pipeline.PipelineCache;
 import com.mojang.blaze3d.pipeline.ShaderSource;
-import com.mojang.blaze3d.pipeline.CompiledRenderPipeline;
+import com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline;
 import net.minecraft.util.Util;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -38,12 +38,12 @@ import java.util.List;
 @Mixin(ShaderManager.class)
 public abstract class MixinLazyPipelines {
     //? if >= 26.3 {
-    /*@Inject(method = "reload", at = @At("HEAD"))
+    @Inject(method = "reload", at = @At("HEAD"))
     private void atomplus$rememberLazyPipelines(CallbackInfoReturnable<?> cir) {
-    *///?} else {
-    @Inject(method = "apply(Lnet/minecraft/client/renderer/ShaderManager$Configs;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V", at = @At("HEAD"))
+    //?} else {
+    /*@Inject(method = "apply(Lnet/minecraft/client/renderer/ShaderManager$Configs;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V", at = @At("HEAD"))
     private void atomplus$rememberLazyPipelines(CallbackInfo ci) {
-    //?}
+    *///?}
         LazyPipelines.remember();
     }
 
@@ -72,17 +72,17 @@ public abstract class MixinLazyPipelines {
         LazyPipelines.insertCompiled();
     }
     *///?} else if >= 26.3 {
-    /*@WrapOperation(
+    @WrapOperation(
         method = "lambda$reload$1",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderPipelines;optionalPipelines()Ljava/util/List;")
     )
     private static List<RenderPipeline> atomplus$compileLazyPipelines(Operation<List<RenderPipeline>> original) {
         return LazyPipelines.withRemembered(original.call());
     }
-    *///?} else {
-    @WrapOperation(
+    //?} else {
+    /*@WrapOperation(
         method = "apply(Lnet/minecraft/client/renderer/ShaderManager$Configs;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V",
-        at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/GpuDevice;precompilePipeline(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lcom/mojang/blaze3d/shaders/ShaderSource;)Lcom/mojang/blaze3d/pipeline/CompiledRenderPipeline;")
+        at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/device/GpuDevice;precompilePipeline(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lcom/mojang/renderpearl/api/pipeline/ShaderSource;)Lcom/mojang/renderpearl/api/pipeline/CompiledRenderPipeline;")
     )
     private CompiledRenderPipeline atomplus$compileLazyPipelines(GpuDevice device, RenderPipeline pipeline, ShaderSource source, Operation<CompiledRenderPipeline> original) {
         for (RenderPipeline lazy : LazyPipelines.withRemembered(List.of())) {
@@ -90,6 +90,6 @@ public abstract class MixinLazyPipelines {
         }
         return original.call(device, pipeline, source);
     }
-    //?}
+    *///?}
 }
 //?}

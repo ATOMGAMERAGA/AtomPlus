@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 26.2 && < 26.3 {
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+/*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
@@ -27,7 +27,7 @@ public abstract class MixinEntityOutlineGate {
         return show && this.atomplus$anyOutline;
     }
 }
-//?} else if >= 1.21.10 && < 26.2 {
+*///?} else if >= 1.21.10 && < 26.2 {
 /*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.state./^? if >= 26.1 {^/level./^?}^/LevelRenderState;

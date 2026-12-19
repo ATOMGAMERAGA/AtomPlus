@@ -23,10 +23,10 @@ public abstract class MixinShaderSourcePatch {
     private static final String atomplus$RGSS_SKIP = "    if (blendFactor == 0.0) {\n        return sampleNearest(source, uv, pixelSize, du, dv, texelScreenSize);\n    }\n";
 
     //? if >= 26.3 {
-    /*@ModifyExpressionValue(method = "loadShader", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/packs/resources/Resource;readAllAsString()Ljava/lang/String;"))
-    *///?} else {
-    @ModifyExpressionValue(method = "loadShader", at = @At(value = "INVOKE", target = "Lorg/apache/commons/io/IOUtils;toString(Ljava/io/Reader;)Ljava/lang/String;"))
-    //?}
+    @ModifyExpressionValue(method = "loadShader", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/packs/resources/Resource;readAllAsString()Ljava/lang/String;"))
+    //?} else {
+    /*@ModifyExpressionValue(method = "loadShader", at = @At(value = "INVOKE", target = "Lorg/apache/commons/io/IOUtils;toString(Ljava/io/Reader;)Ljava/lang/String;"))
+    *///?}
     private static String atomplus$patchSources(String contents, @Local(argsOnly = true) Identifier location) {
         contents = SkyFarPlane.patch(location, contents);
         contents = DhLodDepth.patchFade(location.toString(), contents);

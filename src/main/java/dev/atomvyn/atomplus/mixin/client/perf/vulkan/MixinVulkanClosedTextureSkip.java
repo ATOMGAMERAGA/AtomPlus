@@ -2,16 +2,16 @@ package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 
 //? if >= 26.2 {
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
-import com.mojang.blaze3d.vulkan.VulkanRenderPass;
+import com.mojang.renderpearl.backend.vulkan.VulkanRenderPass;
 //? if >= 26.3 {
-/*import com.mojang.renderpearl.util.TextureViewAndSampler;
+import com.mojang.renderpearl.util.TextureViewAndSampler;
 import it.unimi.dsi.fastutil.objects.ReferenceList;
-*///?} else {
-import com.mojang.blaze3d.vulkan.VulkanBindGroupLayout;
-import com.mojang.blaze3d.vulkan.VulkanRenderPipeline;
+//?} else {
+/*import com.mojang.blaze3d.vulkan.VulkanBindGroupLayout;
+import com.mojang.renderpearl.backend.vulkan.VulkanRenderPipeline;
 import java.util.HashMap;
 import java.util.List;
-//?}
+*///?}
 import org.lwjgl.vulkan.VkCommandBuffer;
 import dev.atomvyn.atomplus.client.perf.VulkanDescriptorWrites;
 import dev.atomvyn.atomplus.client.perf.VulkanDynamicState;
@@ -28,17 +28,17 @@ public abstract class MixinVulkanClosedTextureSkip {
     private boolean anyDescriptorDirty;
 
     //? if >= 26.3 {
-    /*@Shadow
+    @Shadow
     @Final
     protected ReferenceList<Object> uniforms;
-    *///?} else {
-    @Shadow
+    //?} else {
+    /*@Shadow
     protected VulkanRenderPipeline pipeline;
 
     @Shadow
     @Final
     protected HashMap<String, Object> textures;
-    //?}
+    *///?}
 
     @Unique
     private boolean atomplus$skipDraw;
@@ -47,12 +47,12 @@ public abstract class MixinVulkanClosedTextureSkip {
         method = {
             "drawIndexed(IIIII)V",
             "multiDrawIndexed(Ljava/nio/IntBuffer;III)V",
-            "drawIndexedIndirect(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;I)V",
+            "drawIndexedIndirect(Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;I)V",
             "draw(IIII)V",
             "multiDraw(Ljava/nio/IntBuffer;III)V",
-            "drawIndirect(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;I)V"
+            "drawIndirect(Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;I)V"
         },
-        at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vulkan/VulkanRenderPass;pushDescriptors()V")
+        at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/vulkan/VulkanRenderPass;pushDescriptors()V")
     )
     private boolean atomplus$refuseClosedTextures(VulkanRenderPass pass) {
         this.atomplus$skipDraw = this.anyDescriptorDirty && this.atomplus$samplesClosedTexture();
@@ -66,13 +66,13 @@ public abstract class MixinVulkanClosedTextureSkip {
     @Unique
     private boolean atomplus$samplesClosedTexture() {
         //? if >= 26.3 {
-        /*for (int index = 0; index < this.uniforms.size(); index++) {
+        for (int index = 0; index < this.uniforms.size(); index++) {
             if (this.uniforms.get(index) instanceof TextureViewAndSampler texture && VulkanDescriptorWrites.closed(texture.view())) {
                 return true;
             }
         }
-        *///?} else {
-        List<VulkanBindGroupLayout.Entry> entries = this.pipeline.layout().entries();
+        //?} else {
+        /*List<VulkanBindGroupLayout.Entry> entries = this.pipeline.layout().entries();
         for (int index = 0; index < entries.size(); index++) {
             VulkanBindGroupLayout.Entry entry = entries.get(index);
             if (entry.type() == VulkanBindGroupLayout.VulkanBindGroupEntryType.SAMPLED_IMAGE
@@ -80,7 +80,7 @@ public abstract class MixinVulkanClosedTextureSkip {
                 return true;
             }
         }
-        //?}
+        *///?}
         return false;
     }
 
@@ -106,8 +106,8 @@ public abstract class MixinVulkanClosedTextureSkip {
 
     @WrapWithCondition(
         method = {
-            "drawIndexedIndirect(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;I)V",
-            "drawIndirect(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;I)V"
+            "drawIndexedIndirect(Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;I)V",
+            "drawIndirect(Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;I)V"
         },
         at = {
             @At(value = "INVOKE", target = "Lorg/lwjgl/vulkan/VK12;vkCmdDrawIndexedIndirect(Lorg/lwjgl/vulkan/VkCommandBuffer;JJII)V"),

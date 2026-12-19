@@ -3,7 +3,7 @@ package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 //? if >= 26.2 {
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.vulkan.VulkanBackend;
+import com.mojang.renderpearl.backend.vulkan.VulkanBackend;
 import org.lwjgl.PointerBuffer;
 import org.lwjgl.util.vma.VmaAllocatorCreateInfo;
 import dev.atomvyn.atomplus.client.perf.VmaPolicy;

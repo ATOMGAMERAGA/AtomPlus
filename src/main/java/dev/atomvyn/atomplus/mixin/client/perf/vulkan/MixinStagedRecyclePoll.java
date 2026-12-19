@@ -3,8 +3,8 @@ package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 //? if >= 26.2 {
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.buffers.GpuFence;
-import com.mojang.blaze3d.opengl.GlFence;
+import com.mojang.renderpearl.api.commands.GpuFence;
+import com.mojang.renderpearl.backend.opengl.GlFence;
 import dev.atomvyn.atomplus.client.perf.RecyclePolling;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public class MixinStagedRecyclePoll {
     @WrapOperation(
         method = "tryRecycle()Ljava/util/List;",
-        at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/buffers/GpuFence;awaitCompletion(J)Z")
+        at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/commands/GpuFence;awaitCompletion(J)Z")
     )
     private boolean atomplus$skipKnownPending(GpuFence fence, long timeout, Operation<Boolean> original) {
         if (!(fence instanceof MixinVulkanFencePollAccessor vulkanFence)) {

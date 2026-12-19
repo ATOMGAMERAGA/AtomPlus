@@ -1,11 +1,11 @@
 package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 
 //? if >= 26.2 && < 26.3 {
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vulkan.VulkanBindGroupLayout;
-import com.mojang.blaze3d.vulkan.VulkanDevice;
+import com.mojang.renderpearl.backend.vulkan.VulkanDevice;
 import org.lwjgl.vulkan.VkDescriptorSetLayoutCreateInfo;
 import dev.atomvyn.atomplus.client.perf.VulkanLegacyRendering;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,4 +18,4 @@ public abstract class MixinVulkanLegacyBindGroupLayout {
         return original.call(createInfo, ((VulkanLegacyRendering.Device) device).atomplus$pushDescriptors() ? flags : 0);
     }
 }
-//?}
+*///?}

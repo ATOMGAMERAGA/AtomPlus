@@ -3,8 +3,8 @@ package dev.atomvyn.atomplus.mixin.client.perf;
 //? if >= 1.21.8 {
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
-import com.mojang.blaze3d.systems.CommandEncoder;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.commands.CommandEncoder;
 //? if >= 26.1 {
 import net.minecraft.client.renderer.ProjectionMatrixBuffer;
 //?} else {
@@ -32,7 +32,7 @@ public class MixinProjectionUploadSkip {
         //?} else {
         /*method = "getBuffer",
         *///?}
-        at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/CommandEncoder;writeToBuffer(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Ljava/nio/ByteBuffer;)V")
+        at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/commands/CommandEncoder;writeToBuffer(Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;Ljava/nio/ByteBuffer;)V")
     )
     private void atomplus$skipUnchanged(CommandEncoder encoder, GpuBufferSlice destination, ByteBuffer data, Operation<Void> original, Matrix4f projectionMatrix) {
         Matrix4f uploaded = this.atomplus$uploaded;

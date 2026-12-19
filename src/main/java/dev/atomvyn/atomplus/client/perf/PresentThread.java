@@ -2,8 +2,8 @@ package dev.atomvyn.atomplus.client.perf;
 
 //? if >= 1.21.11 {
 //? if >= 26.2 {
-import com.mojang.blaze3d.systems.GpuSurface;
-import com.mojang.blaze3d.vulkan.VulkanQueue;
+import com.mojang.renderpearl.api.device.GpuSurface;
+import com.mojang.renderpearl.backend.vulkan.VulkanQueue;
 //?} else {
 /*import dev.atomvyn.atomplus.vulkan.VulkanQueue;
 import dev.atomvyn.atomplus.vulkan.compat.GpuDeviceLossException;

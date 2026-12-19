@@ -2,24 +2,24 @@ package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 
 //? if >= 26.2 && < 26.4 {
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
-import com.mojang.blaze3d.vulkan.VulkanCommandEncoder;
-import com.mojang.blaze3d.vulkan.VulkanDevice;
-import com.mojang.blaze3d.vulkan.VulkanRenderPass;
-import com.mojang.blaze3d.vulkan.VulkanRenderPipeline;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.backend.vulkan.VulkanCommandEncoder;
+import com.mojang.renderpearl.backend.vulkan.VulkanDevice;
+import com.mojang.renderpearl.backend.vulkan.VulkanRenderPass;
+import com.mojang.renderpearl.backend.vulkan.VulkanRenderPipeline;
 //? if >= 26.3 {
-/*import com.mojang.blaze3d.pipeline.BindGroupLayout;
+import com.mojang.renderpearl.api.pipeline.BindGroupLayout;
 import com.mojang.renderpearl.api.pipeline.UniformType;
-import com.mojang.blaze3d.vulkan.VulkanConst;
+import com.mojang.renderpearl.backend.vulkan.VulkanConst;
 import com.mojang.renderpearl.backend.vulkan.VulkanGpuSampler;
-import com.mojang.blaze3d.vulkan.VulkanGpuTextureView;
+import com.mojang.renderpearl.backend.vulkan.VulkanGpuTextureView;
 import com.mojang.renderpearl.util.TextureViewAndSampler;
 import it.unimi.dsi.fastutil.objects.ReferenceList;
-*///?} else {
-import com.mojang.blaze3d.vulkan.VulkanBindGroupLayout;
-import com.mojang.blaze3d.vulkan.VulkanConst;
+//?} else {
+/*import com.mojang.blaze3d.vulkan.VulkanBindGroupLayout;
+import com.mojang.renderpearl.backend.vulkan.VulkanConst;
 import java.util.HashMap;
-//?}
+*///?}
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.vulkan.VkCommandBuffer;
 import org.objectweb.asm.Opcodes;
@@ -54,20 +54,20 @@ public abstract class MixinVulkanDescriptorWrite {
     private boolean anyDescriptorDirty;
 
     //? if >= 26.3 {
-    /*@Shadow
+    @Shadow
     @Final
     protected ReferenceList<Object> uniforms;
-    *///?} else {
-    @Shadow
+    //?} else {
+    /*@Shadow
     @Final
     protected HashMap<String, GpuBufferSlice> uniforms;
 
     @Shadow
     @Final
     protected HashMap<String, Object> textures;
-    //?}
+    *///?}
 
-    @ModifyExpressionValue(method = "pushDescriptors", at = @At(value = "FIELD", target = "Lcom/mojang/blaze3d/vulkan/VulkanRenderPass;anyDescriptorDirty:Z", opcode = Opcodes.GETFIELD, ordinal = 0))
+    @ModifyExpressionValue(method = "pushDescriptors", at = @At(value = "FIELD", target = "Lcom/mojang/renderpearl/backend/vulkan/VulkanRenderPass;anyDescriptorDirty:Z", opcode = Opcodes.GETFIELD, ordinal = 0))
     private boolean atomplus$writeDescriptors(boolean dirty) {
         return dirty && !(this.pipeline != null && ((VulkanLegacyRendering.Device) this.device).atomplus$pushDescriptors() && this.atomplus$write());
     }
@@ -76,19 +76,19 @@ public abstract class MixinVulkanDescriptorWrite {
     private boolean atomplus$write() {
         VulkanRenderPipeline pipeline = this.pipeline;
         //? if >= 26.3 {
-        /*List<BindGroupLayout.UniformDescription> entries = pipeline.uniforms();
-        *///?} else {
-        if (VulkanRenderPass.VALIDATION) {
+        List<BindGroupLayout.UniformDescription> entries = pipeline.uniforms();
+        //?} else {
+        /*if (VulkanRenderPass.VALIDATION) {
             return false;
         }
         List<VulkanBindGroupLayout.Entry> entries = pipeline.layout().entries();
-        //?}
+        *///?}
         int count = entries.size();
         try (MemoryStack stack = MemoryStack.stackPush()) {
             long writes = VulkanDescriptorWrites.writes(stack, count);
             for (int index = 0; index < count; index++) {
                 //? if >= 26.3 {
-                /*BindGroupLayout.UniformDescription entry = entries.get(index);
+                BindGroupLayout.UniformDescription entry = entries.get(index);
                 UniformType type = entry.type();
                 Object value = this.uniforms.get(index);
                 if (value == null) {
@@ -103,8 +103,8 @@ public abstract class MixinVulkanDescriptorWrite {
                 } else if (type == UniformType.TEXEL_BUFFER) {
                     VulkanDescriptorWrites.texelBuffer(stack, write, (GpuBufferSlice) value, VulkanConst.toVk(entry.gpuFormat()), this.device, this.encoder);
                 }
-                *///?} else {
-                VulkanBindGroupLayout.Entry entry = entries.get(index);
+                //?} else {
+                /*VulkanBindGroupLayout.Entry entry = entries.get(index);
                 VulkanBindGroupLayout.VulkanBindGroupEntryType type = entry.type();
                 Object value = type == VulkanBindGroupLayout.VulkanBindGroupEntryType.SAMPLED_IMAGE ? this.textures.get(entry.name()) : this.uniforms.get(entry.name());
                 if (value == null) {
@@ -119,7 +119,7 @@ public abstract class MixinVulkanDescriptorWrite {
                 } else if (type == VulkanBindGroupLayout.VulkanBindGroupEntryType.TEXEL_BUFFER) {
                     VulkanDescriptorWrites.texelBuffer(stack, write, (GpuBufferSlice) value, VulkanConst.toVk(entry.texelBufferFormat()), this.device, this.encoder);
                 }
-                //?}
+                *///?}
             }
             VulkanDescriptorWrites.push(this.commandBuffer, pipeline.pipelineLayout(), count, writes);
         }

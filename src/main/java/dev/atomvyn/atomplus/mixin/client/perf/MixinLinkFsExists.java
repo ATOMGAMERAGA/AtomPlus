@@ -3,10 +3,10 @@ package dev.atomvyn.atomplus.mixin.client.perf;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 //? if >= 26.3 {
-/*import net.minecraft.server.packs.FixedPathPackResources;
-*///?} else {
-import net.minecraft.server.packs.VanillaPackResources;
-//?}
+import net.minecraft.server.packs.FixedPathPackResources;
+//?} else {
+/*import net.minecraft.server.packs.VanillaPackResources;
+*///?}
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -14,10 +14,10 @@ import java.nio.file.LinkOption;
 import java.nio.file.Path;
 
 //? if >= 26.3 {
-/*@Mixin(FixedPathPackResources.class)
-*///?} else {
-@Mixin(VanillaPackResources.class)
-//?}
+@Mixin(FixedPathPackResources.class)
+//?} else {
+/*@Mixin(VanillaPackResources.class)
+*///?}
 public abstract class MixinLinkFsExists {
     @WrapOperation(
             method = /*? if >= 26.1 {*/"lambda$getResource$0"/*?} else {*//*"method_45189"*//*?}*/,
