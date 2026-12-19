@@ -4,7 +4,7 @@
 
 AtomPlus is an unofficial client-side modification of [Polydium](https://github.com/Polyfrost/Polydium) by Polyfrost Inc. This build targets Minecraft Java Edition 26.2 on Fabric.
 
-**[Download AtomPlus 1.0.0 for Fabric 26.2](https://github.com/ATOMGAMERAGA/AtomPlus/raw/refs/heads/main/dist/atomplus-1.0.0%2B26.2.jar)** · [SHA-256](dist/SHA256SUMS) · [Changes](CHANGELOG.md)
+**[Download AtomPlus 1.0.0 for Fabric 26.2](https://github.com/ATOMGAMERAGA/AtomPlus/releases/download/v1.0.0/atomplus-1.0.0%2B26.2.jar)** · [Release notes](https://github.com/ATOMGAMERAGA/AtomPlus/releases/tag/v1.0.0) · [SHA-256](https://github.com/ATOMGAMERAGA/AtomPlus/releases/download/v1.0.0/SHA256SUMS)
 
 ## Changes
 
