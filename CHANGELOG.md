@@ -7,6 +7,7 @@
 - Skip entities and block entities such as chests that are fully hidden behind terrain.
 - Vulkan: count the time a driver waits for the GPU inside the present call, so chunk occlusion culling also turns on there.
 - Stop allocating objects for every model normal.
+- Avoid a crash with Iris 1.12.5 when more than 1024 particles share a texture sheet. On 26.4.1, use Iris 1.12.5 or later.
 - Add settings for the new features: `entityOcclusionCulling`, `descriptorSetReuse` and `waterMaskOnDemand`.
 
 ## 1.0.2
