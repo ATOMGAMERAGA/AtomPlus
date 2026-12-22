@@ -141,7 +141,7 @@ public class AtomPlusMixinPlugin implements IMixinConfigPlugin {
             Map.entry("TransformSharedDefaults", new String[]{"zakoopt"}),
             // Iris begins its own render passes from the descriptor it passed in, so a clear folded into the load op never runs and its shadow map keeps stale depth
             //? if = 26.3
-            Map.entry("VulkanDeferral", new String[]{"iris"}),
+            //Map.entry("VulkanDeferral", new String[]{"iris"}),
             // Vitrail wraps VulkanRenderPass.pushDescriptors to swap in its comparison samplers and storage bindings, which writing the descriptors directly would skip
             Map.entry("VulkanDescriptorWrite", new String[]{"vitrail"})
     );
@@ -280,7 +280,7 @@ public class AtomPlusMixinPlugin implements IMixinConfigPlugin {
             Map.entry("ItemModelUpscale", new String[]{"SpriteContentsUpscale"}),
             Map.entry("BobbySkyFog", new String[]{"BobbySkyFogUpdate"}),
             //? if >= 26.3 && < 26.4
-            Map.entry("DeferredSky", new String[]{"SkyRendererAccessor"}),
+            //Map.entry("DeferredSky", new String[]{"SkyRendererAccessor"}),
             //? if < 1.21.10 {
             /*Map.entry("OpaqueSpriteParticle", new String[]{"SpriteContentsTransparency", "OpaqueParticleRenderOrder"}),
             *///?} else {
@@ -973,7 +973,7 @@ public class AtomPlusMixinPlugin implements IMixinConfigPlugin {
                             for (AbstractInsnNode ret : method.instructions.toArray())
                                 if (ret.getOpcode() == Opcodes.ARETURN) {
                                     method.instructions.insertBefore(ret, new InsnNode(Opcodes.DUP));
-                                    method.instructions.insertBefore(ret, new MethodInsnNode(Opcodes.INVOKESTATIC, MOULBERRY_VULKAN, "tagCullFace", "(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;)V"));
+                                    method.instructions.insertBefore(ret, new MethodInsnNode(Opcodes.INVOKESTATIC, MOULBERRY_VULKAN, "tagCullFace", "(Lcom/mojang/blaze3d/pipeline/RenderPipeline;)V"));
                                 }
                     }
 

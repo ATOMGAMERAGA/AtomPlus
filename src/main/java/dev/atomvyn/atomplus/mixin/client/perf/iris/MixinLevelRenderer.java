@@ -107,7 +107,7 @@ public class MixinLevelRenderer {
 
     @TargetHandler(mixin = ATOMPLUS$IRIS_SKY_MIXIN, name = "preRenderSky")
     //~ if >= 26.4 'getFluidInCamera' -> 'getFogType'
-    @WrapOperation(method = "@MixinSquared:Handler", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;getFluidInCamera()Lnet/minecraft/world/level/material/FogType;"), require = 0, expect = 0)
+    @WrapOperation(method = "@MixinSquared:Handler", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;getFogType()Lnet/minecraft/world/level/material/FogType;"), require = 0, expect = 0)
     private static FogType atomplus$extractedFogType(Camera camera, Operation<FogType> original) {
         return /*? if >= 26.2 {*/Minecraft.getInstance().gameRenderer.gameRenderState().levelRenderState/*?} else {*//*((LevelRendererAccessor) Minecraft.getInstance().levelRenderer).getLevelRenderState()*//*?}*/.cameraRenderState.fogType;
     }

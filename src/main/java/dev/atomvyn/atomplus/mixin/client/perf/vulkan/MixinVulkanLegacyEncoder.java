@@ -5,7 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.logging.LogUtils;
 //? if < 26.4
-import com.mojang.renderpearl.api.commands.RenderPassDescriptor;
+//import com.mojang.renderpearl.api.commands.RenderPassDescriptor;
 import com.mojang.renderpearl.backend.vulkan.VulkanCommandEncoder;
 import com.mojang.renderpearl.backend.vulkan.VulkanDevice;
 import com.mojang.renderpearl.backend.vulkan.VulkanRenderPass;
@@ -13,12 +13,12 @@ import org.jetbrains.annotations.Nullable;
 import org.lwjgl.vulkan.VkCommandBuffer;
 import org.lwjgl.vulkan.VkDependencyInfo;
 //? if >= 26.4 {
-/*import org.lwjgl.vulkan.VkRenderPassBeginInfo;
+import org.lwjgl.vulkan.VkRenderPassBeginInfo;
 import org.lwjgl.vulkan.VkSubpassBeginInfo;
-*///?} else {
-import org.lwjgl.vulkan.VkRenderingInfo;
+//?} else {
+/*import org.lwjgl.vulkan.VkRenderingInfo;
 import dev.atomvyn.atomplus.client.perf.VulkanLegacyRendering;
-//?}
+*///?}
 import dev.atomvyn.atomplus.client.perf.VulkanSync;
 import dev.atomvyn.atomplus.client.perf.gpuprofile.GpuProfileFlag;
 import dev.atomvyn.atomplus.client.perf.gpuprofile.GpuProfiler;
@@ -33,10 +33,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(VulkanCommandEncoder.class)
 //? if >= 26.4 {
-/*public abstract class MixinVulkanLegacyEncoder {
-*///?} else {
-public abstract class MixinVulkanLegacyEncoder implements VulkanLegacyRendering.Encoder {
-//?}
+public abstract class MixinVulkanLegacyEncoder {
+//?} else {
+/*public abstract class MixinVulkanLegacyEncoder implements VulkanLegacyRendering.Encoder {
+*///?}
     @Unique
     private static final Logger atomplus$LOGGER = LogUtils.getLogger();
 
@@ -61,7 +61,7 @@ public abstract class MixinVulkanLegacyEncoder implements VulkanLegacyRendering.
     }
 
     //? if >= 26.4 {
-    /*@WrapOperation(
+    @WrapOperation(
         method = "createRenderPass",
         at = @At(value = "INVOKE", target = "Lorg/lwjgl/vulkan/VK12;vkCmdBeginRenderPass2(Lorg/lwjgl/vulkan/VkCommandBuffer;Lorg/lwjgl/vulkan/VkRenderPassBeginInfo;Lorg/lwjgl/vulkan/VkSubpassBeginInfo;)V")
     )
@@ -75,8 +75,8 @@ public abstract class MixinVulkanLegacyEncoder implements VulkanLegacyRendering.
             GpuProfiler.end(commandBuffer);
         }
     }
-    *///?} else {
-    @Unique
+    //?} else {
+    /*@Unique
     private VulkanLegacyRendering.DescriptorPools atomplus$descriptorPools;
 
     @Override
@@ -121,7 +121,7 @@ public abstract class MixinVulkanLegacyEncoder implements VulkanLegacyRendering.
             this.atomplus$descriptorPools.retire();
         }
     }
-    //?}
+    *///?}
 
     @Inject(method = "destroy", at = @At("HEAD"))
     private void atomplus$endOpenCommandBuffer(CallbackInfo ci) {
@@ -136,13 +136,13 @@ public abstract class MixinVulkanLegacyEncoder implements VulkanLegacyRendering.
     }
 
     //? if < 26.4 {
-    @Inject(method = "destroy", at = @At(value = "INVOKE", target = "Lorg/lwjgl/vulkan/VK12;vkDestroySemaphore(Lorg/lwjgl/vulkan/VkDevice;JLorg/lwjgl/vulkan/VkAllocationCallbacks;)V"))
+    /*@Inject(method = "destroy", at = @At(value = "INVOKE", target = "Lorg/lwjgl/vulkan/VK12;vkDestroySemaphore(Lorg/lwjgl/vulkan/VkDevice;JLorg/lwjgl/vulkan/VkAllocationCallbacks;)V"))
     private void atomplus$destroyDescriptorPools(CallbackInfo ci) {
         if (this.atomplus$descriptorPools != null) {
             this.atomplus$descriptorPools.destroy();
         }
     }
-    //?}
+    *///?}
 
     @WrapOperation(
         method = "memoryBarrier(Lorg/lwjgl/vulkan/VkCommandBuffer;Lorg/lwjgl/system/MemoryStack;)V",

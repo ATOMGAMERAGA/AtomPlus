@@ -3,7 +3,7 @@ package dev.atomvyn.atomplus.mixin.client.perf.opengl;
 //? if >= 1.21.8 && < 26.2 {
 /*import com.mojang.renderpearl.backend.opengl.GlBuffer;
 import com.mojang.renderpearl.backend.opengl.GlStateManager;
-import com.mojang.renderpearl.api.vertex.VertexFormat;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import org.lwjgl.opengl.GL15;
 import dev.atomvyn.atomplus.client.perf.ImmediateDrawRing;
 import dev.atomvyn.atomplus.mixin.client.perf.GlBufferAccessor;

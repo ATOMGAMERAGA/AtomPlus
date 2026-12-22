@@ -2,6 +2,7 @@ package dev.atomvyn.atomplus.mixin.client.perf.sodium;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import net.caffeinemc.mods.sodium.api.math.MatrixHelper;
 import net.caffeinemc.mods.sodium.api.util.NormI8;
 import net.minecraft.core.Direction;
 import org.joml.Matrix3f;
@@ -29,7 +30,8 @@ public abstract class MixinCuboidNormals {
             atomplus$lastDirection = null;
             return NormI8.flipPacked(atomplus$lastNormal);
         }
-        int normal = original.call(matrix, skipNormalization, direction);
+        // Called directly: going through the operation boxes the arguments and the result for every normal
+        int normal = MatrixHelper.transformNormal(matrix, skipNormalization, direction);
         atomplus$lastDirection = direction;
         atomplus$lastNormal = normal;
         return normal;

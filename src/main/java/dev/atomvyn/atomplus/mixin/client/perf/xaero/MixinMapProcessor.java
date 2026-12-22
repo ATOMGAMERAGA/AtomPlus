@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.xaero;
 
 //? if xaeroworldmap {
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+/*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.atomvyn.atomplus.client.AtomPlusToggles;
@@ -36,4 +36,4 @@ public class MixinMapProcessor {
         atomplus$gate.endPass();
     }
 }
-//?}
+*///?}

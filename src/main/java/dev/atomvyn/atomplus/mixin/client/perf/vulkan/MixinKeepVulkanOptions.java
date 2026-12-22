@@ -42,10 +42,10 @@ public abstract class MixinKeepVulkanOptions {
         if (version < EarlyVulkan.BACKEND_FIX_VERSION)
             return true;
         //? if >= 26.4 {
-        /*return version < EarlyVulkan.FORCE_DEFAULT_FIX_VERSION && backend.contains("vulkan");
-        *///?} else {
-        return false;
-        //?}
+        return version < EarlyVulkan.FORCE_DEFAULT_FIX_VERSION && backend.contains("vulkan");
+        //?} else {
+        /*return false;
+        *///?}
     }
 
     @Unique

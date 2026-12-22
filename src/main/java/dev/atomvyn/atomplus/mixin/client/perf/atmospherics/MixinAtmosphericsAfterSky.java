@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.atmospherics;
 
 //? if >= 26.4 {
-/*import com.bawnorton.mixinsquared.TargetHandler;
+import com.bawnorton.mixinsquared.TargetHandler;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -38,8 +38,8 @@ public class MixinAtmosphericsAfterSky {
         }
     }
 }
-*///?} else if >= 26.3 {
-import com.bawnorton.mixinsquared.TargetHandler;
+//?} else if >= 26.3 {
+/*import com.bawnorton.mixinsquared.TargetHandler;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -98,4 +98,4 @@ public class MixinAtmosphericsAfterSky {
         }
     }
 }
-//?}
+*///?}

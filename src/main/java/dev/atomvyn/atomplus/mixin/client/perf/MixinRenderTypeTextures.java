@@ -15,17 +15,17 @@ import com.mojang.renderpearl.api.textures.GpuTextureView;
 //? if >= 26.2
 import dev.atomvyn.atomplus.client.perf.TextureList;
 //? if < 26.4
-import dev.atomvyn.atomplus.client.perf.TextureManagerVersion;
+//import dev.atomvyn.atomplus.client.perf.TextureManagerVersion;
 import java.util.List;
 import java.util.Map;
 //? if >= 26.2
 import net.minecraft.client.renderer.rendertype.PreparedRenderType;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 //? if >= 26.4 {
-/*import net.minecraft.client.renderer.texture.TextureHandle;
-*///?} else {
-import net.minecraft.client.renderer.texture.AbstractTexture;
-//?}
+import net.minecraft.client.renderer.texture.TextureHandle;
+//?} else {
+/*import net.minecraft.client.renderer.texture.AbstractTexture;
+*///?}
 import net.minecraft.client.renderer.texture.TextureManager;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -57,7 +57,7 @@ public abstract class MixinRenderTypeTextures {
     private RenderSetupBindingAccessor[] atomplus$bindings;
 
     //? if < 26.4 {
-    @Unique
+    /*@Unique
     private AbstractTexture[] atomplus$textures;
 
     @Unique
@@ -65,7 +65,7 @@ public abstract class MixinRenderTypeTextures {
 
     @Unique
     private int atomplus$texturesVersion;
-    //?}
+    *///?}
 
     //? if >= 26.2 {
     @WrapMethod(method = "prepareTextures")
@@ -107,7 +107,7 @@ public abstract class MixinRenderTypeTextures {
     }
 
     //? if < 26.4 {
-    @Unique
+    /*@Unique
     private AbstractTexture[] atomplus$resolve(TextureManager textureManager) {
         TextureManagerVersion version = (TextureManagerVersion) textureManager;
         AbstractTexture[] textures = this.atomplus$textures;
@@ -126,7 +126,7 @@ public abstract class MixinRenderTypeTextures {
 
         return textures;
     }
-    //?}
+    *///?}
 
     //? if >= 26.2 {
     @Unique
@@ -143,7 +143,7 @@ public abstract class MixinRenderTypeTextures {
             return false;
 
         //? if >= 26.4 {
-        /*// Handles are replaced on every resource reload, so they are looked up each time instead of cached.
+        // Handles are replaced on every resource reload, so they are looked up each time instead of cached.
         for (int binding = 0; binding < this.atomplus$names.length; binding++) {
             TextureHandle texture = textureManager.getTexture(this.atomplus$bindings[binding].atomplus$location());
             GpuSampler samplerOverride = this.atomplus$bindings[binding].atomplus$sampler().get();
@@ -151,8 +151,8 @@ public abstract class MixinRenderTypeTextures {
             if (!atomplus$same(prepared.get(index++), this.atomplus$names[binding], texture.textureView(), samplerOverride != null ? samplerOverride : texture.sampler()))
                 return false;
         }
-        *///?} else {
-        AbstractTexture[] textures = this.atomplus$resolve(textureManager);
+        //?} else {
+        /*AbstractTexture[] textures = this.atomplus$resolve(textureManager);
 
         for (int binding = 0; binding < this.atomplus$names.length; binding++) {
             AbstractTexture texture = textures[binding];
@@ -161,7 +161,7 @@ public abstract class MixinRenderTypeTextures {
             if (!atomplus$same(prepared.get(index++), this.atomplus$names[binding], texture.getTextureView(), samplerOverride != null ? samplerOverride : texture.getSampler()))
                 return false;
         }
-        //?}
+        *///?}
 
         return true;
     }

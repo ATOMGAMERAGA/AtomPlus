@@ -24,9 +24,9 @@ import java.util.function.Supplier;
 import org.jspecify.annotations.Nullable;
 import org.lwjgl.PointerBuffer;
 //? if >= 26.4 {
-/*import com.mojang.renderpearl.api.pipeline.RenderPassLayout;
+import com.mojang.renderpearl.api.pipeline.RenderPassLayout;
 import net.minecraft.client.renderer.RenderPassLayouts;
-*///?}
+//?}
 
 final class ReopenedMainPass implements RenderPass, TextureList.Binder {
 
@@ -36,9 +36,9 @@ final class ReopenedMainPass implements RenderPass, TextureList.Binder {
     private @Nullable RenderPass real;
     private int @Nullable [] scissor;
     //? if >= 26.4 {
-    /*private int @Nullable [] viewport;
+    private int @Nullable [] viewport;
     private int subpass;
-    *///?}
+    //?}
     private boolean closed;
 
     ReopenedMainPass(RenderTarget target, @Nullable Consumer<RenderPass> setup) {
@@ -70,12 +70,12 @@ final class ReopenedMainPass implements RenderPass, TextureList.Binder {
             throw new IllegalStateException("Can't use a closed render pass");
 
         //? if >= 26.4 {
-        /*open = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Main", RenderPassLayouts.COLOR_DEPTH, this.target.getColorTextureView(), Optional.empty(), this.target.getDepthTextureView(), OptionalDouble.empty());
+        open = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Main", RenderPassLayouts.COLOR_DEPTH, this.target.getColorTextureView(), Optional.empty(), this.target.getDepthTextureView(), OptionalDouble.empty());
 
         for (int i = 0; i < this.subpass; i++)
             open.nextSubpass();
-        *///?} else
-        open = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Main", this.target.getColorTextureView(), Optional.empty(), this.target.getDepthTextureView(), OptionalDouble.empty());
+        //?} else
+        //open = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Main", this.target.getColorTextureView(), Optional.empty(), this.target.getDepthTextureView(), OptionalDouble.empty());
 
         RenderSystem.bindDefaultUniforms(open);
 
@@ -86,9 +86,9 @@ final class ReopenedMainPass implements RenderPass, TextureList.Binder {
             open.pushDebugGroup(group);
 
         //? if >= 26.4 {
-        /*if (this.viewport != null)
+        if (this.viewport != null)
             open.setViewport(this.viewport[0], this.viewport[1], this.viewport[2], this.viewport[3]);
-        *///?}
+        //?}
 
         if (this.scissor != null)
             open.enableScissor(this.scissor[0], this.scissor[1], this.scissor[2], this.scissor[3]);
@@ -104,7 +104,7 @@ final class ReopenedMainPass implements RenderPass, TextureList.Binder {
     }
 
     //? if >= 26.4 {
-    /*@Override
+    @Override
     public RenderPassLayout layout() {
         return RenderPassLayouts.COLOR_DEPTH;
     }
@@ -130,7 +130,7 @@ final class ReopenedMainPass implements RenderPass, TextureList.Binder {
         this.viewport = new int[]{x, y, width, height};
         this.real().setViewport(x, y, width, height);
     }
-    *///?}
+    //?}
 
     @Override
     public void pushDebugGroup(Supplier<String> label) {
@@ -224,16 +224,16 @@ final class ReopenedMainPass implements RenderPass, TextureList.Binder {
     }
 
     //? if >= 26.4 {
-    /*@Override
+    @Override
     public <T> void drawMultipleIndexed(Collection<Draw<T>> draws, Collection<String> dynamicUniforms, T uniformArgument) {
         this.real().drawMultipleIndexed(draws, dynamicUniforms, uniformArgument);
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public <T> void drawMultipleIndexed(Collection<Draw<T>> draws, @Nullable GpuBuffer defaultIndexBuffer, @Nullable IndexType defaultIndexType, Collection<String> dynamicUniforms, T uniformArgument) {
         this.real().drawMultipleIndexed(draws, defaultIndexBuffer, defaultIndexType, dynamicUniforms, uniformArgument);
     }
-    //?}
+    *///?}
 
     @Override
     public void draw(int vertexCount, int instanceCount, int firstVertex, int firstInstance) {

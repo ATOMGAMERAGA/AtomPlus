@@ -3,7 +3,7 @@ package dev.atomvyn.atomplus.mixin.client.perf.opengl;
 //? if >= 1.21.11 {
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 //? if >= 26.4
-//import com.mojang.renderpearl.backend.opengl.GlStateManager;
+import com.mojang.renderpearl.backend.opengl.GlStateManager;
 import dev.atomvyn.atomplus.client.AtomPlusToggles;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -29,11 +29,11 @@ public abstract class MixinGlLazyFramebufferUnbind {
             *///?}
             "clearDepthTexture(Lcom/mojang/renderpearl/api/textures/GpuTexture;D)V",
             //? if >= 26.4 {
-            /*"copyTextureToBuffer(Lcom/mojang/renderpearl/api/textures/GpuTexture;Lcom/mojang/renderpearl/api/buffers/GpuBuffer;JIIIII)V",
-            *///?} else if >= 26.3 {
-            "clearColorAndDepthTextures(Lcom/mojang/renderpearl/api/textures/GpuTexture;Lorg/joml/Vector4fc;Lcom/mojang/renderpearl/api/textures/GpuTexture;DIIIII)V",
+            "copyTextureToBuffer(Lcom/mojang/renderpearl/api/textures/GpuTexture;Lcom/mojang/renderpearl/api/buffers/GpuBuffer;JIIIII)V",
+            //?} else if >= 26.3 {
+            /*"clearColorAndDepthTextures(Lcom/mojang/renderpearl/api/textures/GpuTexture;Lorg/joml/Vector4fc;Lcom/mojang/renderpearl/api/textures/GpuTexture;DIIIII)V",
             "copyTextureToBuffer(Lcom/mojang/renderpearl/api/textures/GpuTexture;Lcom/mojang/renderpearl/api/buffers/GpuBuffer;JLjava/lang/Runnable;IIIII)V",
-            //?} else if >= 26.2 {
+            *///?} else if >= 26.2 {
             /*"clearColorAndDepthTextures(Lcom/mojang/renderpearl/api/textures/GpuTexture;Lorg/joml/Vector4fc;Lcom/mojang/renderpearl/api/textures/GpuTexture;DIIII)V",
             "copyTextureToBuffer(Lcom/mojang/renderpearl/api/textures/GpuTexture;Lcom/mojang/renderpearl/api/buffers/GpuBuffer;JLjava/lang/Runnable;IIIII)V",
             *///?} else {
@@ -43,7 +43,7 @@ public abstract class MixinGlLazyFramebufferUnbind {
         at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/opengl/GlStateManager;_glBindFramebuffer(II)V"),
         require = 0
     )
-    private boolean atomplus$skipUnbind(/*? if >= 26.4 {*//*GlStateManager stateManager, *//*?}*/int target, int framebuffer) {
+    private boolean atomplus$skipUnbind(/*? if >= 26.4 {*/GlStateManager stateManager, /*?}*/int target, int framebuffer) {
         return framebuffer != 0 || !AtomPlusToggles.glLazyFramebufferUnbind;
     }
 }

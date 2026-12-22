@@ -13,8 +13,11 @@ import net.minecraft.client.renderer.state.level.QuadParticleRenderState;
 import dev.atomvyn.atomplus.mixin.client.perf.QuadParticleRenderStateAccessor;
 import dev.atomvyn.atomplus.mixin.client.perf.QuadParticleStorageAccessor;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import java.util.Arrays;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.ForkJoinWorkerThread;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -32,8 +35,43 @@ public final class ParticleParallelExtract {
 
     /** Slices to cut this many particles into, the render thread's own included; below 2 extraction stays on the render thread. */
     public static int tasks(int particles) {
-        return Math.min(particles / MIN_PER_TASK, WORKERS + 1);
+        int tasks = Math.min(particles / MIN_PER_TASK, WORKERS + 1);
+        //? if >= 26.1 {
+        if (tasks >= 2 && !StorageLayout.VANILLA)
+            return 1;
+        //?}
+        return tasks;
     }
+
+    //? if >= 26.1 {
+    /**
+     * {@link #append} copies and grows the arrays vanilla has. A mod that keeps its own data per particle in the storage,
+     * as Iris does with particle ids, would be left with missing entries and an array that is too short.
+     */
+    private static final class StorageLayout {
+        static final boolean VANILLA = isVanilla();
+
+        private static boolean isVanilla() {
+            try {
+                Class<?> storage = Class.forName(QuadParticleRenderState.class.getName() + "$Storage", false, QuadParticleRenderState.class.getClassLoader());
+                return hasOnlyVanillaFields(storage);
+            } catch (ClassNotFoundException | LinkageError e) {
+                return false;
+            }
+        }
+    }
+
+    static boolean hasOnlyVanillaFields(Class<?> storage) {
+        for (Field field : storage.getDeclaredFields()) {
+            String name = field.getName();
+            if (!Modifier.isStatic(field.getModifiers()) && !name.startsWith("atomplus$") && !VANILLA_FIELDS.contains(name))
+                return false;
+        }
+        return true;
+    }
+
+    private static final Set<String> VANILLA_FIELDS = Set.of("capacity", "floatValues", "intValues", "currentParticleIndex");
+    //?}
 
     public static int chunks(int particles) {
         return Math.max(2, Math.min(particles / CHUNK, MAX_CHUNKS));

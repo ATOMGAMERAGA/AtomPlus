@@ -15,7 +15,7 @@ import java.nio.ByteBuffer;
 import java.util.Map;
 import java.util.OptionalInt;
 import java.util.WeakHashMap;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 
 public final class XaeroVulkan {
   private static final Map<GpuBuffer, GpuFence> PENDING_DOWNLOADS = new WeakHashMap<>();

@@ -13,6 +13,7 @@ import net.caffeinemc.mods.sodium.client.render.immediate.model.EntityRenderer;
 import net.caffeinemc.mods.sodium.client.render.immediate.model.ModelCuboid;
 import net.minecraft.client.model.geom.ModelPart;
 import dev.atomvyn.atomplus.client.AtomPlusToggles;
+import dev.atomvyn.atomplus.client.perf.ModelPartChildren;
 import dev.atomvyn.atomplus.client.perf.SodiumModelParts;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -53,7 +54,7 @@ public abstract class MixinModelCubeWrites {
             return cubes;
         }
         //~ if >= 26.4 'tryOf(' -> 'sodium$tryOf('
-        VertexBufferWriter writer = VertexBufferWriter.tryOf(builder/*? if < 1.21.4 {*//*, EntityVertex.FORMAT*//*?}*/);
+        VertexBufferWriter writer = VertexBufferWriter.sodium$tryOf(builder/*? if < 1.21.4 {*//*, EntityVertex.FORMAT*//*?}*/);
         if (writer == null) {
             return cubes;
         }
@@ -82,12 +83,12 @@ public abstract class MixinModelCubeWrites {
                                                                    @Local(argsOnly = true, ordinal = 0) int lightCoords,
                                                                    @Local(argsOnly = true, ordinal = 1) int overlayCoords,
                                                                    @Local(argsOnly = true, ordinal = 2) int color) {
-        if (!SodiumModelParts.CHILD_ARRAYS || this.children.getClass() != Object2ObjectArrayMap.class) {
+        if (!ModelPartChildren.AVAILABLE || this.children.getClass() != Object2ObjectArrayMap.class) {
             return values;
         }
         Object2ObjectArrayMap<?, ?> map = (Object2ObjectArrayMap<?, ?>) this.children;
-        Object[] parts = SodiumModelParts.values(map);
-        int size = SodiumModelParts.size(map);
+        Object[] parts = ModelPartChildren.values(map);
+        int size = ModelPartChildren.size(map);
         boolean fast = AtomPlusToggles.modelFastChildren;
         for (int i = 0; i < size; i++) {
             if (fast) {
@@ -109,7 +110,7 @@ public abstract class MixinModelCubeWrites {
     private static void atomplus$renderChild(ModelPart part, PoseStack poseStack, VertexConsumer buffer, int lightCoords, int overlayCoords, int color) {
         MixinModelCubeWrites self = (MixinModelCubeWrites) (Object) part;
         Map<String, ModelPart> children = self.children;
-        if (part.getClass() != ModelPart.class || children.getClass() != Object2ObjectArrayMap.class || SodiumModelParts.hasInjectedMesh(part)) {
+        if (part.getClass() != ModelPart.class || children.getClass() != Object2ObjectArrayMap.class || ModelPartChildren.hasInjectedMesh(part)) {
             part.render(poseStack, buffer, lightCoords, overlayCoords, color);
             return;
         }
@@ -127,8 +128,8 @@ public abstract class MixinModelCubeWrites {
             self.compile(poseStack.last(), buffer, lightCoords, overlayCoords, color);
         }
         Object2ObjectArrayMap<?, ?> map = (Object2ObjectArrayMap<?, ?>) children;
-        Object[] parts = SodiumModelParts.values(map);
-        for (int i = 0, size = SodiumModelParts.size(map); i < size; i++) {
+        Object[] parts = ModelPartChildren.values(map);
+        for (int i = 0, size = ModelPartChildren.size(map); i < size; i++) {
             atomplus$renderChild((ModelPart) parts[i], poseStack, buffer, lightCoords, overlayCoords, color);
         }
         if (!identity) {

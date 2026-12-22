@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.atmospherics;
 
 //? if >= 1.21.5 {
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SkyRenderer;
 import dev.atomvyn.atomplus.client.perf.SkyFarPlane;
