@@ -112,6 +112,11 @@ public final class GpuWaitMeter {
         failures = Math.min(failures + 1, MAX_FAILURES);
     }
 
+    /** Adds a wait that not every frame has, so it leaves closing the window to {@link #endWait()}. */
+    public static void addWait(long nanos) {
+        waited += nanos;
+    }
+
     public static void addCullFrame(long nanos, boolean tested, boolean hiding) {
         culled += nanos;
         cullingRan = true;

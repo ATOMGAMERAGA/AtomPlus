@@ -8,8 +8,9 @@ import com.mojang.renderpearl.backend.vulkan.VulkanQueue;
 /*import dev.atomvyn.atomplus.vulkan.VulkanQueue;
 import dev.atomvyn.atomplus.vulkan.compat.GpuDeviceLossException;
 import dev.atomvyn.atomplus.vulkan.compat.GpuSurface;
-import net.minecraft.client.Minecraft;
 *///?}
+import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.Minecraft;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.vulkan.KHRSwapchain;
 import org.lwjgl.vulkan.VkPresentInfoKHR;
@@ -163,7 +164,10 @@ public final class PresentThread {
             VulkanHooks.beforePresent(queue, presentInfo, stack);
 
             long start = GpuProfileFlag.ENABLED ? GpuProfiler.presentStart() : 0L;
+            long waitStart = System.nanoTime();
             int result = KHRSwapchain.vkQueuePresentKHR(queue, presentInfo);
+
+            countWait(waitStart);
 
             if (GpuProfileFlag.ENABLED)
                 GpuProfiler.presentWait(start, true, handedFrame);
@@ -209,6 +213,10 @@ public final class PresentThread {
         if (Thread.currentThread() == worker)
             return;
 
+        if (job == null)
+            return;
+
+        long waitStart = System.nanoTime();
         int spins = 0;
 
         while (job != null) {
@@ -225,6 +233,14 @@ public final class PresentThread {
 
             waiting = null;
         }
+
+        countWait(waitStart);
+    }
+
+    // Some drivers wait for the GPU inside the present call instead of at the submit semaphore
+    private static void countWait(long start) {
+        if (RenderSystem.isOnRenderThread() && !Minecraft.getInstance().options.enableVsync().get())
+            GpuWaitMeter.addWait(System.nanoTime() - start);
     }
 
     public static void stop() {

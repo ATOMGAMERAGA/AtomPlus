@@ -5,6 +5,7 @@
 - Vulkan: reuse descriptor sets within a frame. 26.4 allocates and writes a new set for every binding change.
 - Create and clear the full-screen water mask only while a boat is in view, instead of every frame.
 - Skip entities and block entities such as chests that are fully hidden behind terrain.
+- Vulkan: count the time a driver waits for the GPU inside the present call, so chunk occlusion culling also turns on there.
 - Stop allocating objects for every model normal.
 - Add settings for the new features: `entityOcclusionCulling`, `descriptorSetReuse` and `waterMaskOnDemand`.
 
