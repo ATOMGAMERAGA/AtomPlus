@@ -79,6 +79,15 @@ public class AtomPlusToggles {
     public static boolean particleParallelExtract = true;
     @Switch(title = "Direct Model Part Rendering", description = "Renders an entity model's child parts directly instead of through each part's full render call.")
     public static boolean modelFastChildren = true;
+    //? if >= 26.4
+    @Switch(title = "Direct Model Vertices", description = "Without Sodium, writes entity model and item vertices straight into the vertex buffer instead of through a call per vertex.")
+    public static boolean directModelVertices = true;
+    //? if >= 26.4
+    @Switch(title = "Vulkan Descriptor Set Reuse", description = "On Vulkan, binds a descriptor set already written this frame again when a draw uses the same buffers and textures, instead of allocating and writing a new one.")
+    public static boolean descriptorSetReuse = true;
+    //? if >= 26.4
+    @Switch(title = "Water Mask On Demand", description = "Creates and clears the full-screen mask that keeps water out of boats only while a boat is in view.")
+    public static boolean waterMaskOnDemand = true;
     @Switch(title = "Synced Data Copies", description = "Reads entity flags, custom names and display view ranges from plain copies instead of the synced entity data table.")
     public static boolean syncedDataCopies = true;
     @Switch(title = "Parallel Block State Caches", description = "Builds the shape and light caches of all block states on all cores at startup.")

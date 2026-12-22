@@ -32,7 +32,7 @@ import java.util.function.BiConsumer;
 /*import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.renderpearl.backend.vulkan.VulkanRenderPass;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
@@ -130,10 +130,10 @@ public abstract class MixinFrontendRenderPassUniforms implements TextureList.Bin
     private void atomplus$inline$skipRebind(CompiledRenderPipeline pipeline, Operation<Void> original) {
         boolean tracked = this.atomplus$tracksBackend();
         //? if >= 26.4 {
-        /*// nextSubpass unbinds the pipeline, so the next subpass binds it again
+        // nextSubpass unbinds the pipeline, so the next subpass binds it again
         if (tracked && pipeline != null && pipeline == this.atomplus$requestedPipeline && pipeline == this.boundPipeline) {
-        *///?} else
-        if (tracked && pipeline != null && pipeline == this.atomplus$requestedPipeline) {
+        //?} else
+        //if (tracked && pipeline != null && pipeline == this.atomplus$requestedPipeline) {
             this.constantsPushed = false;
             return;
         }
@@ -151,12 +151,12 @@ public abstract class MixinFrontendRenderPassUniforms implements TextureList.Bin
     }
 
     //? if < 26.4 {
-    // ordinal 2 is the attachment loop bound; returning 0 skips re-validating a pipeline already checked in this pass
+    /*// ordinal 2 is the attachment loop bound; returning 0 skips re-validating a pipeline already checked in this pass
     @ModifyExpressionValue(method = "setPipeline", at = @At(value = "INVOKE", target = "Ljava/util/List;size()I", ordinal = 2))
     private int atomplus$skipValidatedAttachments(int attachments, CompiledRenderPipeline pipeline) {
         return this.atomplus$tracksBackend() && ((PipelineUniforms) pipeline).atomplus$validatedPass() == this.atomplus$pass() ? 0 : attachments;
     }
-    //?}
+    *///?}
 
     @WrapOperation(method = "setPipeline", at = @At(value = "INVOKE", target = "Ljava/util/HashMap;forEach(Ljava/util/function/BiConsumer;)V"))
     private void atomplus$applyPipelineUniforms(HashMap<String, Object> uniforms, BiConsumer<String, Object> action, Operation<Void> original,

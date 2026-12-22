@@ -19,10 +19,10 @@ import org.joml.Vector4fc;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.vulkan.VkCommandBuffer;
 //? if < 26.4 {
-import org.lwjgl.vulkan.VkRect2D;
+/*import org.lwjgl.vulkan.VkRect2D;
 import org.lwjgl.vulkan.VkRenderingInfo;
 import dev.atomvyn.atomplus.client.perf.VulkanLegacyRendering;
-//?}
+*///?}
 import dev.atomvyn.atomplus.client.perf.VulkanDeferral;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -134,7 +134,7 @@ public abstract class MixinVulkanDeferral implements VulkanDeferral.Host {
     }
 
     //? if < 26.4 {
-    @Override
+    /*@Override
     public boolean atomplus$dynamicRendering() {
         return ((VulkanLegacyRendering.Device) this.device).atomplus$dynamicRendering();
     }
@@ -143,7 +143,7 @@ public abstract class MixinVulkanDeferral implements VulkanDeferral.Host {
     public void atomplus$beginLegacyRenderPass(MemoryStack stack, RenderPassDescriptor descriptor, VkRect2D renderArea) {
         VulkanLegacyRendering.beginRenderPass(this.device, (VulkanCommandEncoder) (Object) this, this.currentCommandBuffer, descriptor, renderArea);
     }
-    //?}
+    *///?}
 
     @Inject(method = "commandBuffer", at = @At("HEAD"))
     private void atomplus$flushBeforeCommand(CallbackInfoReturnable<VkCommandBuffer> cir) {
@@ -206,14 +206,14 @@ public abstract class MixinVulkanDeferral implements VulkanDeferral.Host {
     }
 
     //? if < 26.4 {
-    @WrapOperation(method = "createRenderPass", at = @At(value = "INVOKE", target = "Lorg/lwjgl/vulkan/KHRDynamicRendering;vkCmdBeginRenderingKHR(Lorg/lwjgl/vulkan/VkCommandBuffer;Lorg/lwjgl/vulkan/VkRenderingInfo;)V"))
+    /*@WrapOperation(method = "createRenderPass", at = @At(value = "INVOKE", target = "Lorg/lwjgl/vulkan/KHRDynamicRendering;vkCmdBeginRenderingKHR(Lorg/lwjgl/vulkan/VkCommandBuffer;Lorg/lwjgl/vulkan/VkRenderingInfo;)V"))
     private void atomplus$attachmentLayouts(VkCommandBuffer commandBuffer, VkRenderingInfo renderingInfo, Operation<Void> original, RenderPassDescriptor descriptor) {
         if (this.atomplus$dynamicRendering()) {
             this.atomplus$deferral.beginRendering(commandBuffer, renderingInfo, descriptor);
         }
         original.call(commandBuffer, renderingInfo);
     }
-    //?}
+    *///?}
 
     @Inject(method = "createRenderPass", at = @At("RETURN"))
     private void atomplus$rememberDescriptor(RenderPassDescriptor descriptor, CallbackInfoReturnable<RenderPassBackend> cir) {

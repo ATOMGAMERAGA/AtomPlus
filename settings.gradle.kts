@@ -19,9 +19,9 @@ plugins {
 }
 
 stonecutter.create(rootProject) {
-    val mcVersions = listOf("26.3")
+    val mcVersions = listOf("26.4")
     versions(mcVersions.associateBy { "$it-fabric" })
-    vcsVersion = "26.3-fabric"
+    vcsVersion = "26.4-fabric"
 }
 
 rootProject.name = "AtomPlus"

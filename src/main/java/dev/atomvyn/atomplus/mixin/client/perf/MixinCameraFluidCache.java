@@ -2,7 +2,7 @@ package dev.atomvyn.atomplus.mixin.client.perf;
 
 // 26.4 computes the camera fog type once per frame itself
 //? if < 26.4 {
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+/*import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.Projection;
 //?}
 import net.minecraft.core.BlockPos;
 //? if < 1.21.11
-/*import net.minecraft.world.level.BlockGetter;*/
+/^import net.minecraft.world.level.BlockGetter;^/
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.FogType;
 import net.minecraft.world.phys.Vec3;
@@ -27,7 +27,7 @@ public abstract class MixinCameraFluidCache {
     @Shadow
     private boolean initialized;
     @Shadow
-    private /*? if >= 1.21.11 {*/Level/*?} else {*//*BlockGetter*//*?}*/ level;
+    private /^? if >= 1.21.11 {^/Level/^?} else {^//^BlockGetter^//^?}^/ level;
     @Shadow
     private Vec3 position;
     @Shadow
@@ -58,7 +58,7 @@ public abstract class MixinCameraFluidCache {
     @Unique
     private boolean atomplus$fluidInitialized;
     @Unique
-    private /*? if >= 1.21.11 {*/Level/*?} else {*//*BlockGetter*//*?}*/ atomplus$fluidLevel;
+    private /^? if >= 1.21.11 {^/Level/^?} else {^//^BlockGetter^//^?}^/ atomplus$fluidLevel;
     @Unique
     private Vec3 atomplus$fluidPosition;
     @Unique
@@ -91,12 +91,12 @@ public abstract class MixinCameraFluidCache {
         float zNear = this.projection.zNear();
         int fov = this.minecraft.options.fov().get();
         //?} else {
-        /*Minecraft minecraft = Minecraft.getInstance();
+        /^Minecraft minecraft = Minecraft.getInstance();
         float width = minecraft.getWindow().getWidth();
         float height = minecraft.getWindow().getHeight();
         float zNear = 0.05F;
         int fov = minecraft.options.fov().get();
-        *///?}
+        ^///?}
         if (this.atomplus$fluidFrame == frame
             && this.atomplus$fluidTick == tick
             && this.atomplus$fluidInitialized == this.initialized
@@ -130,4 +130,4 @@ public abstract class MixinCameraFluidCache {
         return fluid;
     }
 }
-//?}
+*///?}

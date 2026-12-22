@@ -21,11 +21,11 @@ import dev.atomvyn.atomplus.client.perf.GpuWaitMeter;
 import dev.atomvyn.atomplus.client.perf.MainPassSwap;
 //?}
 //? if >= 26.4 {
-/*import com.mojang.renderpearl.api.textures.FilterMode;
+import com.mojang.renderpearl.api.textures.FilterMode;
 import net.minecraft.client.renderer.LevelTargetBundle;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Shadow;
-*///?}
+//?}
 //? if < 26.3 {
 /*import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -34,11 +34,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = LevelRenderer.class, priority = 900)
 public abstract class MixinOcclusionDepthCapture {
     //? if >= 26.4 {
-    /*@Shadow
+    @Shadow
     @Final
     private LevelTargetBundle targets;
 
-    *///?}
+    //?}
     //? if >= 26.3 {
     @WrapOperation(method = "executeSolid", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;executeSolid(Lcom/mojang/renderpearl/api/commands/RenderPass;)V"))
     private void atomplus$captureOpaqueDepth(FeatureRenderDispatcher.PreparedFrame frame, RenderPass pass, Operation<Void> original) {
@@ -63,23 +63,23 @@ public abstract class MixinOcclusionDepthCapture {
         long reopen = System.nanoTime();
 
         //? if >= 26.4 {
-        /*RenderPass features = MainPassSwap.reopen(pass, mainTarget, reopened -> reopened.setUniform("WaterMaskSampler", this.targets.waterMask.get().getColorTextureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST)));
-        *///?} else
-        RenderPass features = MainPassSwap.reopen(pass, mainTarget, null);
+        RenderPass features = MainPassSwap.reopen(pass, mainTarget, reopened -> reopened.setUniform("WaterMaskSampler", this.targets.waterMask.get().getColorTextureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST)));
+        //?} else
+        //RenderPass features = MainPassSwap.reopen(pass, mainTarget, null);
 
         GpuWaitMeter.addCullCost(closed - start + System.nanoTime() - reopen);
         original.call(frame, features);
     }
 
     //? if >= 26.4 {
-    /*@WrapOperation(method = "lambda$addMainPass$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;executeSolid(Lnet/minecraft/client/renderer/chunk/ChunkSectionsToRender;Lnet/minecraft/client/renderer/chunk/ChunkSectionsToRender$ImprovedFogTextures;Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;Lcom/mojang/renderpearl/api/commands/RenderPass;Z)V"))
+    @WrapOperation(method = "lambda$addMainPass$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;executeSolid(Lnet/minecraft/client/renderer/chunk/ChunkSectionsToRender;Lnet/minecraft/client/renderer/chunk/ChunkSectionsToRender$ImprovedFogTextures;Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;Lcom/mojang/renderpearl/api/commands/RenderPass;Z)V"))
     private void atomplus$continueAfterCapture(LevelRenderer renderer, ChunkSectionsToRender sections, ChunkSectionsToRender.ImprovedFogTextures fogTextures, FeatureRenderDispatcher.PreparedFrame frame, RenderPass pass, boolean waterMask, Operation<Void> original, @Local LocalRef<RenderPass> mainPass) {
         original.call(renderer, sections, fogTextures, frame, pass, waterMask);
-    *///?} else {
-    @WrapOperation(method = "lambda$addMainPass$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;executeSolid(Lnet/minecraft/client/renderer/chunk/ChunkSectionsToRender;Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;Lcom/mojang/renderpearl/api/commands/RenderPass;)V"))
+    //?} else {
+    /*@WrapOperation(method = "lambda$addMainPass$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;executeSolid(Lnet/minecraft/client/renderer/chunk/ChunkSectionsToRender;Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;Lcom/mojang/renderpearl/api/commands/RenderPass;)V"))
     private void atomplus$continueAfterCapture(LevelRenderer renderer, ChunkSectionsToRender sections, FeatureRenderDispatcher.PreparedFrame frame, RenderPass pass, Operation<Void> original, @Local LocalRef<RenderPass> mainPass) {
         original.call(renderer, sections, frame, pass);
-    //?}
+    *///?}
 
         RenderPass reopened = MainPassSwap.take();
 

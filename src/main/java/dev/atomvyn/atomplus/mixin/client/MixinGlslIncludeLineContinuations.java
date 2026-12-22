@@ -2,9 +2,9 @@ package dev.atomvyn.atomplus.mixin.client;
 
 //? if >= 26.3 {
 //? if >= 26.4 {
-/*import com.mojang.blaze3d.pipeline.ShaderSource;
-*///?} else
-import com.mojang.renderpearl.api.pipeline.ShaderSource;
+import com.mojang.blaze3d.pipeline.ShaderSource;
+//?} else
+//import com.mojang.renderpearl.api.pipeline.ShaderSource;
 import dev.atomvyn.atomplus.client.GlslLines;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

@@ -1,5 +1,13 @@
 # AtomPlus
 
+## 1.0.3
+- Add a Minecraft 26.4 and 26.4.1 build for Fabric.
+- Vulkan: reuse descriptor sets within a frame. 26.4 allocates and writes a new set for every binding change.
+- Create and clear the full-screen water mask only while a boat is in view, instead of every frame.
+- Without Sodium: write entity model and item vertices straight into the vertex buffer, and walk model parts without iterators.
+- With Sodium: stop allocating objects for every model normal.
+- Add settings for the new features: `descriptorSetReuse`, `waterMaskOnDemand` and `directModelVertices`.
+
 ## 1.0.2
 - Add a Minecraft 26.3 build for Fabric.
 - Keep the same performance features, JSON settings and popup-free behavior as the 26.2 build.

@@ -24,17 +24,17 @@ import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 /*import com.mojang.blaze3d.platform.DepthTestFunction;*/
 //? if >= 26.2
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 //? if >= 26.3
 import com.mojang.renderpearl.api.pipeline.ShaderType;
 //? if < 26.2
-/*import com.mojang.renderpearl.api.vertex.VertexFormat;*/
+/*import com.mojang.blaze3d.vertex.VertexFormat;*/
 import net.fabricmc.loader.api.FabricLoader;
 //? if >= 26.2
 import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.SkyRenderer;
 //? if >= 1.21.11 && < 26.2 {
-/*import net.minecraft.client.renderer.RenderPipelines;
+/*import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 *///?}
@@ -46,14 +46,14 @@ import net.minecraft.client.renderer.state.level.SkyRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.dimension.DimensionType;
 //? if >= 26.4
-//import org.joml.Vector4f;
+import org.joml.Vector4f;
 import dev.atomvyn.atomplus.mixin.AtomPlusMixinPlugin;
 //? if >= 1.21.11 && < 26.2
 /*import dev.atomvyn.atomplus.mixin.client.perf.RenderTypeInvoker;*/
 //? if >= 26.3 && < 26.4 {
-import dev.atomvyn.atomplus.mixin.client.perf.SkyRendererAccessor;
+/*import dev.atomvyn.atomplus.mixin.client.perf.SkyRendererAccessor;
 import org.slf4j.LoggerFactory;
-//?}
+*///?}
 
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
@@ -61,7 +61,7 @@ import java.lang.invoke.MethodType;
 //? if >= 26.1 && < 26.2
 /*import java.lang.reflect.Method;*/
 //? if >= 26.3 && < 26.4
-import java.util.ArrayList;
+//import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
@@ -82,9 +82,9 @@ public final class SkyFarPlane {
     private static final String POSITION_TEX_COLOR_SHADER = "minecraft:shaders/core/position_tex_color.vsh";
     private static final String CIRRUS_MASK_SHADER = "cirrus:shaders/core/cirrus_cloud_mask.vsh";
     //? if >= 26.4 {
-    /*private static final String SKY_OCCLUDER_SHADER = "minecraft:shaders/core/sky_occluder.vsh";
+    private static final String SKY_OCCLUDER_SHADER = "minecraft:shaders/core/sky_occluder.vsh";
     private static final String SKY_OCCLUDER_POSITION = "gl_Position = vec4(position, NEAR_PLANE_DEPTH, 1.0);";
-    *///?}
+    //?}
     private static final Map<String, String> MOD_SHADERS = Map.of(
         "nuit:shaders/core/mono_color_skybox.vsh", POSITION,
         "nuit:shaders/core/textured_skybox.vsh", POSITION,
@@ -118,19 +118,19 @@ public final class SkyFarPlane {
     private static final String[] CIRRUS_HOOKS = {"atomplus$farCirrusPipeline", "atomplus$keepCirrusDepth"};
     private static final boolean ATMOSPHERICS = FabricLoader.getInstance().isModLoaded("atmospherics");
     //? if >= 26.4 {
-    /*private static final String[] ATMOSPHERICS_HOOKS = {
+    private static final String[] ATMOSPHERICS_HOOKS = {
         "atomplus$farAtmosphericsPipeline", "atomplus$farAtmosphericsDome", "atomplus$farAtmosphericsColoredStars",
         "atomplus$deferAtmosphericsSkyLayers", "atomplus$holdAtmosphericsHaze", "atomplus$holdAtmosphericsComets", "atomplus$farAtmosphericsCometPipeline"
     };
     private static final String ATMOSPHERICS_COMETS = "com.beash.atmospherics.render.TexturedComets";
-    *///?} else if >= 26.3 {
-    private static final String[] ATMOSPHERICS_HOOKS = {
+    //?} else if >= 26.3 {
+    /*private static final String[] ATMOSPHERICS_HOOKS = {
         "atomplus$farAtmosphericsPipeline", "atomplus$farAtmosphericsDome", "atomplus$farAtmosphericsColoredStars",
         "atomplus$deferAtmosphericsHaze", "atomplus$deferAtmosphericsComets", "atomplus$hostAtmosphericsHaze", "atomplus$keepAtmosphericsHazeHost",
         "atomplus$farAtmosphericsCometPipeline", "atomplus$hostAtmosphericsComets", "atomplus$keepAtmosphericsCometsHost"
     };
     private static final String ATMOSPHERICS_COMETS = "com.beash.atmospherics.render.TexturedComets";
-    //?} else if >= 26.2 {
+    *///?} else if >= 26.2 {
     /*private static final String[] ATMOSPHERICS_HOOKS = {"atomplus$farAtmosphericsPipeline"};
     *///?} else if >= 26.1 {
     /*private static final String[] ATMOSPHERICS_HOOKS = {"atomplus$farAtmosphericsHaze", "atomplus$farAtmosphericsComets"};
@@ -276,21 +276,21 @@ public final class SkyFarPlane {
     }
 
     //? if >= 26.4 {
-    /*private static Operation<Void> deferredSky;
+    private static Operation<Void> deferredSky;
     private static SkyRenderer deferredRenderer;
     private static SkyRenderState deferredState;
     private static Vector4f deferredFogColor;
     private static RenderPass hostPass;
     private static boolean holdLayers;
-    *///?} else if >= 26.3 {
-    private static Operation<Void> deferredSky;
+    //?} else if >= 26.3 {
+    /*private static Operation<Void> deferredSky;
     private static SkyRenderer deferredRenderer;
     private static GpuBufferSlice deferredFog;
     private static SkyRenderState deferredState;
     private static RenderPass hostPass;
     private static boolean loggedForeignTarget;
     private static final List<Runnable> AFTER_SKY = new ArrayList<>();
-    //?} else {
+    *///?} else {
     /*private static Runnable deferredSky;
     *///?}
     private static boolean drawing;
@@ -461,10 +461,10 @@ public final class SkyFarPlane {
             return OVERFLOW_SKY_POSITION;
         }
         //? if >= 26.4 {
-        /*if (SKY_OCCLUDER_SHADER.equals(id)) {
+        if (SKY_OCCLUDER_SHADER.equals(id)) {
             return SKY_OCCLUDER_POSITION;
         }
-        *///?}
+        //?}
         return MOD_SHADERS.get(id);
     }
 
@@ -492,10 +492,10 @@ public final class SkyFarPlane {
             return false;
         }
         //? if >= 26.4 {
-        /*if (!PATCHED.contains(SKY_OCCLUDER_SHADER)) {
+        if (!PATCHED.contains(SKY_OCCLUDER_SHADER)) {
             return false;
         }
-        *///?}
+        //?}
         return PATCHED.containsAll(SHADERS);
     }
 
@@ -598,7 +598,7 @@ public final class SkyFarPlane {
     }
 
     //? if >= 26.4 {
-    /*public static void defer(SkyRenderer renderer, SkyRenderState state, Vector4f fogColor, Operation<Void> sky) {
+    public static void defer(SkyRenderer renderer, SkyRenderState state, Vector4f fogColor, Operation<Void> sky) {
         deferredSky = sky;
         deferredRenderer = renderer;
         deferredState = state;
@@ -637,8 +637,8 @@ public final class SkyFarPlane {
         } catch (ClassNotFoundException ignored) {
         }
     }
-    *///?} else if >= 26.3 {
-    public static void defer(SkyRenderer renderer, GpuBufferSlice fog, SkyRenderState state, Operation<Void> sky) {
+    //?} else if >= 26.3 {
+    /*public static void defer(SkyRenderer renderer, GpuBufferSlice fog, SkyRenderState state, Operation<Void> sky) {
         deferredSky = sky;
         deferredRenderer = renderer;
         deferredFog = fog;
@@ -674,7 +674,7 @@ public final class SkyFarPlane {
         }
         return false;
     }
-    //?} else {
+    *///?} else {
     /*public static void defer(Runnable sky) {
         deferredSky = sky;
         DhLodDepth.skyDeferred();
@@ -690,7 +690,7 @@ public final class SkyFarPlane {
     //?} else
     //public static void drawDeferred() {
         //? if >= 26.4 {
-        /*Operation<Void> sky = deferredSky;
+        Operation<Void> sky = deferredSky;
         SkyRenderer renderer = deferredRenderer;
         SkyRenderState state = deferredState;
         Vector4f fogColor = deferredFogColor;
@@ -698,8 +698,8 @@ public final class SkyFarPlane {
         deferredRenderer = null;
         deferredState = null;
         deferredFogColor = null;
-        *///?} else if >= 26.3 {
-        Operation<Void> sky = deferredSky;
+        //?} else if >= 26.3 {
+        /*Operation<Void> sky = deferredSky;
         SkyRenderer renderer = deferredRenderer;
         GpuBufferSlice fog = deferredFog;
         SkyRenderState state = deferredState;
@@ -707,7 +707,7 @@ public final class SkyFarPlane {
         deferredRenderer = null;
         deferredFog = null;
         deferredState = null;
-        //?} else {
+        *///?} else {
         /*Runnable sky = deferredSky;
         deferredSky = null;
         *///?}
@@ -721,13 +721,13 @@ public final class SkyFarPlane {
         hostPass = host;
         try {
             //? if >= 26.4 {
-            /*sky.call(renderer, state, host, fogColor);
-            *///?} else if >= 26.3 {
-            sky.call(renderer, fog, state);
+            sky.call(renderer, state, host, fogColor);
+            //?} else if >= 26.3 {
+            /*sky.call(renderer, fog, state);
             for (Runnable layer : AFTER_SKY) {
                 layer.run();
             }
-            //?} else {
+            *///?} else {
             /*sky.run();
             *///?}
         } finally {
@@ -736,7 +736,7 @@ public final class SkyFarPlane {
             //? if >= 26.3
             hostPass = null;
             //? if >= 26.3 && < 26.4
-            AFTER_SKY.clear();
+            //AFTER_SKY.clear();
             RenderSystem.setShaderFog(mainFog);
         }
     }
@@ -772,7 +772,7 @@ public final class SkyFarPlane {
     }
 
     //? if >= 26.4 {
-    /*public static RenderPipeline far(SkyRenderer.SkyElement element, RenderPipeline vanilla) {
+    public static RenderPipeline far(SkyRenderer.SkyElement element, RenderPipeline vanilla) {
         return switch (element) {
             case SKY_DISC -> Pipelines.SKY;
             case SUNRISE_SUNSET -> Pipelines.SUNRISE_SUNSET;
@@ -782,6 +782,6 @@ public final class SkyFarPlane {
             case END_SKY -> vanilla;
         };
     }
-    *///?}
+    //?}
 }
 //?}

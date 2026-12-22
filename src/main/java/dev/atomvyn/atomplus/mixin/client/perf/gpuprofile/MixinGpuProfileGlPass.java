@@ -2,7 +2,7 @@ package dev.atomvyn.atomplus.mixin.client.perf.gpuprofile;
 
 //? if >= 1.21.5 && < 26.2 {
 /*import com.llamalad7.mixinextras.sugar.Local;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import dev.atomvyn.atomplus.client.perf.gpuprofile.GpuProfiler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

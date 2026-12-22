@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
 //? if >= 1.21.11 && < 26.4 {
-import dev.atomvyn.atomplus.client.perf.TextureManagerVersion;
+/*import dev.atomvyn.atomplus.client.perf.TextureManagerVersion;
 import net.minecraft.client.renderer.texture.TextureManager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -25,4 +25,4 @@ public abstract class MixinRenderTypeTexturesVersion implements TextureManagerVe
         return this.atomplus$version;
     }
 }
-//?}
+*///?}

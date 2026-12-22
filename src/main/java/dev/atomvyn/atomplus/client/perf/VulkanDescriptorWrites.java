@@ -1,6 +1,10 @@
 package dev.atomvyn.atomplus.client.perf;
 
 //? if >= 1.21.11 {
+//? if >= 26.4 {
+import com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline;
+import com.mojang.renderpearl.backend.vulkan.VulkanRenderPipeline;
+//?}
 //? if >= 26.2 {
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.backend.vulkan.VulkanCommandEncoder;
@@ -28,6 +32,8 @@ import org.lwjgl.vulkan.VkWriteDescriptorSet;
 import org.slf4j.Logger;
 
 import java.util.HashSet;
+//? if >= 26.4
+import java.util.List;
 import java.util.Set;
 
 public final class VulkanDescriptorWrites {
@@ -66,10 +72,14 @@ public final class VulkanDescriptorWrites {
     }
 
     public static void uniformBuffer(MemoryStack stack, long write, GpuBufferSlice slice) {
+        uniformBuffer(stack, write, ((VulkanGpuBuffer) slice.buffer()).vkBuffer(), slice.offset(), slice.length());
+    }
+
+    private static void uniformBuffer(MemoryStack stack, long write, long buffer, long offset, long length) {
         long info = stack.ncalloc(VkDescriptorBufferInfo.ALIGNOF, 1, VkDescriptorBufferInfo.SIZEOF);
-        VkDescriptorBufferInfo.nbuffer(info, ((VulkanGpuBuffer) slice.buffer()).vkBuffer());
-        VkDescriptorBufferInfo.noffset(info, slice.offset());
-        VkDescriptorBufferInfo.nrange(info, slice.length());
+        VkDescriptorBufferInfo.nbuffer(info, buffer);
+        VkDescriptorBufferInfo.noffset(info, offset);
+        VkDescriptorBufferInfo.nrange(info, length);
         VkWriteDescriptorSet.ndescriptorType(write, VK10.VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER);
         MemoryUtil.memPutAddress(write + VkWriteDescriptorSet.PBUFFERINFO, info);
     }
@@ -84,8 +94,12 @@ public final class VulkanDescriptorWrites {
     }
 
     public static void texelBuffer(MemoryStack stack, long write, GpuBufferSlice slice, int format, VulkanDevice device, VulkanCommandEncoder encoder) {
+        texelBuffer(stack, write, texelView(stack, slice, format, device, encoder));
+    }
+
+    private static void texelBuffer(MemoryStack stack, long write, long bufferView) {
         long view = stack.ncalloc(Long.BYTES, 1, Long.BYTES);
-        MemoryUtil.memPutLong(view, texelView(stack, slice, format, device, encoder));
+        MemoryUtil.memPutLong(view, bufferView);
         VkWriteDescriptorSet.ndescriptorType(write, VK10.VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER);
         MemoryUtil.memPutAddress(write + VkWriteDescriptorSet.PTEXELBUFFERVIEW, view);
     }
@@ -94,7 +108,48 @@ public final class VulkanDescriptorWrites {
         KHRPushDescriptor.nvkCmdPushDescriptorSetKHR(commandBuffer, VK10.VK_PIPELINE_BIND_POINT_GRAPHICS, pipelineLayout, 0, count, writes);
     }
 
-    private static long texelView(MemoryStack stack, GpuBufferSlice slice, int format, VulkanDevice device, VulkanCommandEncoder encoder) {
+    //? if >= 26.4 {
+    public interface SetCacheHolder {
+        DescriptorSetCache atomplus$descriptorSets();
+
+        long atomplus$allocateDescriptorSet(long setLayout);
+    }
+
+    /** Binds a set holding what {@code cache}'s current key describes, writing a new one unless this submit already has it. */
+    public static void bind(MemoryStack stack, SetCacheHolder holder, DescriptorSetCache cache, VulkanDevice device, VkCommandBuffer commandBuffer,
+                            VulkanRenderPipeline pipeline, List<CompiledRenderPipeline.CreateInfo.Uniform> uniforms) {
+        long set = cache.find();
+        if (set == 0L) {
+            set = holder.atomplus$allocateDescriptorSet(pipeline.descriptorSetLayout());
+            int count = uniforms.size();
+            long writes = writes(stack, count);
+            for (int index = 0; index < count; index++) {
+                CompiledRenderPipeline.CreateInfo.Uniform uniform = uniforms.get(index);
+                long write = write(writes, index);
+                VkWriteDescriptorSet.ndstBinding(write, uniform.binding());
+                VkWriteDescriptorSet.ndstSet(write, set);
+                long first = cache.value(index, 0);
+                long second = cache.value(index, 1);
+                switch (uniform.type()) {
+                    case UNIFORM_BUFFER -> uniformBuffer(stack, write, first, second, cache.value(index, 2));
+                    case COMBINED_IMAGE_SAMPLER -> imageSampler(stack, write, first, second);
+                    case TEXEL_BUFFER -> texelBuffer(stack, write, first);
+                    case INPUT_ATTACHMENT -> {
+                        imageSampler(stack, write, 0L, second);
+                        VkWriteDescriptorSet.ndescriptorType(write, VK10.VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT);
+                    }
+                }
+            }
+            VK10.nvkUpdateDescriptorSets(device.vkDevice(), count, writes, 0, MemoryUtil.NULL);
+            cache.store(set);
+        }
+        long sets = stack.nmalloc(Long.BYTES, Long.BYTES);
+        MemoryUtil.memPutLong(sets, set);
+        VK10.nvkCmdBindDescriptorSets(commandBuffer, VK10.VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline.pipelineLayout(), 0, 1, sets, 0, MemoryUtil.NULL);
+    }
+    //?}
+
+    public static long texelView(MemoryStack stack, GpuBufferSlice slice, int format, VulkanDevice device, VulkanCommandEncoder encoder) {
         VulkanGpuBuffer buffer = (VulkanGpuBuffer) slice.buffer();
         TexelViewCache.Views views = buffer instanceof VulkanGpuBuffer.Direct && !buffer.isClosed() && buffer instanceof TexelViewCache cache
             ? cache.atomplus$texelViews() : null;

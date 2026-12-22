@@ -1,7 +1,7 @@
 package dev.atomvyn.atomplus.mixin.client.perf.vulkan;
 
 //? if >= 26.4 {
-/*import com.mojang.renderpearl.backend.vulkan.VulkanFeatureSets;
+import com.mojang.renderpearl.backend.vulkan.VulkanFeatureSets;
 import com.mojang.renderpearl.backend.vulkan.init.FeatureSet;
 import com.mojang.renderpearl.backend.vulkan.init.VulkanFeature;
 import com.mojang.renderpearl.backend.vulkan.init.VulkanPNextStruct;
@@ -45,8 +45,8 @@ public abstract class MixinVulkanLegacyFeatures {
         ));
     }
 }
-*///?} else if >= 26.3 {
-import com.mojang.renderpearl.backend.vulkan.VulkanFeatureSets;
+//?} else if >= 26.3 {
+/*import com.mojang.renderpearl.backend.vulkan.VulkanFeatureSets;
 import com.mojang.renderpearl.backend.vulkan.init.FeatureSet;
 import com.mojang.renderpearl.backend.vulkan.init.VulkanFeature;
 import com.mojang.renderpearl.backend.vulkan.init.VulkanPNextStruct;
@@ -105,7 +105,7 @@ public abstract class MixinVulkanLegacyFeatures {
         ));
     }
 }
-//?} else if >= 26.2 {
+*///?} else if >= 26.2 {
 /*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.renderpearl.backend.vulkan.VulkanBackend;

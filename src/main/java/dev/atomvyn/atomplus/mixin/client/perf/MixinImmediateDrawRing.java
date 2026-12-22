@@ -8,7 +8,7 @@ import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.blaze3d.vertex.MeshData;
-import com.mojang.renderpearl.api.vertex.VertexFormat;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import dev.atomvyn.atomplus.client.perf.ImmediateDrawRing;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,7 +18,7 @@ import java.nio.ByteBuffer;
 
 @Mixin(RenderType.class)
 public class MixinImmediateDrawRing {
-    @WrapOperation(method = "draw", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/vertex/VertexFormat;uploadImmediateVertexBuffer(Ljava/nio/ByteBuffer;)Lcom/mojang/renderpearl/api/buffers/GpuBuffer;"))
+    @WrapOperation(method = "draw", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/VertexFormat;uploadImmediateVertexBuffer(Ljava/nio/ByteBuffer;)Lcom/mojang/renderpearl/api/buffers/GpuBuffer;"))
     private GpuBuffer atomplus$ringVertices(VertexFormat format, ByteBuffer data, Operation<GpuBuffer> original) {
         int vertexSize = format.getVertexSize();
         int offset = ImmediateDrawRing.upload(data, vertexSize);
@@ -29,7 +29,7 @@ public class MixinImmediateDrawRing {
         return ImmediateDrawRing.buffer();
     }
 
-    @WrapOperation(method = "draw", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/vertex/VertexFormat;uploadImmediateIndexBuffer(Ljava/nio/ByteBuffer;)Lcom/mojang/renderpearl/api/buffers/GpuBuffer;"))
+    @WrapOperation(method = "draw", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/VertexFormat;uploadImmediateIndexBuffer(Ljava/nio/ByteBuffer;)Lcom/mojang/renderpearl/api/buffers/GpuBuffer;"))
     private GpuBuffer atomplus$ringIndices(VertexFormat format, ByteBuffer data, Operation<GpuBuffer> original, MeshData mesh, @Share("firstIndex") LocalIntRef firstIndex) {
         int indexSize = mesh.drawState().indexType().bytes;
         int offset = ImmediateDrawRing.upload(data, indexSize);

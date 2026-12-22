@@ -2,7 +2,7 @@ package dev.atomvyn.atomplus.client.perf;
 
 //? if >= 1.21.5 {
 //? if >= 26.4 {
-/*import com.mojang.blaze3d.pipeline.PipelineCache;
+import com.mojang.blaze3d.pipeline.PipelineCache;
 import com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline;
 import dev.atomvyn.atomplus.mixin.client.perf.PipelineCacheAccessor;
 import dev.atomvyn.atomplus.mixin.client.perf.RenderSystemPipelineCacheAccessor;
@@ -83,14 +83,14 @@ public final class LazyPipelines {
         }
     }
 }
-*///?} else {
-//? if >= 26.3 {
+//?} else {
+/*//? if >= 26.3 {
 import com.mojang.blaze3d.pipeline.PipelineCache;
 //?} else {
-/*import com.mojang.blaze3d.systems.RenderSystem;
-*///?}
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import net.minecraft.client.renderer.RenderPipelines;
+/^import com.mojang.blaze3d.systems.RenderSystem;
+^///?}
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import dev.atomvyn.atomplus.mixin.client.perf.PipelineCacheAccessor;
 //? if >= 26.1
 import dev.atomvyn.atomplus.mixin.client.perf.RenderSystemPipelineCacheAccessor;
@@ -112,10 +112,10 @@ public final class LazyPipelines {
         PipelineCache cache = RenderSystemPipelineCacheAccessor.atomplus$currentPipelineCache();
         if (cache == null) {
         //?} else if >= 26.1 {
-        /*if (!(((RenderSystemPipelineCacheAccessor) RenderSystem.getDevice()).atomplus$backend() instanceof PipelineCacheAccessor cache)) {
-        *///?} else {
-        /*if (!(RenderSystem.getDevice() instanceof PipelineCacheAccessor cache)) {
-        *///?}
+        /^if (!(((RenderSystemPipelineCacheAccessor) RenderSystem.getDevice()).atomplus$backend() instanceof PipelineCacheAccessor cache)) {
+        ^///?} else {
+        /^if (!(RenderSystem.getDevice() instanceof PipelineCacheAccessor cache)) {
+        ^///?}
             remembered = List.of();
             return;
         }
@@ -124,8 +124,8 @@ public final class LazyPipelines {
         registered.addAll(RenderPipelines.requiredPipelines());
         registered.addAll(RenderPipelines.optionalPipelines());
         //?} else {
-        /*registered.addAll(RenderPipelines.getStaticPipelines());
-        *///?}
+        /^registered.addAll(RenderPipelines.getStaticPipelines());
+        ^///?}
         List<RenderPipeline> lazy = new ArrayList<>();
         for (RenderPipeline pipeline : ((PipelineCacheAccessor) cache).atomplus$cache().keySet()) {
             if (!registered.contains(pipeline)) {
@@ -151,5 +151,5 @@ public final class LazyPipelines {
         return pipelines;
     }
 }
-//?}
+*///?}
 //?}
