@@ -327,6 +327,11 @@
     "client.perf.sodium.MixinIndirectTerrainDraws",
     //? if sodium && >= 26.2
     "client.perf.sodium.MixinIndirectRingRotate",
+    "client.perf.sodium.MixinLeafDetailCulling",
+    "client.perf.sodium.MixinLeafDetailRebuild",
+    "client.perf.sodium.MixinLeafDetailSection",
+    "client.perf.sodium.MixinLeafDetailSolid",
+    "client.perf.sodium.MixinLeafDetailTask",
     //? if sodium && < 26.2
     //"client.perf.sodium.MixinGlIndirectLegacyDraw",
     //? if sodium && >= 26.2
@@ -670,8 +675,11 @@
     "client.perf.vulkan.MixinVulkanDescriptorSetReuse",
     //? if >= 26.4
     "client.perf.vulkan.MixinVulkanDescriptorSetReuseEncoder",
+    "client.perf.vulkan.MixinVulkanDescriptorSetOwner",
     //? if >= 26.4
     "client.perf.MixinWaterMaskOnDemand",
+    "client.perf.MixinCloudCulling",
+    "client.perf.MixinCloudCullingProjection",
     //? if >= 26.2
     "client.perf.vulkan.MixinVulkanClosedTextureSkip",
     //? if >= 26.2 && < 26.3

@@ -88,6 +88,12 @@ public class AtomPlusToggles {
     //? if >= 26.4
     @Switch(title = "Water Mask On Demand", description = "Creates and clears the full-screen mask that keeps water out of boats only while a boat is in view.")
     public static boolean waterMaskOnDemand = true;
+    //? if >= 26.4
+    @Switch(title = "Cloud Culling", description = "Sends only the clouds in view to the GPU instead of every cloud around you.")
+    public static boolean cloudCulling = true;
+    //? if >= 26.4
+    @Switch(title = "Simple Distant Leaves", description = "Draws leaves without holes where they are too far away for the holes to be seen, from about 48 blocks at 1080p. Raises FPS in forests.")
+    public static boolean distantLeaves = true;
     @Switch(title = "Synced Data Copies", description = "Reads entity flags, custom names and display view ranges from plain copies instead of the synced entity data table.")
     public static boolean syncedDataCopies = true;
     @Switch(title = "Parallel Block State Caches", description = "Builds the shape and light caches of all block states on all cores at startup.")

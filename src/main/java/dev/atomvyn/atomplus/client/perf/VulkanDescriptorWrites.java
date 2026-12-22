@@ -112,7 +112,7 @@ public final class VulkanDescriptorWrites {
     public interface SetCacheHolder {
         DescriptorSetCache atomplus$descriptorSets();
 
-        long atomplus$allocateDescriptorSet(long setLayout);
+        long atomplus$allocateDescriptorSet(VulkanRenderPipeline pipeline);
     }
 
     /** Binds a set holding what {@code cache}'s current key describes, writing a new one unless this submit already has it. */
@@ -120,7 +120,7 @@ public final class VulkanDescriptorWrites {
                             VulkanRenderPipeline pipeline, List<CompiledRenderPipeline.CreateInfo.Uniform> uniforms) {
         long set = cache.find();
         if (set == 0L) {
-            set = holder.atomplus$allocateDescriptorSet(pipeline.descriptorSetLayout());
+            set = holder.atomplus$allocateDescriptorSet(pipeline);
             int count = uniforms.size();
             long writes = writes(stack, count);
             for (int index = 0; index < count; index++) {
