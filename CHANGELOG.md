@@ -1,5 +1,9 @@
 # AtomPlus
 
+## 1.0.4
+- New AtomPlus icon.
+- Publish builds for Minecraft 26.2, 26.3, 26.4 and 26.4.1 under one version number.
+
 ## 1.0.3
 - Add a Minecraft 26.4 and 26.4.1 build for Fabric. Sodium 0.9.4 or later is now required.
 - Vulkan: reuse descriptor sets within a frame. 26.4 allocates and writes a new set for every binding change.

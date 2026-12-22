@@ -19,7 +19,7 @@ plugins {
 }
 
 stonecutter.create(rootProject) {
-    val mcVersions = listOf("26.4")
+    val mcVersions = listOf("26.2", "26.3", "26.4")
     versions(mcVersions.associateBy { "$it-fabric" })
     vcsVersion = "26.4-fabric"
 }
