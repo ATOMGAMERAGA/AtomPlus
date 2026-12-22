@@ -1,12 +1,12 @@
 # AtomPlus
 
 ## 1.0.3
-- Add a Minecraft 26.4 and 26.4.1 build for Fabric.
+- Add a Minecraft 26.4 and 26.4.1 build for Fabric. Sodium 0.9.4 or later is now required.
 - Vulkan: reuse descriptor sets within a frame. 26.4 allocates and writes a new set for every binding change.
 - Create and clear the full-screen water mask only while a boat is in view, instead of every frame.
-- Without Sodium: write entity model and item vertices straight into the vertex buffer, and walk model parts without iterators.
-- With Sodium: stop allocating objects for every model normal.
-- Add settings for the new features: `descriptorSetReuse`, `waterMaskOnDemand` and `directModelVertices`.
+- Skip entities and block entities such as chests that are fully hidden behind terrain.
+- Stop allocating objects for every model normal.
+- Add settings for the new features: `entityOcclusionCulling`, `descriptorSetReuse` and `waterMaskOnDemand`.
 
 ## 1.0.2
 - Add a Minecraft 26.3 build for Fabric.

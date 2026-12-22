@@ -672,12 +672,6 @@
     "client.perf.vulkan.MixinVulkanDescriptorSetReuseEncoder",
     //? if >= 26.4
     "client.perf.MixinWaterMaskOnDemand",
-    //? if >= 26.4
-    "client.perf.vanilla.MixinModelCubeMesh",
-    //? if >= 26.4
-    "client.perf.vanilla.MixinModelPartWalk",
-    //? if >= 26.4
-    "client.perf.vanilla.MixinBakedQuadWrites",
     //? if >= 26.2
     "client.perf.vulkan.MixinVulkanClosedTextureSkip",
     //? if >= 26.2 && < 26.3
@@ -936,6 +930,12 @@
     "client.perf.opengl.MixinGlTextureUploadErrorSync",
     //? if sodium && >= 26.3
     "client.perf.sodium.MixinOcclusionCull",
+    //? if sodium && >= 26.4
+    "client.perf.sodium.MixinEntityOcclusion",
+    //? if sodium && >= 26.4
+    "client.perf.sodium.MixinEntityOcclusionPass",
+    //? if sodium && >= 26.4
+    "client.perf.sodium.MixinBlockEntityOcclusion",
     //? if sodium && >= 1.21.8
     "client.perf.sodium.MixinOcclusionBoundsBuffers",
     //? if sodium && >= 1.21.8

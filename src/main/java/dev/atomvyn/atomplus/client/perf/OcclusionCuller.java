@@ -51,6 +51,7 @@ public final class OcclusionCuller {
     private static final int CARVE_TILE = 8;
     private static final int CARVE_COLUMNS = (WIDTH + CARVE_TILE - 1) / CARVE_TILE;
     static final long MIN_INTERVAL = Integer.getInteger("atomplus.occlusionCaptureMs", 100) * 1_000_000L;
+    private static final long DEPTH_ONLY_INTERVAL = 150_000_000L;
     private static final double TEST_BUDGET = 0.5;
     private static final double EYE_TOLERANCE = 0.5;
     // The pyramid is reused while the eye stays this fraction of the nearest occluder's view depth away,
@@ -96,6 +97,10 @@ public final class OcclusionCuller {
     private static final OcclusionSectionIterator FILTERED = new OcclusionSectionIterator();
 
     private static boolean culling;
+    // The pyramid and TESTED_MATRIX describe the same capture, whether or not sections are being tested against them
+    private static boolean pyramidReady;
+    private static boolean depthOnly;
+    private static double nearestOccluder;
     private static boolean sectionsChanged;
     private static boolean retestPending;
     private static int testGeneration;
@@ -167,11 +172,20 @@ public final class OcclusionCuller {
         if (!canCull()) {
             long start = System.nanoTime();
 
+            //? if >= 26.4 {
+            if (canTest() && EntityOcclusion.wanted()) {
+                updateDepthOnly(lists, matrices, cameraX, cameraY, cameraZ);
+                return;
+            }
+            //?}
+
             stopCulling();
             GpuWaitMeter.addCullCost(System.nanoTime() - start);
 
             return;
         }
+
+        depthOnly = false;
 
         long start = System.nanoTime();
 
@@ -184,7 +198,11 @@ public final class OcclusionCuller {
     }
 
     private static boolean canCull() {
-        if (!AtomPlusToggles.occlusionCulling || IrisShaders.packInUse())
+        return AtomPlusToggles.occlusionCulling && canTest() && (FORCE || GpuWaitMeter.cullingPays());
+    }
+
+    private static boolean canTest() {
+        if (IrisShaders.packInUse())
             return false;
 
         //? if >= 26.3 {
@@ -192,10 +210,72 @@ public final class OcclusionCuller {
             return false;
         //?}
 
-        return FORCE || GpuWaitMeter.cullingPays();
+        return true;
     }
 
-    private static void update(ChunkRenderListIterable lists, ChunkRenderMatrices matrices, double cameraX, double cameraY, double cameraZ) {
+    //? if >= 26.4 {
+    // Keeps the depth pyramid fresh for entity tests while section culling would not pay for itself
+    private static void updateDepthOnly(ChunkRenderListIterable lists, ChunkRenderMatrices matrices, double cameraX, double cameraY, double cameraZ) {
+        if (!depthOnly) {
+            showAll();
+            UNTESTED_REGIONS.clear();
+            UNTESTED_SECTIONS.clear();
+            captureBackoff = 1;
+            depthOnly = true;
+        }
+
+        fixDepthRange(matrices);
+        OcclusionDepth.describeFrame(MATRIX, cameraX, cameraY, cameraZ);
+
+        if (OcclusionDepth.latestVersion() != 0L) {
+            if (isBeyond(cameraX, cameraY, cameraZ, OcclusionDepth.latestX(), OcclusionDepth.latestY(), OcclusionDepth.latestZ(), REPROJECT_LIMIT)) {
+                pyramidReady = false;
+            } else {
+                if (OcclusionDepth.latestVersion() != excludedVersion) {
+                    excludedVersion = OcclusionDepth.latestVersion();
+                    excludeOccluders();
+                }
+
+                if (!pyramidReady || retestPending || OcclusionDepth.latestVersion() != testedVersion || isBeyond(cameraX, cameraY, cameraZ, testedX, testedY, testedZ, eyeTolerance)) {
+                    remember(cameraX, cameraY, cameraZ);
+                    buildPyramid();
+                    retestPending = false;
+                }
+            }
+        }
+
+        if (OcclusionDepth.canCapture())
+            collectAnimated(lists);
+    }
+
+    static boolean isDepthOnly() {
+        return depthOnly;
+    }
+
+    /** Whether boxes can be tested from this eye position, which may be up to the eye tolerance from the pyramid's. */
+    static boolean canTestBoxes(double cameraX, double cameraY, double cameraZ) {
+        return pyramidReady && !retestPending && !isBeyond(cameraX, cameraY, cameraZ, testedX, testedY, testedZ, eyeTolerance);
+    }
+
+    /** How far, in pyramid pixels, the nearest occluder can shift on screen when the eye moves by the given distance. */
+    static float parallax(double cameraX, double cameraY, double cameraZ, double slack) {
+        double moveX = cameraX - testedX;
+        double moveY = cameraY - testedY;
+        double moveZ = cameraZ - testedZ;
+        double move = Math.sqrt(moveX * moveX + moveY * moveY + moveZ * moveZ) + slack;
+        double scaleX = Math.sqrt(TESTED_MATRIX[0] * TESTED_MATRIX[0] + TESTED_MATRIX[4] * TESTED_MATRIX[4] + TESTED_MATRIX[8] * TESTED_MATRIX[8]);
+        double scaleY = Math.sqrt(TESTED_MATRIX[1] * TESTED_MATRIX[1] + TESTED_MATRIX[5] * TESTED_MATRIX[5] + TESTED_MATRIX[9] * TESTED_MATRIX[9]);
+        double corner = Math.sqrt(1.0 + 1.0 / (scaleX * scaleX) + 1.0 / (scaleY * scaleY));
+
+        return (float) (move / nearestOccluder * corner * Math.max(scaleX * WIDTH, scaleY * HEIGHT) * 0.5);
+    }
+
+    static boolean isBoxHidden(double minX, double minY, double minZ, double maxX, double maxY, double maxZ, float parallax) {
+        return isAabbOccluded((float) (minX - testedX), (float) (minY - testedY), (float) (minZ - testedZ), (float) (maxX - testedX), (float) (maxY - testedY), (float) (maxZ - testedZ), parallax);
+    }
+    //?}
+
+    private static void fixDepthRange(ChunkRenderMatrices matrices) {
         //? if >= 26.1 && < 26.2 {
         /*float depthScale = RenderSystem.getDevice().isZZeroToOne() ? 1.0F : 0.5F;
 
@@ -210,6 +290,10 @@ public final class OcclusionCuller {
                 MATRIX[column + 2] = (MATRIX[column + 3] + MATRIX[column + 2]) * 0.5F;
         }
         //?}
+    }
+
+    private static void update(ChunkRenderListIterable lists, ChunkRenderMatrices matrices, double cameraX, double cameraY, double cameraZ) {
+        fixDepthRange(matrices);
         collectSections(lists);
         releaseAbsentRegions();
 
@@ -220,6 +304,7 @@ public final class OcclusionCuller {
 
         if (isBeyond(cameraX, cameraY, cameraZ, OcclusionDepth.latestX(), OcclusionDepth.latestY(), OcclusionDepth.latestZ(), REPROJECT_LIMIT)) {
             showAll();
+            pyramidReady = false;
 
             return;
         }
@@ -259,6 +344,9 @@ public final class OcclusionCuller {
     }
 
     static long captureInterval() {
+        if (depthOnly)
+            return Math.max(MIN_INTERVAL, DEPTH_ONLY_INTERVAL);
+
         long interval = FORCE ? MIN_INTERVAL : Math.max(MIN_INTERVAL, (long) (testNanos / (GpuWaitMeter.waitShare() * TEST_BUDGET)));
         long ceiling = Math.max(BACKOFF_CEILING, MIN_INTERVAL);
 
@@ -472,6 +560,8 @@ public final class OcclusionCuller {
 
     private static void stopCulling() {
         showAll();
+        depthOnly = false;
+        pyramidReady = false;
         REGIONS.clear();
         TESTED_REGIONS.clear();
         OcclusionDepth.reset();
@@ -758,10 +848,10 @@ public final class OcclusionCuller {
             }
         }
 
-        return count > 1 && isAabbOccluded(minX, minY, minZ, maxX, maxY, maxZ);
+        return count > 1 && isAabbOccluded(minX, minY, minZ, maxX, maxY, maxZ, 0.0F);
     }
 
-    private static boolean isAabbOccluded(float minX, float minY, float minZ, float maxX, float maxY, float maxZ) {
+    private static boolean isAabbOccluded(float minX, float minY, float minZ, float maxX, float maxY, float maxZ, float spread) {
         float[] matrix = TESTED_MATRIX;
         float nearest = Float.NEGATIVE_INFINITY;
         float left = Float.POSITIVE_INFINITY;
@@ -789,7 +879,7 @@ public final class OcclusionCuller {
             top = Math.max(top, screenY);
         }
 
-        return isRectOccluded(nearest, left, bottom, right, top);
+        return isRectOccluded(nearest, left - spread, bottom - spread, right + spread, top + spread);
     }
 
     private static int placeCorners(int bounds) {
@@ -916,7 +1006,8 @@ public final class OcclusionCuller {
 
         if (moveX == 0.0F && moveY == 0.0F && moveZ == 0.0F) {
             System.arraycopy(TESTED_DEPTH, 0, target, 0, TESTED_DEPTH.length);
-            eyeTolerance = Math.min(EYE_TOLERANCE, nearestUnmoved() * NEAR_TOLERANCE);
+            nearestOccluder = nearestUnmoved();
+            eyeTolerance = Math.min(EYE_TOLERANCE, nearestOccluder * NEAR_TOLERANCE);
 
             return;
         }
@@ -941,6 +1032,7 @@ public final class OcclusionCuller {
         for (float bandNearest : BAND_NEAREST)
             nearest = Math.min(nearest, bandNearest);
 
+        nearestOccluder = nearest;
         eyeTolerance = Math.min(EYE_TOLERANCE, nearest * NEAR_TOLERANCE);
 
         for (int index = 0; index < target.length; index++) {
@@ -1072,6 +1164,7 @@ public final class OcclusionCuller {
 
     private static void buildPyramid() {
         reproject();
+        pyramidReady = true;
 
         int width = WIDTH;
         int height = HEIGHT;

@@ -434,10 +434,6 @@ public class AtomPlusMixinPlugin implements IMixinConfigPlugin {
         if (standsDown(mixinClassName))
             return false;
 
-        // Sodium has its own versions of these paths, covered by the perf.sodium mixins
-        if (mixinClassName.contains(".perf.vanilla.") && Mods.loaded("sodium"))
-            return false;
-
         if (mixinClassName.contains(".perf.xaero."))
             return xaeroCompatible(targetClassName, mixinClassName);
 

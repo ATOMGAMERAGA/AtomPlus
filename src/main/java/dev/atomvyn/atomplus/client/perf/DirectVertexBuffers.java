@@ -2,7 +2,6 @@ package dev.atomvyn.atomplus.client.perf;
 
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.VertexFormat;
-import dev.atomvyn.atomplus.compat.Mods;
 import dev.atomvyn.atomplus.mixin.client.perf.ParticleBufferBuilderAccessor;
 import org.slf4j.LoggerFactory;
 import org.spongepowered.asm.mixin.transformer.ClassInfo;
@@ -96,7 +95,6 @@ public final class DirectVertexBuffers {
         } catch (Throwable t) {
             return false;
         }
-        // Without Sodium the only callers are the vanilla.* mixins; with it, its own BufferBuilder changes must be there
-        return sodium || !Mods.loaded("sodium");
+        return sodium;
     }
 }

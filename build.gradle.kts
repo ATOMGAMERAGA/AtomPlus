@@ -47,6 +47,7 @@ stonecutter constants {
 }
 
 val minecraftPredicate = property("mod.mc_compat") as String
+val sodiumRequired = sodium && stonecutter.current.parsed >= "26.4"
 val modId = property("mod.id") as String
 val modVersion = property("mod.version") as String
 val fabricLoaderVersion = property("deps.fabric_loader") as String
@@ -174,7 +175,8 @@ dependencies {
     optionalProperty("deps.sodium")?.let {
         modCompileOnly("maven.modrinth:sodium:$it") { isTransitive = false }
         // -Patomplus.runtimeSodium runs dev/tests with Sodium; a value like mc26.3-0.9.4-fabric picks a release other than the compile one
-        providers.gradleProperty("atomplus.runtimeSodium").orNull?.let { runtime ->
+        // From 26.4 on Sodium is required, so it is always there
+        (providers.gradleProperty("atomplus.runtimeSodium").orNull ?: "".takeIf { sodiumRequired })?.let { runtime ->
             modLocalRuntime("maven.modrinth:sodium:${runtime.takeIf { "-" in it } ?: it}") { isTransitive = false }
             project.configurations.getByName("testRuntimeClasspath").extendsFrom(project.configurations.getByName("localRuntime"))
         }
@@ -322,8 +324,10 @@ tasks.withType<ProcessResources>().configureEach {
         }
     }
     inputs.property("breaks", breaks)
-    val recommends = if (sodiumMin != null) mapOf("sodium" to ">=$sodiumMin") else emptyMap()
+    val recommends = if (sodiumMin != null && !sodiumRequired) mapOf("sodium" to ">=$sodiumMin") else emptyMap()
+    inputs.property("sodiumRequired", sodiumRequired)
     filesMatching("fabric.mod.json") {
+        if (sodiumRequired) filter { line -> line.replace("\"fabric-api\": \"*\"", "\"fabric-api\": \"*\", \"sodium\": \">=$sodiumMin\"") }
         // the source quotes `${deps}` to stay valid JSON, since Loom parses it unexpanded
         filter { line -> line.replace("\"\${breaks}\"", "\${breaks}").replace("\"\${recommends}\"", "\${recommends}") }
         expand(

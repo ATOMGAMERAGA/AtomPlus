@@ -15,7 +15,7 @@ For Minecraft 26.3, use [AtomPlus 1.0.2](https://github.com/ATOMGAMERAGA/AtomPlu
 ## Install
 
 1. Use Minecraft Java Edition 26.4 or 26.4.1 with Java 25 and Fabric Loader.
-2. Install [Fabric API](https://modrinth.com/mod/fabric-api) and [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin) 1.13.13 or later. Sodium 0.9.4 or later and Iris 1.12.3 or later are optional.
+2. Install [Fabric API](https://modrinth.com/mod/fabric-api), [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin) 1.13.13 or later and [Sodium](https://modrinth.com/mod/sodium) 0.9.4 or later. Iris 1.12.3 or later is optional.
 3. Remove any previous AtomPlus JAR, VulkanMod and other builds of the same codebase. Put the downloaded JAR in the client instance's `mods` folder.
 4. Start Minecraft once to generate `config/atomplus.json`. Close the game before editing it.
 

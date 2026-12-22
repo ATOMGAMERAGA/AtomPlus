@@ -52,6 +52,9 @@ public class AtomPlusToggles {
     //? if >= 1.21.8
     @Switch(title = "Occlusion Culling", description = "Skips chunk sections hidden behind nearer terrain when the GPU is the bottleneck.")
     public static boolean occlusionCulling = true;
+    //? if >= 26.4
+    @Switch(title = "Entity Occlusion Culling", description = "Skips entities and block entities such as chests that are fully hidden behind terrain. Off while the Entity Culling mod is installed.")
+    public static boolean entityOcclusionCulling = true;
     public static boolean skipItemQuadStack = true;
     @Switch(title = "Entity Outline Scissor", description = "Runs the glowing outline post passes only over the screen area the outlines can reach.")
     public static boolean outlineScissor = true;
@@ -79,9 +82,6 @@ public class AtomPlusToggles {
     public static boolean particleParallelExtract = true;
     @Switch(title = "Direct Model Part Rendering", description = "Renders an entity model's child parts directly instead of through each part's full render call.")
     public static boolean modelFastChildren = true;
-    //? if >= 26.4
-    @Switch(title = "Direct Model Vertices", description = "Without Sodium, writes entity model and item vertices straight into the vertex buffer instead of through a call per vertex.")
-    public static boolean directModelVertices = true;
     //? if >= 26.4
     @Switch(title = "Vulkan Descriptor Set Reuse", description = "On Vulkan, binds a descriptor set already written this frame again when a draw uses the same buffers and textures, instead of allocating and writing a new one.")
     public static boolean descriptorSetReuse = true;
