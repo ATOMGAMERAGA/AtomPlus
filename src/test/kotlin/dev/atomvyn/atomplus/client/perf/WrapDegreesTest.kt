@@ -2,6 +2,7 @@ package dev.atomvyn.atomplus.client.perf
 
 import java.util.Random
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Test
 
 class WrapDegreesTest {
@@ -19,11 +20,13 @@ class WrapDegreesTest {
         return r
     }
 
-    private fun check(angle: Float) =
-        assertEquals(vanilla(angle).toRawBits(), WrapDegrees.wrap(angle).toRawBits(), "float $angle")
+    private fun check(angle: Float) {
+        if (WrapDegrees.covers(angle)) assertEquals(vanilla(angle).toRawBits(), WrapDegrees.wrap(angle).toRawBits(), "float $angle")
+    }
 
-    private fun check(angle: Double) =
-        assertEquals(vanilla(angle).toRawBits(), WrapDegrees.wrap(angle).toRawBits(), "double $angle")
+    private fun check(angle: Double) {
+        if (WrapDegrees.covers(angle)) assertEquals(vanilla(angle).toRawBits(), WrapDegrees.wrap(angle).toRawBits(), "double $angle")
+    }
 
     @Test
     fun `same bits as vanilla around every boundary`() {
@@ -44,6 +47,14 @@ class WrapDegreesTest {
         }
         for (f in floatArrayOf(-0.0f, 0.0f, Float.MIN_VALUE, Float.MAX_VALUE, -Float.MAX_VALUE, Float.NaN, Float.POSITIVE_INFINITY, Float.NEGATIVE_INFINITY)) check(f)
         for (d in doubleArrayOf(-0.0, 0.0, Double.MIN_VALUE, Double.MAX_VALUE, -Double.MAX_VALUE, Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY)) check(d)
+    }
+
+    @Test
+    fun `leaves unusual angles to vanilla`() {
+        for (angle in doubleArrayOf(-360.0, 540.0, 1e9, Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY)) {
+            assertFalse(WrapDegrees.covers(angle))
+            assertFalse(WrapDegrees.covers(angle.toFloat()))
+        }
     }
 
     @Test
