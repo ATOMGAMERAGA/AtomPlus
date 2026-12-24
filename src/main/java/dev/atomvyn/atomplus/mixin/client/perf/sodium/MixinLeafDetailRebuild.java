@@ -1,6 +1,6 @@
 package dev.atomvyn.atomplus.mixin.client.perf.sodium;
 
-//? if >= 26.4 {
+//? if >= 26.2 {
 import dev.atomvyn.atomplus.client.perf.LeafDetail;
 import net.caffeinemc.mods.sodium.client.render.chunk.ChunkUpdateTypes;
 import net.caffeinemc.mods.sodium.client.render.chunk.RenderSection;

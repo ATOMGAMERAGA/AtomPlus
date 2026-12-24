@@ -1,6 +1,6 @@
 package dev.atomvyn.atomplus.client.perf;
 
-//? if >= 26.4 {
+//? if >= 26.2 {
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
 import org.lwjgl.system.MemoryUtil;

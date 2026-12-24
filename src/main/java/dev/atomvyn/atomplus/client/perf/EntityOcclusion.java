@@ -1,6 +1,6 @@
 package dev.atomvyn.atomplus.client.perf;
 
-//? if >= 26.4 && sodium {
+//? if >= 26.2 && sodium {
 import dev.atomvyn.atomplus.client.AtomPlusToggles;
 import dev.atomvyn.atomplus.compat.Mods;
 import net.minecraft.client.Minecraft;

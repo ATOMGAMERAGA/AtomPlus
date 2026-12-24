@@ -13,6 +13,8 @@ import net.caffeinemc.mods.sodium.client.render.immediate.model.EntityRenderer;
 import net.caffeinemc.mods.sodium.client.render.immediate.model.ModelCuboid;
 import net.minecraft.client.model.geom.ModelPart;
 import dev.atomvyn.atomplus.client.AtomPlusToggles;
+//? if >= 26.2
+import dev.atomvyn.atomplus.client.perf.CuboidWriter;
 import dev.atomvyn.atomplus.client.perf.ModelPartChildren;
 import dev.atomvyn.atomplus.client.perf.SodiumModelParts;
 import org.spongepowered.asm.mixin.Final;
@@ -59,6 +61,11 @@ public abstract class MixinModelCubeWrites {
             return cubes;
         }
         int abgr = ColorARGB.toABGR(color);
+        //? if >= 26.2 {
+        if (AtomPlusToggles.fastModelBoxes && CuboidWriter.AVAILABLE && CuboidWriter.write(cubes, writer, pose, lightCoords, overlayCoords, abgr)) {
+            return Collections.emptyList();
+        }
+        //?}
         for (int i = 0, n = cubes.size(); i < n; i++) {
             ModelPart.Cube cube = cubes.get(i);
             ModelCuboid cuboid = cube.getClass() == ModelPart.Cube.class ? SodiumModelParts.cuboid(cube) : null;

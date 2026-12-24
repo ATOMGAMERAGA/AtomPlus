@@ -1,6 +1,6 @@
 package dev.atomvyn.atomplus.client.perf
 
-//? if >= 26.4 && sodium {
+//? if >= 26.2 && sodium {
 import org.joml.Matrix4f
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test

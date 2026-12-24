@@ -17,13 +17,13 @@ import net.minecraft.client.renderer.state.QuadParticleRenderState;
 *///?}
 import dev.atomvyn.atomplus.client.AtomPlusToggles;
 import dev.atomvyn.atomplus.client.perf.ParticleParallelExtract;
+import dev.atomvyn.atomplus.client.perf.ParticleSlice;
 import dev.atomvyn.atomplus.client.perf.ParticleTickOverlap;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 
-import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Queue;
 import java.util.concurrent.ForkJoinPool;
@@ -53,21 +53,33 @@ public abstract class MixinQuadParticleParallelExtract {
     private boolean atomplus$isShadow;
     @Unique
     private QuadParticleGroup[] atomplus$shadows;
+    // Frames to extract on one thread after meeting another mod's particle
+    @Unique
+    private int atomplus$foreignFrames;
+    @Unique
+    private Object[] atomplus$scratch = new Object[0];
 
     @WrapMethod(method = "extractRenderState")
     private ParticleGroupRenderState atomplus$extractParallel(Frustum frustum, Camera camera, float partialTick, Operation<ParticleGroupRenderState> original) {
         Queue<Object> particles = ((ParticleGroupAccessor) this).atomplus$particles();
+        if (this.atomplus$foreignFrames > 0) {
+            this.atomplus$foreignFrames--;
+            return original.call(frustum, camera, partialTick);
+        }
         int tasks = ParticleParallelExtract.tasks(particles.size());
         if (this.atomplus$isShadow || tasks < 2 || !AtomPlusToggles.particleParallelExtract || !RenderSystem.isOnRenderThread()
-                || !((Object) this instanceof ParticleTickOverlap.VanillaOnly flagged ? flagged.atomplus$vanillaOnly() : ParticleParallelExtract.vanillaOnly(particles))) {
+                || (Object) this instanceof ParticleTickOverlap.VanillaOnly flagged && !flagged.atomplus$vanillaOnly()) {
             return original.call(frustum, camera, partialTick);
         }
 
-        int chunks = ParticleParallelExtract.chunks(particles.size());
+        int count = particles.size(), chunks = ParticleParallelExtract.chunks(count);
+        // One bulk copy, instead of the render thread touching every particle just to hand it out
+        Object[] array = this.atomplus$scratch = particles.toArray(this.atomplus$scratch);
         QuadParticleGroup[] shadows = this.atomplus$shadows(chunks);
-        int perChunk = (particles.size() + chunks - 1) / chunks, i = 0;
-        for (Object particle : particles) {
-            ((ParticleGroupAccessor) shadows[i++ / perChunk]).atomplus$particles().add(particle);
+        int perChunk = (count + chunks - 1) / chunks;
+        for (int t = 0; t < chunks; t++) {
+            int from = Math.min(t * perChunk, count);
+            ((ParticleSlice) ((ParticleGroupAccessor) shadows[t]).atomplus$particles()).set(array, from, Math.min(from + perChunk, count));
         }
 
         ParticleParallelExtract.Job job = new ParticleParallelExtract.Job(shadows, chunks, frustum, camera, partialTick);
@@ -79,8 +91,14 @@ public abstract class MixinQuadParticleParallelExtract {
         job.await();
         Throwable failure = job.failure;
 
+        Arrays.fill(array, 0, count, null);
+        // The slices never touched this group's own state, so it can still extract the vanilla way
+        if (failure instanceof ParticleSlice.ForeignParticle) {
+            this.atomplus$foreignFrames = 100;
+            return original.call(frustum, camera, partialTick);
+        }
+
         for (int t = 0; t < chunks; t++) {
-            ((ParticleGroupAccessor) shadows[t]).atomplus$particles().clear();
             if (failure == null) {
                 ParticleParallelExtract.append(this.atomplus$state(shadows[t]), this.particleTypeRenderState);
             }
@@ -100,7 +118,7 @@ public abstract class MixinQuadParticleParallelExtract {
             for (int t = had; t < count; t++) {
                 QuadParticleGroup shadow = new QuadParticleGroup(((ParticleGroupAccessor) this).atomplus$engine(), this.particleType);
                 ((MixinQuadParticleParallelExtract) (Object) shadow).atomplus$isShadow = true;
-                ((ParticleGroupAccessor) shadow).atomplus$setParticles(new ArrayDeque<>());
+                ((ParticleGroupAccessor) shadow).atomplus$setParticles((Queue) new ParticleSlice());
                 shadows[t] = shadow;
             }
             this.atomplus$shadows = shadows;

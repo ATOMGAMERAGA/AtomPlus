@@ -172,7 +172,7 @@ public final class OcclusionCuller {
         if (!canCull()) {
             long start = System.nanoTime();
 
-            //? if >= 26.4 {
+            //? if >= 26.2 {
             if (canTest() && EntityOcclusion.wanted()) {
                 updateDepthOnly(lists, matrices, cameraX, cameraY, cameraZ);
                 return;
@@ -213,7 +213,7 @@ public final class OcclusionCuller {
         return true;
     }
 
-    //? if >= 26.4 {
+    //? if >= 26.2 {
     // Keeps the depth pyramid fresh for entity tests while section culling would not pay for itself
     private static void updateDepthOnly(ChunkRenderListIterable lists, ChunkRenderMatrices matrices, double cameraX, double cameraY, double cameraZ) {
         if (!depthOnly) {

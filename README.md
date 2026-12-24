@@ -12,11 +12,11 @@ AtomPlus raises FPS by cutting the work the client does for every frame: particl
 
 | Minecraft | File | Sodium |
 | --- | --- | --- |
-| 26.4, 26.4.1 | [atomplus-1.0.4+26.4.jar](https://github.com/ATOMGAMERAGA/AtomPlus/releases/download/v1.0.4/atomplus-1.0.4%2B26.4.jar) | 0.9.4 or later, required |
-| 26.3 | [atomplus-1.0.4+26.3.jar](https://github.com/ATOMGAMERAGA/AtomPlus/releases/download/v1.0.4/atomplus-1.0.4%2B26.3.jar) | 0.9.2 or later, recommended |
-| 26.2 | [atomplus-1.0.4+26.2.jar](https://github.com/ATOMGAMERAGA/AtomPlus/releases/download/v1.0.4/atomplus-1.0.4%2B26.2.jar) | 0.9.0 or later, recommended |
+| 26.4, 26.4.1 | [atomplus-1.1.0+26.4.jar](https://github.com/ATOMGAMERAGA/AtomPlus/releases/download/v1.1.0/atomplus-1.1.0%2B26.4.jar) | 0.9.4 or later, required |
+| 26.3 | [atomplus-1.1.0+26.3.jar](https://github.com/ATOMGAMERAGA/AtomPlus/releases/download/v1.1.0/atomplus-1.1.0%2B26.3.jar) | 0.9.2 or later, recommended |
+| 26.2 | [atomplus-1.1.0+26.2.jar](https://github.com/ATOMGAMERAGA/AtomPlus/releases/download/v1.1.0/atomplus-1.1.0%2B26.2.jar) | 0.9.0 or later, recommended |
 
-[Release notes](https://github.com/ATOMGAMERAGA/AtomPlus/releases/tag/v1.0.4) · [SHA-256](dist/SHA256SUMS)
+[Release notes](https://github.com/ATOMGAMERAGA/AtomPlus/releases/tag/v1.1.0) · [SHA-256](dist/SHA256SUMS)
 
 ## Install
 

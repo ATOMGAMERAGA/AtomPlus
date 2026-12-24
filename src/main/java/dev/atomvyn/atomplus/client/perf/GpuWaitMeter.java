@@ -129,7 +129,7 @@ public final class GpuWaitMeter {
     }
 
     public static void addCullCost(long nanos) {
-        //? if >= 26.4 && sodium {
+        //? if >= 26.2 && sodium {
         // Depth kept only for entity tests says nothing about what section culling costs
         if (OcclusionCuller.isDepthOnly())
             return;

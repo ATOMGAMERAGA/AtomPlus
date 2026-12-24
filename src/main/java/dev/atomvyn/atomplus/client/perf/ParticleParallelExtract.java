@@ -116,20 +116,11 @@ public final class ParticleParallelExtract {
     }
 
     /**
-     * Whether every particle is a vanilla class. A mod's particle may override extract or the methods it calls with code
+     * Whether this is a vanilla particle class. A mod's particle may override extract or the methods it calls with code
      * that shares scratch state or needs the render thread, so groups holding one stay on the render thread.
      */
-    public static boolean vanillaOnly(Iterable<?> particles) {
-        Class<?> last = null;
-        for (Object particle : particles) {
-            Class<?> type = particle.getClass();
-            if (type != last) {
-                if (!VANILLA.get(type))
-                    return false;
-                last = type;
-            }
-        }
-        return true;
+    static boolean vanilla(Class<?> type) {
+        return VANILLA.get(type);
     }
 
     private static final ClassValue<Boolean> VANILLA = new ClassValue<>() {

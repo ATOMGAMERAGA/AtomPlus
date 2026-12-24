@@ -1,6 +1,6 @@
 package dev.atomvyn.atomplus.client.perf;
 
-//? if >= 26.4 {
+//? if >= 26.2 {
 import dev.atomvyn.atomplus.client.AtomPlusToggles;
 import net.minecraft.core.BlockPos;
 

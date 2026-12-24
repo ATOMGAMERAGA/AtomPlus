@@ -1,5 +1,13 @@
 # AtomPlus
 
+## 1.1.0
+- 26.2 and 26.3: skip mobs, chests and other block entities that are fully hidden behind terrain, as on 26.4.
+- 26.2 and 26.3: send only the clouds in view to the GPU, and draw distant leaves without holes.
+- 26.2 and 26.3: count the time a Vulkan driver waits for the GPU inside the present call, so chunk occlusion culling turns on there too.
+- Write all boxes of a mob, chest or sign model straight into the vertex buffer. The result is identical to what Sodium writes. Turn it off with `fastModelBoxes`.
+- Wrap angles without a division, which was a noticeable part of the frame with many mobs around.
+- Hand particles to the worker threads in blocks instead of one by one.
+
 ## 1.0.4
 - New AtomPlus icon.
 - One version number for every supported Minecraft version: 26.2, 26.3, 26.4 and 26.4.1.

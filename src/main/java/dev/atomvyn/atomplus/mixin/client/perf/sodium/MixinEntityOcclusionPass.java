@@ -1,6 +1,6 @@
 package dev.atomvyn.atomplus.mixin.client.perf.sodium;
 
-//? if >= 26.4 {
+//? if >= 26.2 {
 import com.llamalad7.mixinextras.sugar.Local;
 import dev.atomvyn.atomplus.client.perf.EntityOcclusion;
 import net.minecraft.client.Camera;

@@ -1,6 +1,6 @@
 package dev.atomvyn.atomplus.client.perf
 
-//? if >= 26.4 {
+//? if >= 26.2 {
 import net.minecraft.core.BlockPos
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertFalse
