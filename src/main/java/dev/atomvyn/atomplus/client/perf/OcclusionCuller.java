@@ -58,6 +58,8 @@ public final class OcclusionCuller {
     // so moving through scaffolding, ladders or fences never tests against faces the eye has already passed.
     private static final double NEAR_TOLERANCE = 0.25;
     private static final double REPROJECT_LIMIT = 8.0;
+    // View bobbing moves the eye without moving the camera position
+    private static final double EYE_SLACK = 0.1;
     private static final float HIGH_YIELD = 0.15F;
     private static final float LOW_YIELD = 0.05F;
     private static final float YIELD_WEIGHT = 0.25F;
@@ -66,6 +68,8 @@ public final class OcclusionCuller {
     private static final long BACKOFF_CEILING = 500_000_000L;
     private static final boolean CAN_BACK_OFF = !AtomPlusMixinPlugin.isDisabled("OcclusionBoundsSection") && !AtomPlusMixinPlugin.isDisabled("OcclusionBoundsSprite") && !AtomPlusMixinPlugin.isDisabled("OcclusionBoundsConsumer");
     private static final float[][] PYRAMID = createPyramid();
+    // What stays covered wherever the eye goes until the next test
+    private static final float[][] STEADY_PYRAMID = createPyramid();
     private static final int[] LEVEL_WIDTHS = levelWidths();
     private static final float[] MATRIX = new float[16];
     private static final float[] TESTED_DEPTH = new float[WIDTH * HEIGHT];
@@ -73,6 +77,7 @@ public final class OcclusionCuller {
     private static final int REPROJECT_BANDS = Math.clamp(Runtime.getRuntime().availableProcessors() / 2, 1, 4);
     private static final float[][] BAND_DEPTH = bandDepths();
     private static final float[] BAND_NEAREST = new float[REPROJECT_BANDS];
+    private static final float[] REACH_X = new float[WIDTH];
     private static final AtomicInteger NEXT_BAND = new AtomicInteger(REPROJECT_BANDS);
     private static final AtomicInteger DONE_BANDS = new AtomicInteger(REPROJECT_BANDS);
     private static final AtomicInteger QUEUED_HELPERS = new AtomicInteger();
@@ -100,7 +105,6 @@ public final class OcclusionCuller {
     // The pyramid and TESTED_MATRIX describe the same capture, whether or not sections are being tested against them
     private static boolean pyramidReady;
     private static boolean depthOnly;
-    private static double nearestOccluder;
     private static boolean sectionsChanged;
     private static boolean retestPending;
     private static int testGeneration;
@@ -117,6 +121,8 @@ public final class OcclusionCuller {
     private static double testedY;
     private static double testedZ;
     private static double eyeTolerance = EYE_TOLERANCE;
+    private static boolean shrinking;
+    private static float reachY;
     private static float reprojectShiftX, reprojectShiftY, reprojectShiftZ, reprojectShiftW;
     private static float reprojectInverseX, reprojectInverseY, reprojectInverseZ, reprojectInverseW;
     private static double sourceX;
@@ -257,21 +263,9 @@ public final class OcclusionCuller {
         return pyramidReady && !retestPending && !isBeyond(cameraX, cameraY, cameraZ, testedX, testedY, testedZ, eyeTolerance);
     }
 
-    /** How far, in pyramid pixels, the nearest occluder can shift on screen when the eye moves by the given distance. */
-    static float parallax(double cameraX, double cameraY, double cameraZ, double slack) {
-        double moveX = cameraX - testedX;
-        double moveY = cameraY - testedY;
-        double moveZ = cameraZ - testedZ;
-        double move = Math.sqrt(moveX * moveX + moveY * moveY + moveZ * moveZ) + slack;
-        double scaleX = Math.sqrt(TESTED_MATRIX[0] * TESTED_MATRIX[0] + TESTED_MATRIX[4] * TESTED_MATRIX[4] + TESTED_MATRIX[8] * TESTED_MATRIX[8]);
-        double scaleY = Math.sqrt(TESTED_MATRIX[1] * TESTED_MATRIX[1] + TESTED_MATRIX[5] * TESTED_MATRIX[5] + TESTED_MATRIX[9] * TESTED_MATRIX[9]);
-        double corner = Math.sqrt(1.0 + 1.0 / (scaleX * scaleX) + 1.0 / (scaleY * scaleY));
-
-        return (float) (move / nearestOccluder * corner * Math.max(scaleX * WIDTH, scaleY * HEIGHT) * 0.5);
-    }
-
-    static boolean isBoxHidden(double minX, double minY, double minZ, double maxX, double maxY, double maxZ, float parallax) {
-        return isAabbOccluded((float) (minX - testedX), (float) (minY - testedY), (float) (minZ - testedZ), (float) (maxX - testedX), (float) (maxY - testedY), (float) (maxZ - testedZ), parallax);
+    /** Only valid while {@link #canTestBoxes} is true for the eye. */
+    static boolean isBoxHidden(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
+        return isAabbOccluded((float) (minX - testedX), (float) (minY - testedY), (float) (minZ - testedZ), (float) (maxX - testedX), (float) (maxY - testedY), (float) (maxZ - testedZ));
     }
     //?}
 
@@ -848,10 +842,10 @@ public final class OcclusionCuller {
             }
         }
 
-        return count > 1 && isAabbOccluded(minX, minY, minZ, maxX, maxY, maxZ, 0.0F);
+        return count > 1 && isAabbOccluded(minX, minY, minZ, maxX, maxY, maxZ);
     }
 
-    private static boolean isAabbOccluded(float minX, float minY, float minZ, float maxX, float maxY, float maxZ, float spread) {
+    private static boolean isAabbOccluded(float minX, float minY, float minZ, float maxX, float maxY, float maxZ) {
         float[] matrix = TESTED_MATRIX;
         float nearest = Float.NEGATIVE_INFINITY;
         float left = Float.POSITIVE_INFINITY;
@@ -879,7 +873,7 @@ public final class OcclusionCuller {
             top = Math.max(top, screenY);
         }
 
-        return isRectOccluded(nearest, left - spread, bottom - spread, right + spread, top + spread);
+        return isRectOccluded(nearest, left, bottom, right, top);
     }
 
     private static int placeCorners(int bounds) {
@@ -959,7 +953,7 @@ public final class OcclusionCuller {
         while ((pixelMaxX >> level) - (pixelMinX >> level) >= LEVEL_SPAN || (pixelMaxY >> level) - (pixelMinY >> level) >= LEVEL_SPAN)
             level++;
 
-        float[] depths = PYRAMID[level];
+        float[] depths = STEADY_PYRAMID[level];
         int levelWidth = LEVEL_WIDTHS[level];
         float threshold = nearest * (1.0F + DEPTH_RELATIVE) + DEPTH_ABSOLUTE;
 
@@ -1006,8 +1000,7 @@ public final class OcclusionCuller {
 
         if (moveX == 0.0F && moveY == 0.0F && moveZ == 0.0F) {
             System.arraycopy(TESTED_DEPTH, 0, target, 0, TESTED_DEPTH.length);
-            nearestOccluder = nearestUnmoved();
-            eyeTolerance = Math.min(EYE_TOLERANCE, nearestOccluder * NEAR_TOLERANCE);
+            eyeTolerance = Math.min(EYE_TOLERANCE, nearestUnmoved() * NEAR_TOLERANCE);
 
             return;
         }
@@ -1022,17 +1015,14 @@ public final class OcclusionCuller {
         reprojectShiftZ = shiftZ;
         reprojectShiftW = shiftW;
 
-        if (REPROJECT_BANDS == 1)
-            reprojectBand(0);
-        else
-            reprojectClaimed();
+        shrinking = false;
+        runBands();
 
         float nearest = Float.POSITIVE_INFINITY;
 
         for (float bandNearest : BAND_NEAREST)
             nearest = Math.min(nearest, bandNearest);
 
-        nearestOccluder = nearest;
         eyeTolerance = Math.min(EYE_TOLERANCE, nearest * NEAR_TOLERANCE);
 
         for (int index = 0; index < target.length; index++) {
@@ -1045,7 +1035,12 @@ public final class OcclusionCuller {
         }
     }
 
-    private static void reprojectClaimed() {
+    private static void runBands() {
+        if (REPROJECT_BANDS == 1) {
+            runBand(0);
+            return;
+        }
+
         DONE_BANDS.set(0);
         NEXT_BAND.set(0);
 
@@ -1065,11 +1060,74 @@ public final class OcclusionCuller {
 
         while ((band = NEXT_BAND.getAndIncrement()) < REPROJECT_BANDS) {
             try {
-                reprojectBand(band);
+                runBand(band);
             } finally {
                 DONE_BANDS.incrementAndGet();
             }
         }
+    }
+
+    private static void runBand(int band) {
+        if (shrinking)
+            shrinkBand(band);
+        else
+            reprojectBand(band);
+    }
+
+    /**
+     * Moving the eye shifts near things on screen further than what is behind them, which uncovers a strip along their edges.
+     * Every pixel takes the farthest depth within the strip its own surface can uncover, so nothing there counts as hidden.
+     */
+    private static void shrinkBand(int band) {
+        float[] source = PYRAMID[0];
+        float[] target = STEADY_PYRAMID[0];
+        float reach = (float) (eyeTolerance + EYE_SLACK);
+
+        // Two by two pixels at a time, with the reach of the nearest of them
+        for (int y = band * (HEIGHT / 2) / REPROJECT_BANDS * 2; y < (band + 1) * (HEIGHT / 2) / REPROJECT_BANDS * 2; y += 2) {
+            float ndcY = (y + 1.0F) / HEIGHT * 2.0F - 1.0F;
+            float rowScale = reprojectInverseY * ndcY + reprojectInverseW;
+            float rowReach = (float) Math.sqrt(reachY * reachY + ndcY * ndcY) * HEIGHT * 0.5F * reach;
+
+            for (int x = 0; x < WIDTH; x += 2) {
+                int index = y * WIDTH + x;
+                float depth = Math.max(Math.max(source[index], source[index + 1]), Math.max(source[index + WIDTH], source[index + WIDTH + 1]));
+                float farthest = 0.0F;
+
+                if (depth > 0.0F) {
+                    float distance = 1.0F / (reprojectInverseX * NDC_X[x] + rowScale + reprojectInverseZ * depth) - reach;
+
+                    // Otherwise the surface is within reach of the eye itself
+                    if (distance > 0.0F) {
+                        int spreadX = (int) Math.min(REACH_X[x] * reach / distance + 1.0F, WIDTH);
+                        int spreadY = (int) Math.min(rowReach / distance + 1.0F, HEIGHT);
+
+                        farthest = farthest(Math.max(x - spreadX, 0), Math.max(y - spreadY, 0), Math.min(x + 1 + spreadX, WIDTH - 1), Math.min(y + 1 + spreadY, HEIGHT - 1));
+                    }
+                }
+
+                target[index] = farthest;
+                target[index + 1] = farthest;
+                target[index + WIDTH] = farthest;
+                target[index + WIDTH + 1] = farthest;
+            }
+        }
+    }
+
+    private static float farthest(int minX, int minY, int maxX, int maxY) {
+        // Three or fewer pixels across at this level
+        int level = Math.max(32 - Integer.numberOfLeadingZeros(Math.max(maxX - minX, maxY - minY)) - 1, 0);
+
+        float[] depths = PYRAMID[level];
+        int width = LEVEL_WIDTHS[level];
+        float farthest = Float.POSITIVE_INFINITY;
+
+        for (int y = minY >> level; y <= maxY >> level; y++) {
+            for (int x = minX >> level; x <= maxX >> level; x++)
+                farthest = Math.min(farthest, depths[y * width + x]);
+        }
+
+        return farthest;
     }
 
     private static void reprojectBand(int band) {
@@ -1164,14 +1222,27 @@ public final class OcclusionCuller {
 
     private static void buildPyramid() {
         reproject();
+        fillLevels(PYRAMID);
         pyramidReady = true;
 
+        float scaleX = (float) Math.sqrt(TESTED_MATRIX[0] * TESTED_MATRIX[0] + TESTED_MATRIX[4] * TESTED_MATRIX[4] + TESTED_MATRIX[8] * TESTED_MATRIX[8]);
+
+        for (int x = 0; x < WIDTH; x++)
+            REACH_X[x] = (float) Math.sqrt(scaleX * scaleX + NDC_X[x] * NDC_X[x]) * WIDTH * 0.5F;
+
+        reachY = (float) Math.sqrt(TESTED_MATRIX[1] * TESTED_MATRIX[1] + TESTED_MATRIX[5] * TESTED_MATRIX[5] + TESTED_MATRIX[9] * TESTED_MATRIX[9]);
+        shrinking = true;
+        runBands();
+        fillLevels(STEADY_PYRAMID);
+    }
+
+    private static void fillLevels(float[][] pyramid) {
         int width = WIDTH;
         int height = HEIGHT;
 
-        for (int level = 1; level < PYRAMID.length; level++) {
-            float[] source = PYRAMID[level - 1];
-            float[] target = PYRAMID[level];
+        for (int level = 1; level < pyramid.length; level++) {
+            float[] source = pyramid[level - 1];
+            float[] target = pyramid[level];
             int targetWidth = (width + 1) >> 1;
             int targetHeight = (height + 1) >> 1;
 

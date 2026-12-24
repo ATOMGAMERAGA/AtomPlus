@@ -73,7 +73,7 @@ class EntityOcclusionTest {
                 if (hiddenFrom(eye, box, wall)) trulyHidden++
 
                 if (OcclusionCuller.canTestBoxes(camera[0], camera[1], camera[2]) &&
-                    OcclusionCuller.isBoxHidden(box[0], box[1], box[2], box[3], box[4], box[5], OcclusionCuller.parallax(camera[0], camera[1], camera[2], 0.1))
+                    OcclusionCuller.isBoxHidden(box[0], box[1], box[2], box[3], box[4], box[5])
                 ) {
                     hidden++
                     assertTrue(hiddenFrom(eye, box, wall), "box at $x,$y,$z reported hidden but visible past the wall at $distance")
@@ -83,6 +83,43 @@ class EntityOcclusionTest {
 
         assertTrue(hidden > 200, "only $hidden of $trulyHidden hidden boxes found")
         println("hidden $hidden of $trulyHidden")
+    }
+
+    @Test
+    fun `a section reported hidden stays behind the wall until the next test`() {
+        Matrix4f().perspective(Math.toRadians(70.0).toFloat(), 16f / 9f, 0.05f, 1000f, true).get(matrix)
+        for (column in 0 until 16 step 4) matrix[column + 2] = matrix[column + 3] - matrix[column + 2]
+
+        val isBoxOccluded = OcclusionCuller::class.java.getDeclaredMethod(
+            "isBoxOccluded", Float::class.java, Float::class.java, Float::class.java, Int::class.java
+        ).apply { isAccessible = true }
+        val random = Random(27)
+        var hidden = 0
+
+        repeat(80) {
+            val distance = 1.5 + random.nextDouble() * 20
+            val wall = Wall(-distance * random.nextDouble() * 1.2, distance * random.nextDouble() * 1.2, -distance * random.nextDouble() * 0.7, distance * random.nextDouble() * 0.7, distance)
+            draw(wall)
+            (field("CORNER_SIZES").get(null) as IntArray).fill(0)
+            buildPyramid.invoke(null)
+            val reach = field("eyeTolerance").get(null) as Double + 0.1
+
+            repeat(400) {
+                val z = -distance - 17 - random.nextDouble() * 200
+                val x = (random.nextDouble() - 0.5) * -z * 2
+                val y = (random.nextDouble() - 0.5) * -z
+                if (!(isBoxOccluded.invoke(null, x.toFloat(), y.toFloat(), z.toFloat(), SectionBounds.FULL) as Boolean)) return@repeat
+                hidden++
+                val box = doubleArrayOf(x, y, z, x + 16, y + 16, z + 16)
+                repeat(20) {
+                    val move = DoubleArray(3) { random.nextGaussian() }
+                    val scale = reach / sqrt(move.sumOf { it * it })
+                    assertTrue(hiddenFrom(DoubleArray(3) { move[it] * scale }, box, wall), "section at $x,$y,$z comes out from behind the wall at $distance")
+                }
+            }
+        }
+
+        assertTrue(hidden > 200, "only $hidden sections hidden")
     }
 }
 //?}

@@ -17,7 +17,7 @@ class OcclusionUnionTest {
         "isBoxOccluded", Float::class.java, Float::class.java, Float::class.java, Int::class.java
     ).apply { isAccessible = true }
     private val isAabbOccluded = OcclusionCuller::class.java.getDeclaredMethod(
-        "isAabbOccluded", Float::class.java, Float::class.java, Float::class.java, Float::class.java, Float::class.java, Float::class.java, Float::class.java
+        "isAabbOccluded", Float::class.java, Float::class.java, Float::class.java, Float::class.java, Float::class.java, Float::class.java
     ).apply { isAccessible = true }
 
     private fun wallDepth(distance: Float): Float {
@@ -59,7 +59,7 @@ class OcclusionUnionTest {
             val spanZ = 1 + random.nextInt(4)
             val union = isAabbOccluded.invoke(
                 null, baseX.toFloat(), baseY.toFloat(), baseZ.toFloat(),
-                (baseX + spanX * 16).toFloat(), (baseY + spanY * 16).toFloat(), (baseZ + spanZ * 16).toFloat(), 0f,
+                (baseX + spanX * 16).toFloat(), (baseY + spanY * 16).toFloat(), (baseZ + spanZ * 16).toFloat(),
             ) as Boolean
 
             if (union) hiddenUnions++ else visibleUnions++

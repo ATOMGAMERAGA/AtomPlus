@@ -55,6 +55,7 @@ public class AtomPlusToggles {
     //? if >= 26.2
     @Switch(title = "Entity Occlusion Culling", description = "Skips entities and block entities such as chests that are fully hidden behind terrain. Off while the Entity Culling mod is installed.")
     public static boolean entityOcclusionCulling = true;
+    @Switch(title = "Direct Item Quads", description = "With Sodium, writes item quads straight into the vertex buffer instead of copying them there.")
     public static boolean skipItemQuadStack = true;
     @Switch(title = "Entity Outline Scissor", description = "Runs the glowing outline post passes only over the screen area the outlines can reach.")
     public static boolean outlineScissor = true;
