@@ -101,8 +101,9 @@ class EntityOcclusionTest {
             val wall = Wall(-distance * random.nextDouble() * 1.2, distance * random.nextDouble() * 1.2, -distance * random.nextDouble() * 0.7, distance * random.nextDouble() * 0.7, distance)
             draw(wall)
             (field("CORNER_SIZES").get(null) as IntArray).fill(0)
+            field("movedTolerance").setDouble(null, 0.03 + random.nextDouble() * 0.47)
             buildPyramid.invoke(null)
-            val reach = field("eyeTolerance").get(null) as Double + OcclusionCuller.EYE_SLACK
+            val reach = OcclusionCuller::class.java.getDeclaredMethod("stepReach").apply { isAccessible = true }.invoke(null) as Double
 
             repeat(400) {
                 val z = -distance - 17 - random.nextDouble() * 200
