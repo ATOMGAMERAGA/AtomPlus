@@ -133,7 +133,7 @@ if (!vulkanBackport) sourceSets.main {
 
 if (!sodium) {
     sourceSets.main { java.exclude("dev/atomvyn/atomplus/mixin/client/perf/sodium/**", "dev/atomvyn/atomplus/mixin/client/perf/sodiumextra/**") }
-    sourceSets.test { kotlin.exclude("**/OcclusionCarveTest.kt", "**/OcclusionUnionTest.kt") }
+    sourceSets.test { kotlin.exclude("**/OcclusionCarveTest.kt", "**/OcclusionUnionTest.kt", "**/CuboidWriterTest.kt") }
 }
 if (!iris) {
     sourceSets.main { java.exclude("dev/atomvyn/atomplus/mixin/client/perf/iris/**") }
@@ -257,6 +257,16 @@ val sodiumTestClasses = tasks.register<Sync>("sodiumTestClasses") {
         include("net/caffeinemc/mods/sodium/**")
     }
     into(layout.buildDirectory.dir("sodium-test-classes"))
+}
+
+if (sodium) dependencies.add("testCompileOnly", files(sodiumTestClasses))
+
+if (sodium && stonecutter.current.parsed >= "26.2") tasks.named<ProcessResources>("processTestResources") {
+    val widener = "\"accessWidener\": \"atomplus-test.accesswidener\","
+    inputs.property("widener", widener)
+    filesMatching("fabric.mod.json") {
+        filter { line -> if ("\"version\"" in line) "$line\n  $widener" else line }
+    }
 }
 
 val bypassTest = sourceSets.create("bypassTest") {

@@ -1,6 +1,6 @@
 package dev.atomvyn.atomplus.client.perf
 
-//? if >= 26.4 {
+//? if >= 26.2 {
 import net.minecraft.core.BlockPos
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -11,11 +11,11 @@ class LeafDetailTest {
     private fun rebuilds(distance: Float, current: Int) = LeafDetail.needsRebuild(distance * distance, current)
 
     @AfterEach
-    fun reset() = LeafDetail.setWindowHeight(1080)
+    fun reset() = LeafDetail.setView(1080, 70)
 
     @Test
     fun `sections change detail at different distances going out and coming in`() {
-        LeafDetail.setWindowHeight(1080)
+        LeafDetail.setView(1080, 70)
         assertFalse(rebuilds(56f, LeafDetail.NEAR))
         assertTrue(rebuilds(65f, LeafDetail.NEAR))
         assertFalse(rebuilds(56f, LeafDetail.FAR))
@@ -25,10 +25,22 @@ class LeafDetailTest {
 
     @Test
     fun `higher windows keep near leaves further out`() {
-        LeafDetail.setWindowHeight(2160)
+        LeafDetail.setView(2160, 70)
         assertFalse(rebuilds(111f, LeafDetail.NEAR))
         assertTrue(rebuilds(113f, LeafDetail.NEAR))
-        LeafDetail.setWindowHeight(240)
+        LeafDetail.setView(240, 70)
+        assertTrue(rebuilds(65f, LeafDetail.NEAR))
+        assertFalse(rebuilds(63f, LeafDetail.NEAR))
+    }
+
+    @Test
+    fun `a narrow field of view keeps near leaves further out`() {
+        LeafDetail.setView(1080, 45)
+        assertFalse(rebuilds(90f, LeafDetail.NEAR))
+        LeafDetail.setView(1080, 30)
+        assertFalse(rebuilds(127f, LeafDetail.NEAR))
+        assertTrue(rebuilds(129f, LeafDetail.NEAR))
+        LeafDetail.setView(1080, 110)
         assertTrue(rebuilds(65f, LeafDetail.NEAR))
         assertFalse(rebuilds(63f, LeafDetail.NEAR))
     }
@@ -36,7 +48,7 @@ class LeafDetailTest {
     @Test
     fun `every section that can still change is checked`() {
         for (height in listOf(0, 720, 1080, 1440, 2160, 8000)) {
-            LeafDetail.setWindowHeight(height)
+            LeafDetail.setView(height, 70)
             // centre of the first section beyond the radius, with the camera at the near edge of its own
             val nearest = LeafDetail.checkRadius() * 16 + 8f
             assertTrue(LeafDetail.far(nearest * nearest, LeafDetail.NEAR))

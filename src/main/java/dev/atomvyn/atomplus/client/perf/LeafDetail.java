@@ -1,6 +1,6 @@
 package dev.atomvyn.atomplus.client.perf;
 
-//? if >= 26.4 {
+//? if >= 26.2 {
 import dev.atomvyn.atomplus.client.AtomPlusToggles;
 import net.minecraft.core.BlockPos;
 
@@ -43,8 +43,10 @@ public final class LeafDetail {
     private LeafDetail() {
     }
 
-    public static void setWindowHeight(int height) {
-        distance = Math.clamp(DISTANCE_AT_1080 * height / 1080.0F, DISTANCE_AT_1080, MAX_DISTANCE);
+    /** A narrow field of view magnifies the holes just as a tall window does. */
+    public static void setView(int height, int fieldOfView) {
+        double zoom = Math.tan(Math.toRadians(35.0)) / Math.tan(Math.toRadians(fieldOfView * 0.5));
+        distance = Math.clamp((float) (DISTANCE_AT_1080 * height / 1080.0F * zoom), DISTANCE_AT_1080, MAX_DISTANCE);
     }
 
     /** How many sections from the camera a section can still have to change. */

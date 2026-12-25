@@ -1,6 +1,6 @@
 package dev.atomvyn.atomplus.mixin.client.perf;
 
-//? if >= 26.4 {
+//? if >= 26.2 {
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -23,6 +23,14 @@ import java.nio.ByteBuffer;
 /** Uploads only the cloud faces in view, and refills the buffer when the camera turns past what it holds. */
 @Mixin(CloudRenderer.class)
 public abstract class MixinCloudCulling {
+    //? if >= 26.3 {
+    @Unique
+    private static final String ATOMPLUS$PREPARE = "prepare(ILnet/minecraft/client/CloudStatus;FILnet/minecraft/world/phys/Vec3;JF)V";
+    //?} else {
+    /*@Unique
+    private static final String ATOMPLUS$PREPARE = "render(ILnet/minecraft/client/CloudStatus;FILnet/minecraft/world/phys/Vec3;JF)V";
+    *///?}
+
     @Unique
     private final CloudCulling atomplus$culling = new CloudCulling();
     @Unique
@@ -34,7 +42,7 @@ public abstract class MixinCloudCulling {
     @Unique
     private Object atomplus$cameraPos;
 
-    @ModifyExpressionValue(method = "prepare(ILnet/minecraft/client/CloudStatus;FILnet/minecraft/world/phys/Vec3;JF)V",
+    @ModifyExpressionValue(method = ATOMPLUS$PREPARE,
             at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/CloudRenderer;needsRebuild:Z", opcode = Opcodes.GETFIELD))
     private boolean atomplus$refillForView(boolean needsRebuild, @Local(ordinal = 2) float bottomY, @Local(ordinal = 5) float xInCell, @Local(ordinal = 6) float zInCell) {
         this.atomplus$meshStale |= needsRebuild;
@@ -45,7 +53,7 @@ public abstract class MixinCloudCulling {
         return needsRebuild || !this.atomplus$culled || this.atomplus$culling.missesVisible();
     }
 
-    @WrapOperation(method = "prepare(ILnet/minecraft/client/CloudStatus;FILnet/minecraft/world/phys/Vec3;JF)V",
+    @WrapOperation(method = ATOMPLUS$PREPARE,
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/CloudRenderer;buildMesh(Lnet/minecraft/client/renderer/CloudRenderer$RelativeCameraPos;Ljava/nio/ByteBuffer;IIZI)V"))
     private void atomplus$writeVisible(CloudRenderer self, @Coerce Object cameraPos, ByteBuffer target, int cellX, int cellZ, boolean fancy, int radius, Operation<Void> original) {
         this.atomplus$culled = AtomPlusToggles.cloudCulling && !IrisShaders.packInUse();

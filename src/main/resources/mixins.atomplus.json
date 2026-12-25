@@ -64,6 +64,8 @@
     "client.perf.MixinBufferBuilderElementsFormat",
     //? if < 26.4
     //"client.perf.MixinCameraFluidCache",
+    //? if >= 26.2
+    "client.perf.MixinWrapDegrees",
     "client.perf.MixinBlocksParallelCache",
     "client.perf.MixinBootstrapParallelCache",
     "client.perf.MixinFerriteCoreCacheLock",
@@ -327,15 +329,15 @@
     "client.perf.sodium.MixinIndirectTerrainDraws",
     //? if sodium && >= 26.2
     "client.perf.sodium.MixinIndirectRingRotate",
-    //? if sodium && >= 26.4
+    //? if sodium && >= 26.2
     "client.perf.sodium.MixinLeafDetailCulling",
-    //? if sodium && >= 26.4
+    //? if sodium && >= 26.2
     "client.perf.sodium.MixinLeafDetailRebuild",
-    //? if sodium && >= 26.4
+    //? if sodium && >= 26.2
     "client.perf.sodium.MixinLeafDetailSection",
-    //? if sodium && >= 26.4
+    //? if sodium && >= 26.2
     "client.perf.sodium.MixinLeafDetailSolid",
-    //? if sodium && >= 26.4
+    //? if sodium && >= 26.2
     "client.perf.sodium.MixinLeafDetailTask",
     //? if sodium && < 26.2
     //"client.perf.sodium.MixinGlIndirectLegacyDraw",
@@ -684,9 +686,9 @@
     "client.perf.vulkan.MixinVulkanDescriptorSetOwner",
     //? if >= 26.4
     "client.perf.MixinWaterMaskOnDemand",
-    //? if >= 26.4
+    //? if >= 26.2
     "client.perf.MixinCloudCulling",
-    //? if >= 26.4
+    //? if >= 26.2
     "client.perf.MixinCloudCullingProjection",
     //? if >= 26.2
     "client.perf.vulkan.MixinVulkanClosedTextureSkip",
@@ -946,11 +948,11 @@
     "client.perf.opengl.MixinGlTextureUploadErrorSync",
     //? if sodium && >= 26.3
     "client.perf.sodium.MixinOcclusionCull",
-    //? if sodium && >= 26.4
+    //? if sodium && >= 26.2
     "client.perf.sodium.MixinEntityOcclusion",
-    //? if sodium && >= 26.4
+    //? if sodium && >= 26.2
     "client.perf.sodium.MixinEntityOcclusionPass",
-    //? if sodium && >= 26.4
+    //? if sodium && >= 26.2
     "client.perf.sodium.MixinBlockEntityOcclusion",
     //? if sodium && >= 1.21.8
     "client.perf.sodium.MixinOcclusionBoundsBuffers",

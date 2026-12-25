@@ -17,7 +17,6 @@ class AtomPlusClient : ClientModInitializer {
             VulkanPrompt.tick(it)
         }
 
-        AtomPlusConfig.preload()
         if (GpuProfileFlag.ENABLED) GpuProfileCommand.register()
         //? if >= 1.21.11 && < 26.2
         /*IrisVulkan.init()*/

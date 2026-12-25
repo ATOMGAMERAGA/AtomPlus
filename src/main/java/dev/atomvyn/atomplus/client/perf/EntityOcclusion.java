@@ -1,12 +1,19 @@
 package dev.atomvyn.atomplus.client.perf;
 
-//? if >= 26.4 && sodium {
+//? if >= 26.2 && sodium {
 import dev.atomvyn.atomplus.client.AtomPlusToggles;
 import dev.atomvyn.atomplus.compat.Mods;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.decoration.ItemFrame;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.projectile.FishingHook;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.TheEndGatewayBlockEntity;
 import net.minecraft.world.phys.AABB;
@@ -20,8 +27,6 @@ public final class EntityOcclusion {
     private static final boolean AVAILABLE = !Mods.loaded("entityculling");
     private static final int MIN_CANDIDATES = 12;
     private static final long KEEP_NANOS = 2_000_000_000L;
-    // View bobbing moves the eye without moving the camera position
-    private static final double EYE_SLACK = 0.1;
     // Block entity models stay within one block of their own, as moving pistons and open shulker boxes do
     private static final double BLOCK_MARGIN = 1.0;
 
@@ -52,7 +57,7 @@ public final class EntityOcclusion {
         hidden = 0;
 
         if (ready)
-            parallax = OcclusionCuller.parallax(cameraX, cameraY, cameraZ, EYE_SLACK);
+            parallax = OcclusionCuller.parallax(cameraX, cameraY, cameraZ, OcclusionCuller.EYE_SLACK);
     }
 
     public static void end() {
@@ -70,22 +75,45 @@ public final class EntityOcclusion {
     }
 
     public static boolean hides(Entity entity, AABB box) {
-        // Text displays can be set to show through walls
-        if (!extracting || entity instanceof Display)
+        // Text displays can be set to show through walls, and a hook out of sight still has its line in view
+        if (!extracting || entity instanceof Display || entity instanceof FishingHook)
             return false;
 
         candidates++;
 
-        if (!ready || !OcclusionCuller.isBoxHidden(box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ, parallax))
+        if (!ready)
+            return false;
+
+        // Between two ticks an entity is drawn on its way from the last position
+        double backX = entity.xOld - entity.getX();
+        double backY = entity.yOld - entity.getY();
+        double backZ = entity.zOld - entity.getZ();
+
+        if (!OcclusionCuller.isBoxHidden(box.minX + Math.min(backX, 0.0), box.minY + Math.min(backY, 0.0), box.minZ + Math.min(backZ, 0.0), box.maxX + Math.max(backX, 0.0), box.maxY + Math.max(backY, 0.0), box.maxZ + Math.max(backZ, 0.0), parallax))
             return false;
 
         // Outlines and name tags show through walls
-        if (entity.shouldShowName() || Minecraft.getInstance().shouldEntityAppearGlowing(entity))
+        if (entity.shouldShowName() || Minecraft.getInstance().shouldEntityAppearGlowing(entity) || showsCustomModel(entity))
             return false;
 
         hidden++;
 
         return true;
+    }
+
+    // Resource packs give items models of any size, which servers use for furniture, hats and whole vehicles
+    private static boolean showsCustomModel(Entity entity) {
+        if (entity instanceof ItemFrame frame)
+            return hasCustomModel(frame.getItem());
+
+        if (entity instanceof ItemEntity item)
+            return hasCustomModel(item.getItem());
+
+        return entity instanceof LivingEntity living && (hasCustomModel(living.getItemBySlot(EquipmentSlot.HEAD)) || hasCustomModel(living.getMainHandItem()) || hasCustomModel(living.getOffhandItem()));
+    }
+
+    static boolean hasCustomModel(ItemStack stack) {
+        return stack.hasNonDefault(DataComponents.CUSTOM_MODEL_DATA) || stack.hasNonDefault(DataComponents.ITEM_MODEL);
     }
 
     public static boolean hides(BlockEntity blockEntity) {

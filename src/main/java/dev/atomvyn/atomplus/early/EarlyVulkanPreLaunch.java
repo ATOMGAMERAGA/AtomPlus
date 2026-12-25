@@ -1,5 +1,6 @@
 package dev.atomvyn.atomplus.early;
 
+import dev.atomvyn.atomplus.client.AtomPlusConfig;
 import net.fabricmc.loader.api.entrypoint.PreLaunchEntrypoint;
 //? if >= 1.21.11 {
 //? if >= 26.4 {
@@ -24,6 +25,7 @@ public final class EarlyVulkanPreLaunch implements PreLaunchEntrypoint {
     @Override
     public void onPreLaunch() {
         LunarGuard.check();
+        AtomPlusConfig.preload();
         //? if >= 1.21.11
         showSwitchableGpus();
         detect(/*? if >= 26.2 {*/true/*?} else {*//*false*//*?}*/);

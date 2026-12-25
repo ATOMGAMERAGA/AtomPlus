@@ -1,0 +1,120 @@
+name: Release
+
+# To release, raise mod.version in stonecutter.properties.toml, describe the changes under that number in CHANGELOG.md
+# and merge to main. A version that has a release already is never released again.
+on:
+  push:
+    branches: main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: "Look for a new version"
+    if: github.ref == 'refs/heads/main'
+    runs-on: "ubuntu-latest"
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      github: ${{ steps.version.outputs.github }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Compare with the releases
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(python3 .github/scripts/release.py version)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+          # Only a clear "not found" counts as new, so a network error never releases twice
+          if answer="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v$version" 2>&1)"; then
+            echo "github=released" >> "$GITHUB_OUTPUT"
+            echo "AtomPlus $version is released already, nothing to do." >> "$GITHUB_STEP_SUMMARY"
+          elif grep -q 'HTTP 404' <<< "$answer"; then
+            python3 .github/scripts/release.py notes > /dev/null
+            echo "github=new" >> "$GITHUB_OUTPUT"
+          else
+            echo "$answer"
+            exit 1
+          fi
+
+  build:
+    name: "Build and test"
+    needs: check
+    if: needs.check.outputs.github == 'new'
+    uses: ./.github/workflows/build.yml
+
+  github:
+    name: "Publish on GitHub"
+    needs: [check, build]
+    runs-on: "ubuntu-latest"
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: "*.jar"
+          path: jars
+          merge-multiple: true
+
+      - name: Check the jars
+        working-directory: jars
+        run: |
+          for minecraft in 26.2 26.3 26.4; do
+            unzip -p "atomplus-$VERSION+$minecraft.jar" fabric.mod.json | jq -e --arg version "$VERSION" '.version == $version'
+          done
+          test "$(find . -type f | wc -l)" -eq 3
+          sha256sum -- *.jar | tee SHA256SUMS
+
+      - name: Create the release
+        run: |
+          last="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name || true)"
+          {
+            echo "Pick the jar for your Minecraft version; the 26.4 one is for 26.4 and 26.4.1. Fabric API and Fabric Language Kotlin are required. Sodium is required on 26.4 and recommended on 26.2 and 26.3."
+            echo
+            python3 .github/scripts/release.py notes "$last"
+          } > notes.md
+          # Stays a draft until every file is uploaded
+          gh release create "v$VERSION" jars/*.jar jars/SHA256SUMS --target "$GITHUB_SHA" --title "AtomPlus $VERSION" --notes-file notes.md --latest
+
+  # Also runs for a version that is released already, so adding the token later still uploads it
+  modrinth:
+    name: "Publish on Modrinth"
+    needs: [check, github]
+    if: ${{ !cancelled() && (needs.check.outputs.github == 'released' || needs.github.result == 'success') }}
+    runs-on: "ubuntu-latest"
+    env:
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+    steps:
+      - name: Look for the token
+        id: token
+        run: |
+          if [ -n "$MODRINTH_TOKEN" ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipped Modrinth. Add the repository secret MODRINTH_TOKEN to publish there too."
+          fi
+
+      - uses: actions/checkout@v6
+        if: steps.token.outputs.found
+
+      - name: Upload the versions
+        if: steps.token.outputs.found
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          gh release download "v$VERSION" --pattern '*.jar' --dir jars
+          python3 .github/scripts/release.py modrinth jars

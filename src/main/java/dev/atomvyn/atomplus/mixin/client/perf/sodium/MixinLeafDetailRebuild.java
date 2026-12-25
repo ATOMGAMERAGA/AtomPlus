@@ -1,6 +1,6 @@
 package dev.atomvyn.atomplus.mixin.client.perf.sodium;
 
-//? if >= 26.4 {
+//? if >= 26.2 {
 import dev.atomvyn.atomplus.client.perf.LeafDetail;
 import net.caffeinemc.mods.sodium.client.render.chunk.ChunkUpdateTypes;
 import net.caffeinemc.mods.sodium.client.render.chunk.RenderSection;
@@ -37,7 +37,7 @@ public abstract class MixinLeafDetailRebuild {
         if (now - this.atomplus$lastLeafCheck < ATOMPLUS$LEAF_CHECK_INTERVAL)
             return;
         this.atomplus$lastLeafCheck = now;
-        LeafDetail.setWindowHeight(Minecraft.getInstance().getWindow().getHeight());
+        LeafDetail.setView(Minecraft.getInstance().getWindow().getHeight(), Minecraft.getInstance().options.fov().get());
         int centerX = (int) Math.floor(camera.x()) >> 4, centerY = (int) Math.floor(camera.y()) >> 4, centerZ = (int) Math.floor(camera.z()) >> 4;
         int radius = LeafDetail.checkRadius();
         for (int x = centerX - radius; x <= centerX + radius; x++) {
