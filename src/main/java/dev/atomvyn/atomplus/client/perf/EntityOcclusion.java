@@ -45,6 +45,7 @@ public final class EntityOcclusion {
     private static int lastCandidates;
     private static int lastHidden;
     private static long wantedUntil;
+    private static float parallax;
 
     private EntityOcclusion() {
     }
@@ -54,6 +55,9 @@ public final class EntityOcclusion {
         ready = extracting && OcclusionCuller.canTestBoxes(cameraX, cameraY, cameraZ);
         candidates = 0;
         hidden = 0;
+
+        if (ready)
+            parallax = OcclusionCuller.parallax(cameraX, cameraY, cameraZ, OcclusionCuller.EYE_SLACK);
     }
 
     public static void end() {
@@ -85,7 +89,7 @@ public final class EntityOcclusion {
         double backY = entity.yOld - entity.getY();
         double backZ = entity.zOld - entity.getZ();
 
-        if (!OcclusionCuller.isBoxHidden(box.minX + Math.min(backX, 0.0), box.minY + Math.min(backY, 0.0), box.minZ + Math.min(backZ, 0.0), box.maxX + Math.max(backX, 0.0), box.maxY + Math.max(backY, 0.0), box.maxZ + Math.max(backZ, 0.0)))
+        if (!OcclusionCuller.isBoxHidden(box.minX + Math.min(backX, 0.0), box.minY + Math.min(backY, 0.0), box.minZ + Math.min(backZ, 0.0), box.maxX + Math.max(backX, 0.0), box.maxY + Math.max(backY, 0.0), box.maxZ + Math.max(backZ, 0.0), parallax))
             return false;
 
         // Outlines and name tags show through walls
@@ -126,7 +130,7 @@ public final class EntityOcclusion {
         double y = pos.getY();
         double z = pos.getZ();
 
-        if (!OcclusionCuller.isBoxHidden(x - BLOCK_MARGIN, y - BLOCK_MARGIN, z - BLOCK_MARGIN, x + 1.0 + BLOCK_MARGIN, y + 1.0 + BLOCK_MARGIN, z + 1.0 + BLOCK_MARGIN))
+        if (!OcclusionCuller.isBoxHidden(x - BLOCK_MARGIN, y - BLOCK_MARGIN, z - BLOCK_MARGIN, x + 1.0 + BLOCK_MARGIN, y + 1.0 + BLOCK_MARGIN, z + 1.0 + BLOCK_MARGIN, parallax))
             return false;
 
         hidden++;

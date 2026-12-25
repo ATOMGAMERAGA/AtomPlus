@@ -63,7 +63,7 @@ class EntityOcclusionTest {
                 val camera = DoubleArray(3) { move[it] * scale }
                 // Bobbing: the real eye can be up to the slack away from the camera position
                 val bob = DoubleArray(3) { random.nextGaussian() }
-                val bobScale = 0.1 / sqrt(bob.sumOf { it * it })
+                val bobScale = OcclusionCuller.EYE_SLACK / sqrt(bob.sumOf { it * it })
                 val eye = DoubleArray(3) { camera[it] + bob[it] * bobScale }
                 val z = -distance - 0.6 - random.nextDouble() * 40
                 val x = (random.nextDouble() - 0.5) * -z * 1.6
@@ -73,7 +73,7 @@ class EntityOcclusionTest {
                 if (hiddenFrom(eye, box, wall)) trulyHidden++
 
                 if (OcclusionCuller.canTestBoxes(camera[0], camera[1], camera[2]) &&
-                    OcclusionCuller.isBoxHidden(box[0], box[1], box[2], box[3], box[4], box[5])
+                    OcclusionCuller.isBoxHidden(box[0], box[1], box[2], box[3], box[4], box[5], OcclusionCuller.parallax(camera[0], camera[1], camera[2], 0.1))
                 ) {
                     hidden++
                     assertTrue(hiddenFrom(eye, box, wall), "box at $x,$y,$z reported hidden but visible past the wall at $distance")
@@ -102,7 +102,7 @@ class EntityOcclusionTest {
             draw(wall)
             (field("CORNER_SIZES").get(null) as IntArray).fill(0)
             buildPyramid.invoke(null)
-            val reach = field("eyeTolerance").get(null) as Double + 0.1
+            val reach = field("eyeTolerance").get(null) as Double + OcclusionCuller.EYE_SLACK
 
             repeat(400) {
                 val z = -distance - 17 - random.nextDouble() * 200
